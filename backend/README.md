@@ -9,6 +9,9 @@
    → **Ανάπτυξη** → αντέγραψε το **URL της εφαρμογής ιστού** (τελειώνει σε `/exec`).
 5. Δώσε μου το URL (και το λινκ του Whop) να τα βάλω στη φόρμα.
 
+Στο Whop, στο λινκ πληρωμής → Advanced Options → **Redirect after checkout**:
+`https://skoutstudio.github.io/save-the-song/thanks/`
+
 Κάθε παραγγελία γίνεται φάκελος στο Drive: «Save the Song – παραγγελίες / ημερομηνία slug»
 με `order.json`, `photo.jpg`, (`song.*`) και `contact.txt`. Σου έρχεται email.
 

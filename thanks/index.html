@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="el" data-l="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ευχαριστούμε! · Save the Song</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1630">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b1a;--card:#0e1730;--gold:#e6cf9f;--cream:#f2f0ea;--soft:#a9b3c9;--line:rgba(230,207,159,.28)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html[data-l=el] .en,html[data-l=en] .el{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 55% at 50% -5%,rgba(42,84,168,.6),transparent 70%),var(--bg);color:var(--cream);font:16px/1.55 Commissioner,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.gold{background:linear-gradient(100deg,#f7ead0,#e6cf9f 45%,#c9a66b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:620px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 0 6px}
+.brand{font:italic 500 22px "EB Garamond",serif;text-decoration:none}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font:600 13px Commissioner,sans-serif;padding:7px 12px;cursor:pointer}
+html[data-l=el] .lang [data-set=el],html[data-l=en] .lang [data-set=en]{background:var(--gold);color:#0b1630}
+.hero{text-align:center;padding:40px 0 10px}
+.disc{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;background:conic-gradient(from 0deg,#1a2442,#0b1222,#1a2442,#0b1222,#1a2442);box-shadow:0 0 0 2px rgba(230,207,159,.55),0 24px 60px -20px rgba(42,84,168,.9);display:grid;place-items:center;animation:spin 6s linear infinite}
+.disc::after{content:"♥";display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#f7ead0,#c9a66b);color:#0b1630;font-size:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:italic 500 clamp(44px,11vw,64px)/1 "EB Garamond",serif;margin:0}
+.lead{font:400 clamp(19px,4.6vw,23px)/1.4 "EB Garamond",serif;margin:14px auto 0;max-width:470px}
+.card{border:1px solid var(--line);border-radius:20px;background:rgba(14,23,48,.75);padding:22px;margin-top:30px}
+.card h2{font:italic 500 26px "EB Garamond",serif;margin:0 0 10px}
+ol.next{list-style:none;padding:0;margin:0;counter-reset:n}
+ol.next li{position:relative;padding:10px 0 10px 46px;border-top:1px solid rgba(230,207,159,.12)}
+ol.next li:first-child{border-top:0}
+ol.next li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#f7ead0,#c9a66b);color:#0b1630;font:700 14px Commissioner,sans-serif}
+ol.next b{display:block}
+ol.next span.s{color:var(--soft);font-size:15px}
+.note{color:var(--soft);font-size:15px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Commissioner,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream);width:100%}
+.btn.pri{background:linear-gradient(100deg,#f7ead0,#d6b57e);color:#0b1630;border:0;box-shadow:0 12px 30px -12px rgba(230,207,159,.6)}
+.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.row{display:grid;gap:10px;margin-top:14px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:34px 0 max(30px,env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#14203f;border:1px solid var(--line);padding:12px 18px;border-radius:14px;transition:.35s;max-width:90vw;text-align:center;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hb{position:fixed;top:-30px;pointer-events:none;color:#e6cf9f;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}.hb{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand gold" href="../">Save the Song</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="el">ΕΛ</button><button type="button" data-set="en">EN</button></div>
+  </nav>
+
+  <header class="hero">
+    <div class="disc" aria-hidden="true"></div>
+    <h1 class="gold"><span class="el">Ευχαριστούμε!</span><span class="en">Thank you!</span></h1>
+    <p class="lead"><span class="el">Η πληρωμή σας ολοκληρώθηκε. Το τραγούδι σας μπαίνει στο στούντιο.</span><span class="en">Your payment is complete. Your song is going into the studio.</span></p>
+  </header>
+
+  <section class="card" aria-labelledby="nx">
+    <h2 class="gold" id="nx"><span class="el">Τι γίνεται τώρα</span><span class="en">What happens now</span></h2>
+    <ol class="next">
+      <li><b><span class="el">Φτιάχνουμε τη σελίδα σας</span><span class="en">We make your page</span></b><span class="s"><span class="el">με τη φωτογραφία, τα χρώματα και το τραγούδι που διαλέξατε.</span><span class="en">with the photo, colours and song you chose.</span></span></li>
+      <li><b><span class="el">Σας στέλνουμε το λινκ μέσα σε 48 ώρες</span><span class="en">We email you the link within 48 hours</span></b><span class="s"><span class="el">στο email που δώσατε. Ρίξτε μια ματιά και στα «Ανεπιθύμητα» ή στις «Προωθήσεις».</span><span class="en">to the email you gave us. Please also check your spam or promotions folder.</span></span></li>
+      <li><b><span class="el">Το βλέπετε πρώτοι</span><span class="en">You see it first</span></b><span class="s"><span class="el">Αν θέλετε κάποια αλλαγή, απαντήστε στο email. Ένας γύρος διορθώσεων περιλαμβάνεται.</span><span class="en">If you would like a change, just reply to the email. One round of changes is included.</span></span></li>
+      <li><b><span class="el">Πατάτε «Μοιράσου το»</span><span class="en">You press "Share"</span></b><span class="s"><span class="el">και η μεγάλη σας είδηση φτάνει σε όλους με ένα μήνυμα.</span><span class="en">and your big news reaches everyone in one message.</span></span></li>
+    </ol>
+    <p class="note" id="formNote"><span class="el">Δεν συμπληρώσατε ακόμα τα στοιχεία σας (ονόματα, φωτογραφία, τραγούδι);</span><span class="en">Haven't sent us your details yet (names, photo, song)?</span></p>
+    <div class="row"><a class="btn" href="../order/?paid=1"><span class="el">Συμπληρώστε τα στοιχεία σας</span><span class="en">Fill in your details</span></a></div>
+  </section>
+
+  <section class="card" aria-labelledby="sh">
+    <h2 class="gold" id="sh"><span class="el">Ξέρετε κι άλλους που παντρεύονται;</span><span class="en">Know another couple getting married?</span></h2>
+    <p class="note" style="margin-top:0"><span class="el">Στείλτε τους το Save the Song. Θα σας ευχαριστήσουν.</span><span class="en">Send them Save the Song. They will thank you.</span></p>
+    <div class="row">
+      <button type="button" class="btn pri" id="share"><span class="el">Στείλ' το σε φίλους</span><span class="en">Send it to friends</span></button>
+      <a class="btn" data-ig href="#" hidden>Instagram</a>
+    </div>
+  </section>
+
+  <footer><b class="gold" style="font:italic 500 18px 'EB Garamond',serif">Save the Song</b> by Skout Studio</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const CONFIG = { instagram: '' };   // e.g. 'https://instagram.com/skoutstudio'
+
+  const root = document.documentElement;
+  const setLang = l => { root.dataset.l = l; root.lang = l; try { localStorage.setItem('sts-lang', l); } catch (e) {} };
+  let saved = null; try { saved = localStorage.getItem('sts-lang'); } catch (e) {}
+  setLang(saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'));
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+  const t = (el, en) => root.dataset.l === 'el' ? el : en;
+
+  // if they already sent the form from this phone, the "fill in your details" hint is not needed
+  let sent = false; try { sent = localStorage.getItem('sts-sent') === '1'; } catch (e) {}
+  if (sent) { document.getElementById('formNote').hidden = true; document.querySelector('[href="../order/?paid=1"]').parentElement.hidden = true; }
+
+  if (CONFIG.instagram) document.querySelectorAll('[data-ig]').forEach(a => { a.href = CONFIG.instagram; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+
+  let tt;
+  const toast = m => { const e = document.getElementById('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); };
+  const home = new URL('../', location.href).href;
+  document.getElementById('share').addEventListener('click', async () => {
+    const data = { title: 'Save the Song', text: t('Το save the date σας, σαν το νέο σας τραγούδι', 'Your save the date, as your new single'), url: home };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(home); toast(t('Ο σύνδεσμος αντιγράφηκε', 'Link copied')); } catch (e) { toast(home); }
+  });
+
+  // a few golden hearts to celebrate
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 26; i++) {
+      const h = document.createElement('span'); h.className = 'hb'; h.textContent = '♥'; h.setAttribute('aria-hidden', 'true');
+      h.style.left = (Math.random() * 100) + 'vw'; h.style.fontSize = (12 + Math.random() * 18) + 'px';
+      h.style.setProperty('--dx', ((Math.random() - .5) * 160) + 'px'); h.style.setProperty('--r', ((Math.random() - .5) * 120) + 'deg');
+      h.style.animationDuration = (3 + Math.random() * 3) + 's'; h.style.animationDelay = (Math.random() * 1.5) + 's';
+      document.body.appendChild(h); setTimeout(() => h.remove(), 8000);
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#060b1a;--card:#0e1730;--wine:#1c3a7a;--wine2:#2a54a8;--gold:#e6cf9f;--cream:#f2f0ea;--soft:#a9b3c9;--line:rgba(230,207,159,.28);--err:#ffb4a8}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html[data-l=el] .en,html[data-l=en] .el{display:none!important}
 body{margin:0;background:radial-gradient(90% 45% at 50% -5%,rgba(42,84,168,.5),transparent 70%),var(--bg);color:var(--cream);font:16px/1.5 Commissioner,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .gold{background:linear-gradient(100deg,#f7ead0,#e6cf9f 45%,#c9a66b);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -233,6 +234,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   const root = document.documentElement;
   const L = () => root.dataset.l;
   const t = (el, en) => L() === 'el' ? el : en;
+  const PAID = new URLSearchParams(location.search).get('paid') === '1';   // came back from Whop already paid
   const money = n => L() === 'el' ? `${n} ${CONFIG.currency}` : `${CONFIG.currency}${n}`;
 
   // ── language of this form ──
@@ -379,10 +381,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   function refresh() {
     const s = steps[step - 1];
     $('snName').textContent = s.dataset['name' + (L() === 'el' ? 'El' : 'En')];
-    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : t(`Συνέχεια στην πληρωμή · ${money(CONFIG.price)}`, `Continue to payment · ${money(CONFIG.price)}`);
+    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(CONFIG.price)}`, `Continue to payment · ${money(CONFIG.price)}`);
     $('price').textContent = money(CONFIG.price);
     const off = CONFIG.offer && CONFIG.was > CONFIG.price;
-    $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = !off;
+    $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = !off || PAID;
+    $('price').parentElement.hidden = PAID;
     $('place').placeholder = pLang() === 'el' ? 'π.χ. Κατερίνη' : 'e.g. Santorini';
     $('pay').textContent = t(`Πληρωμή · ${money(CONFIG.price)}`, `Pay · ${money(CONFIG.price)}`);
     if (step === 5) summary();
@@ -440,8 +443,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
         photo: photoData.split(',')[1], song: own ? await b64(f) : null, songName: own ? order.song : null, songType: own ? f.type : null };
       await fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-      try { localStorage.removeItem('sts-order'); } catch (e) {}
+      try { localStorage.removeItem('sts-order'); localStorage.setItem('sts-sent', '1'); } catch (e) {}
       $('builder').hidden = true; $('done').hidden = false;
+      if (PAID) {
+        $('done').querySelector('h2').innerHTML = '<span class="el">Τέλεια, τα έχουμε όλα!</span><span class="en">Perfect, we have everything!</span>';
+        $('done').querySelector('p').innerHTML = '<span class="el">Ξεκινάμε τη σελίδα σας και θα σας στείλουμε το λινκ στο email σας μέσα σε 48 ώρες.</span><span class="en">We are starting on your page and will email you the link within 48 hours.</span>';
+        $('pay').hidden = true;
+      }
       const u = CONFIG.checkout ? new URL(CONFIG.checkout) : null;
       if (u) { u.searchParams.set('email', $('email').value.trim()); $('pay').href = u.toString(); }
       window.scrollTo(0, 0);
