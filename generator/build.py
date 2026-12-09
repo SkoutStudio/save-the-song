@@ -140,7 +140,11 @@ def build(order_path):
 
     # song + lyric timing
     song = (order_path.parent / o['song']).resolve()
-    shutil.copyfile(song, out / 'song.mp3')
+    if song.suffix.lower() == '.mp3':
+        shutil.copyfile(song, out / 'song.mp3')
+    else:  # e.g. an m4a recorded on a phone
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(song), '-vn', '-codec:a', 'libmp3lame',
+                        '-b:a', '128k', str(out / 'song.mp3')], check=True)
     cues = o.get('cues') or auto_cues(duration(song), o.get('cue_step', 7.5))
 
     lyr = o.get('lyrics') or T['LYRICS_DEFAULT']

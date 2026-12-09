@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Emma &amp; James – Save the date</title>
 <meta name="description" content="Save the date! Saturday, September 18, 2027, Santorini.">
 <meta name="theme-color" content="#22101a">
@@ -205,7 +206,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 <script>
 {
   const $ = id => document.getElementById(id);
-  const WEDDING = new Date('2027-09-18T00:00:00+03:00');
+  let WEDDING = new Date('2027-09-18T00:00:00+03:00');
   const START = new Date('2026-12-09T00:00:00+02:00');
   const app = $('app');
 
@@ -246,6 +247,8 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     $('d').textContent = d; $('h').textContent = pad(h); $('m').textContent = pad(m); $('s').textContent = pad(s);
   };
   tick(); const timer = setInterval(tick, 1000);
+  // used by the order form's live preview
+  window.stsSetDate = iso => { WEDDING = new Date(iso); tick(); };
 
   // the song
   const audio = new Audio('song.mp3');

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Save the Song//Skout Studio//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:preview/el-sage-20270925@savethesong
+DTSTAMP:20261209T112718Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Γάμος · Ελένη & Γιώργος
+LOCATION:Κατερίνη
+DESCRIPTION:Save the date! Ελένη & Γιώργος\nhttps://skoutstudio.github.io/save-the-song/preview/el-sage/
+URL:https://skoutstudio.github.io/save-the-song/preview/el-sage/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,2 @@
+# real customer orders (photos, emails) never go to the public repo
+generator/orders/private/

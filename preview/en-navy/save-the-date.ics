@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Save the Song//Skout Studio//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:preview/en-navy-20270925@savethesong
+DTSTAMP:20261209T112726Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Anna & Leo' wedding
+LOCATION:Santorini
+DESCRIPTION:Save the date! Anna & Leo\nhttps://skoutstudio.github.io/save-the-song/preview/en-navy/
+URL:https://skoutstudio.github.io/save-the-song/preview/en-navy/
+END:VEVENT
+END:VCALENDAR

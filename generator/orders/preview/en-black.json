@@ -1,0 +1,17 @@
+{
+  "slug": "preview/en-black",
+  "lang": "en",
+  "names": [
+    "Anna",
+    "Leo"
+  ],
+  "date": "2027-09-25",
+  "place": "Santorini",
+  "place_phrase": "in Santorini",
+  "palette": "black",
+  "cover_style": "natural",
+  "photo": "../../photos/emma-james.png",
+  "song": "../../music/waltz-g.mp3",
+  "cue_step": 7.83,
+  "start": "2026-12-09"
+}

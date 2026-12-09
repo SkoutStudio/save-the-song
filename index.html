@@ -44,7 +44,7 @@ h1{font:italic 500 clamp(46px,8vw,84px)/1 "EB Garamond",serif;margin:0}
 .btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .phone{justify-self:center;width:300px;height:620px;border-radius:44px;padding:12px;background:#111522;box-shadow:0 0 0 1px rgba(230,207,159,.35),0 40px 90px -30px rgba(42,84,168,.9);position:relative}
 .phone .scr{width:100%;height:100%;border-radius:33px;overflow:hidden;position:relative;background:#000}
-.phone iframe{border:0;width:390px;height:801px;transform:scale(.705);transform-origin:0 0;position:absolute;left:0;top:0}
+.phone iframe{border:0;width:390px;height:846px;transform:scale(.705);transform-origin:0 0;position:absolute;left:0;top:0}
 .phone .note{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--soft);font-size:13px}
 .ex{display:flex;gap:8px;justify-content:center;margin-top:44px}
 .ex button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 12px;font:500 13px Commissioner,sans-serif;cursor:pointer}
@@ -105,9 +105,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
       <p class="tag"><span class="el">Το save the date σας, σαν το νέο σας τραγούδι.</span><span class="en">Your save the date, as your new single.</span></p>
       <p class="sub"><span class="el">Ένα λινκ που ανοίγει σαν player: η φωτογραφία σας, το τραγούδι σας, στίχοι με την ημερομηνία και τον τόπο του γάμου, αντίστροφη μέτρηση και κουμπί για το ημερολόγιο. Το στέλνετε σε Viber, WhatsApp ή Messenger και οι καλεσμένοι πατάνε Play.</span><span class="en">A link that opens like a music player: your photo, your song, lyrics with your date and place, a countdown and an add-to-calendar button. Send it on WhatsApp, Messenger or iMessage and your guests press Play.</span></p>
       <div class="cta">
-        <a class="btn pri" href="#pricing"><span class="el">Θέλω το δικό μας</span><span class="en">I want ours</span></a>
+        <a class="btn pri" href="order/"><span class="el">Φτιάξτε το δικό σας</span><span class="en">Make your own</span></a>
         <a class="btn" href="#samples"><span class="el">Δείτε δείγματα</span><span class="en">See samples</span></a>
       </div>
+      <p class="sub" style="font-size:14px;margin-top:14px"><span class="el">Δείτε τη δική σας σελίδα ζωντανά πριν πληρώσετε.</span><span class="en">See your own page live before you pay.</span></p>
     </div>
     <div>
       <div class="phone"><div class="scr"><iframe id="demo" title="Save the Song sample" src="emma-james/" loading="lazy"></iframe></div>
@@ -123,8 +124,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
     <h2 class="gold"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></h2>
     <p class="lead"><span class="el">Τρία βήματα, χωρίς ραντεβού και χωρίς πολλά μηνύματα.</span><span class="en">Three steps, no meetings, no back-and-forth.</span></p>
     <div class="steps">
-      <div class="step"><b><span class="el">Διαλέγετε πακέτο</span><span class="en">Pick a package</span></b><p><span class="el">Πληρώνετε με κάρτα, Apple Pay ή Google Pay. Ο ΦΠΑ περιλαμβάνεται.</span><span class="en">Pay by card, Apple Pay or Google Pay. Taxes included.</span></p></div>
-      <div class="step"><b><span class="el">Μας στέλνετε τα στοιχεία</span><span class="en">Send us your details</span></b><p><span class="el">Μια σύντομη φόρμα, περίπου 3 λεπτά: ονόματα, ημερομηνία, τόπος, φωτογραφία, χρώμα, τραγούδι.</span><span class="en">A short form, about 3 minutes: names, date, place, photo, colour, song.</span></p></div>
+      <div class="step"><b><span class="el">Το φτιάχνετε και το βλέπετε</span><span class="en">Make it and see it</span></b><p><span class="el">Ονόματα, ημερομηνία, φωτογραφία, χρώματα, τραγούδι: περίπου 3 λεπτά, με τη σελίδα σας να στήνεται ζωντανά μπροστά σας.</span><span class="en">Names, date, photo, colours, song: about 3 minutes, with your page coming together live in front of you.</span></p></div>
+      <div class="step"><b><span class="el">Πληρώνετε</span><span class="en">Pay</span></b><p><span class="el">Με κάρτα, Apple Pay ή Google Pay, μέσω ασφαλούς σελίδας πληρωμής. Οι φόροι περιλαμβάνονται.</span><span class="en">By card, Apple Pay or Google Pay, through a secure checkout. Taxes included.</span></p></div>
       <div class="step"><b><span class="el">Παίρνετε το λινκ σας</span><span class="en">Get your link</span></b><p><span class="el">Μέσα σε 48 ώρες σας στέλνουμε το έτοιμο λινκ. Το μοιράζεστε με όλους με ένα πάτημα.</span><span class="en">Within 48 hours we send your finished link. Share it with everyone in one tap.</span></p></div>
     </div>
   </section>
@@ -154,38 +155,26 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
   </section>
 
   <section id="pricing">
-    <h2 class="gold"><span class="el">Πακέτα</span><span class="en">Packages</span></h2>
+    <h2 class="gold"><span class="el">Τιμή</span><span class="en">Price</span></h2>
     <p class="lead"><span class="el">Μία πληρωμή. Χωρίς συνδρομή.</span><span class="en">One payment. No subscription.</span></p>
-    <div class="prices">
-      <div class="plan">
-        <h3 class="gold">Basic</h3>
+    <div class="prices" style="grid-template-columns:minmax(0,460px);justify-content:center">
+      <div class="plan hot">
+        <h3 class="gold">Save the Song</h3>
         <p class="for"><span class="el">Όλα όσα χρειάζεστε για να το στείλετε σε όλους</span><span class="en">Everything you need to send it to everyone</span></p>
         <div class="price"><span data-price="basic"></span><s data-price="basicWas"></s></div>
         <span class="offer" data-show="offer"><span class="el">Τιμή εκκίνησης · μόνο για τα πρώτα <span data-v="offerCount"></span> ζευγάρια</span><span class="en">Launch price · first <span data-v="offerCount"></span> couples only</span></span>
         <ul>
           <li><span class="el">Δικό σας λινκ, π.χ. …/maria-nikos</span><span class="en">Your own link, e.g. …/emma-james</span></li>
-          <li><span class="el">Η φωτογραφία σας, 1 παλέτα από τις 5</span><span class="en">Your photo, 1 of 5 palettes</span></li>
+          <li><span class="el">Η φωτογραφία σας ως εξώφυλλο, σε 1 από 5 παλέτες</span><span class="en">Your photo as the cover, in 1 of 5 palettes</span></li>
           <li><span class="el">Τραγούδι από τη βιβλιοθήκη μας ή δική σας ηχογράφηση</span><span class="en">A song from our library or your own recording</span></li>
           <li><span class="el">Στίχοι με τα στοιχεία του γάμου, αντίστροφη μέτρηση, ημερολόγιο</span><span class="en">Lyrics with your details, countdown, calendar</span></li>
+          <li><span class="el">Ελληνικά ή αγγλικά</span><span class="en">Greek or English</span></li>
           <li><span class="el">1 γύρος διορθώσεων</span><span class="en">1 round of changes</span></li>
         </ul>
-        <a class="btn" data-buy="basic" href="#"><span class="el">Παραγγελία Basic</span><span class="en">Order Basic</span></a>
-      </div>
-      <div class="plan hot">
-        <h3 class="gold">Premium</h3>
-        <p class="for"><span class="el">Για όσους το θέλουν εντελώς δικό τους</span><span class="en">For couples who want it entirely their own</span></p>
-        <div class="price"><span data-price="premium"></span></div>
-        <ul>
-          <li><span class="el">Όλα του Basic</span><span class="en">Everything in Basic</span></li>
-          <li><span class="el">Δικό σας domain, π.χ. marianikos.com*</span><span class="en">Your own domain, e.g. emmaandjames.com*</span></li>
-          <li><span class="el">Μονόγραμμα με τα αρχικά σας στην καρτέλα</span><span class="en">Monogram with your initials in the browser tab</span></li>
-          <li><span class="el">Δικοί σας στίχοι και δικά σας χρώματα</span><span class="en">Your own lyrics and your own colours</span></li>
-          <li><span class="el">Έως 3 γύροι διορθώσεων</span><span class="en">Up to 3 rounds of changes</span></li>
-        </ul>
-        <a class="btn pri" data-buy="premium" href="#"><span class="el">Παραγγελία Premium</span><span class="en">Order Premium</span></a>
+        <a class="btn pri" href="order/"><span class="el">Φτιάξτε το δικό σας</span><span class="en">Make your own</span></a>
       </div>
     </div>
-    <p class="small"><span class="el">* Το κόστος του domain (~12 €/χρόνο) το πληρώνετε απευθείας στον πάροχο. Ασφαλής πληρωμή μέσω Whop.</span><span class="en">* The domain itself (~€12/year) is paid directly to the registrar. Secure checkout via Whop.</span></p>
+    <p class="small"><span class="el">Μία τιμή, για όσους καλεσμένους κι αν έχετε. Τη βλέπετε ζωντανά πριν πληρώσετε.</span><span class="en">One price, however many guests you have. You see it live before you pay.</span></p>
   </section>
 
   <section id="faq">
@@ -194,9 +183,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
       <details><summary><span class="el">Μπορούμε να βάλουμε δικό μας τραγούδι;</span><span class="en">Can we use our own song?</span></summary>
         <p><span class="el">Ναι, αν είναι δική σας ηχογράφηση (π.χ. τραγουδάτε ή παίζετε εσείς ή φίλοι σας). Για γνωστές δισκογραφικές ηχογραφήσεις προτείνουμε τις δικές μας πρωτότυπες μελωδίες, γιατί τα πνευματικά δικαιώματα δεν επιτρέπουν να ανεβαίνουν ελεύθερα σε σελίδες.</span><span class="en">Yes, if it is your own recording (you, or friends, singing or playing). For well-known commercial recordings we suggest one of our original tunes, because copyright does not allow them to be published freely on web pages.</span></p></details>
       <details><summary><span class="el">Πόσο γρήγορα το παίρνουμε;</span><span class="en">How fast do we get it?</span></summary>
-        <p><span class="el">Μέσα σε 48 ώρες από τη στιγμή που θα συμπληρώσετε τη φόρμα, συνήθως πολύ νωρίτερα.</span><span class="en">Within 48 hours of filling in the form, usually much sooner.</span></p></details>
+        <p><span class="el">Μέσα σε 48 ώρες από την πληρωμή.</span><span class="en">Within 48 hours of payment.</span></p></details>
       <details><summary><span class="el">Μπορούμε να αλλάξουμε κάτι μετά;</span><span class="en">Can we change something afterwards?</span></summary>
-        <p><span class="el">Ναι. Το Basic έχει 1 γύρο διορθώσεων και το Premium έως 3. Το λινκ μένει το ίδιο, οπότε όσοι το έχουν ήδη βλέπουν αυτόματα την καινούρια εκδοχή.</span><span class="en">Yes. Basic includes 1 round of changes and Premium up to 3. The link stays the same, so anyone who already has it sees the new version automatically.</span></p></details>
+        <p><span class="el">Ναι, περιλαμβάνεται 1 γύρος διορθώσεων. Το λινκ μένει το ίδιο, οπότε όσοι το έχουν ήδη βλέπουν αυτόματα την καινούρια εκδοχή.</span><span class="en">Yes, 1 round of changes is included. The link stays the same, so anyone who already has it sees the new version automatically.</span></p></details>
       <details><summary><span class="el">Πόσο καιρό μένει online;</span><span class="en">How long does it stay online?</span></summary>
         <p><span class="el">Μέχρι και 3 μήνες μετά τον γάμο σας. Δεν εμφανίζεται στο Google· το βλέπουν μόνο όσοι έχουν το λινκ.</span><span class="en">Until 3 months after your wedding. It does not show up on Google; only people with the link can see it.</span></p></details>
       <details><summary><span class="el">Είναι πρόσκληση;</span><span class="en">Is it an invitation?</span></summary>
@@ -208,7 +197,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
 
   <div class="final">
     <h2 class="gold"><span class="el">Πατήστε Play στη μεγάλη σας είδηση</span><span class="en">Press Play on your big news</span></h2>
-    <div class="cta" style="justify-content:center"><a class="btn pri" href="#pricing"><span class="el">Δείτε τα πακέτα</span><span class="en">See packages</span></a></div>
+    <div class="cta" style="justify-content:center"><a class="btn pri" href="order/"><span class="el">Φτιάξτε το δικό σας</span><span class="en">Make your own</span></a></div>
   </div>
 
   <footer><b class="gold serif" style="font-style:italic;font-size:18px">Save the Song</b> by Skout Studio<span data-show="ig"> · <a data-ig href="#">Instagram</a></span></footer>
@@ -223,9 +212,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
     basic: 19, basicWas: 29,        // launch price and regular price
     offerCount: 10,                 // set offer:false to end the launch offer
     offer: true,
-    premium: 59,
-    whopBasic: '',                  // paste the Whop checkout link for Basic
-    whopPremium: '',                // paste the Whop checkout link for Premium
     instagram: ''                   // e.g. 'https://instagram.com/skoutstudio'
   };
 
@@ -240,7 +226,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
     const showOffer = CONFIG.offer && CONFIG.basicWas > CONFIG.basic;
     document.querySelector('[data-price=basic]').textContent = fmt(showOffer ? CONFIG.basic : CONFIG.basicWas);
     document.querySelector('[data-price=basicWas]').textContent = showOffer ? fmt(CONFIG.basicWas) : '';
-    document.querySelector('[data-price=premium]').textContent = fmt(CONFIG.premium);
     document.querySelectorAll('[data-show=offer]').forEach(e => e.hidden = !showOffer);
     document.querySelectorAll('[data-v=offerCount]').forEach(e => e.textContent = CONFIG.offerCount);
   };
@@ -249,11 +234,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
 
   let tt;
   const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); };
-  document.querySelectorAll('[data-buy]').forEach(a => {
-    const url = a.dataset.buy === 'basic' ? CONFIG.whopBasic : CONFIG.whopPremium;
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-    else a.addEventListener('click', e => { e.preventDefault(); toast(root.dataset.l === 'el' ? 'Οι παραγγελίες ανοίγουν πολύ σύντομα!' : 'Orders open very soon!'); });
-  });
   document.querySelectorAll('[data-show=ig]').forEach(e => e.hidden = !CONFIG.instagram);
   document.querySelectorAll('[data-ig]').forEach(a => { a.href = CONFIG.instagram; a.target = '_blank'; a.rel = 'noopener'; });
 
