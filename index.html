@@ -71,7 +71,7 @@ a.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .plan h3{margin:0;font:italic 500 32px "EB Garamond",serif}
 .plan .for{color:var(--soft);margin:2px 0 14px;font-size:15px}
 .plan.hot .for{color:#d5dcef}
-.price{font:600 46px/1 "EB Garamond",serif}.price s{font-size:24px;color:var(--soft);margin-left:8px;font-weight:500}
+.price{font:600 46px/1 "EB Garamond",serif}.price .vat{font:500 16px Commissioner,sans-serif;color:#d5dcef;margin-left:6px}.price s{font-size:24px;color:var(--soft);margin-left:8px;font-weight:500}
 .offer{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:4px 10px;border-radius:999px}
 .plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
 .plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(230,207,159,.12)}
@@ -126,7 +126,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
     <p class="lead"><span class="el">Τρία βήματα, χωρίς ραντεβού και χωρίς πολλά μηνύματα.</span><span class="en">Three steps, no meetings, no back-and-forth.</span></p>
     <div class="steps">
       <div class="step"><b><span class="el">Το φτιάχνετε και το βλέπετε</span><span class="en">Make it and see it</span></b><p><span class="el">Ονόματα, ημερομηνία, φωτογραφία, χρώματα, τραγούδι: περίπου 3 λεπτά, με τη σελίδα σας να στήνεται ζωντανά μπροστά σας.</span><span class="en">Names, date, photo, colours, song: about 3 minutes, with your page coming together live in front of you.</span></p></div>
-      <div class="step"><b><span class="el">Πληρώνετε</span><span class="en">Pay</span></b><p><span class="el">Με κάρτα, Apple Pay ή Google Pay, μέσω ασφαλούς σελίδας πληρωμής. Οι φόροι υπολογίζονται αυτόματα.</span><span class="en">By card, Apple Pay or Google Pay, through a secure checkout. Taxes calculated automatically.</span></p></div>
+      <div class="step"><b><span class="el">Πληρώνετε</span><span class="en">Pay</span></b><p><span class="el">Με κάρτα, Apple Pay ή Google Pay, μέσω ασφαλούς σελίδας πληρωμής. Ο ΦΠΑ προστίθεται στο ταμείο, ανάλογα με τη χώρα σας.</span><span class="en">By card, Apple Pay or Google Pay, through a secure checkout. VAT is added at checkout, based on your country.</span></p></div>
       <div class="step"><b><span class="el">Παίρνετε το λινκ σας</span><span class="en">Get your link</span></b><p><span class="el">Μέσα σε 48 ώρες σας στέλνουμε το έτοιμο λινκ. Το μοιράζεστε με όλους με ένα πάτημα.</span><span class="en">Within 48 hours we send your finished link. Share it with everyone in one tap.</span></p></div>
     </div>
   </section>
@@ -162,7 +162,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
       <div class="plan hot">
         <h3 class="gold">Save the Song</h3>
         <p class="for"><span class="el">Όλα όσα χρειάζεστε για να το στείλετε σε όλους</span><span class="en">Everything you need to send it to everyone</span></p>
-        <div class="price"><span data-price="basic"></span><s data-price="basicWas"></s></div>
+        <div class="price"><span data-price="basic"></span><s data-price="basicWas"></s> <small class="vat"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small></div>
         <span class="offer" data-show="offer"><span class="el">Τιμή εκκίνησης · μόνο για τα πρώτα <span data-v="offerCount"></span> ζευγάρια</span><span class="en">Launch price · first <span data-v="offerCount"></span> couples only</span></span>
         <ul>
           <li><span class="el">Δικό σας λινκ, π.χ. …/maria-nikos</span><span class="en">Your own link, e.g. …/emma-james</span></li>
@@ -192,7 +192,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
       <details><summary><span class="el">Είναι πρόσκληση;</span><span class="en">Is it an invitation?</span></summary>
         <p><span class="el">Είναι save the date: λέει στους δικούς σας να κρατήσουν τη μέρα, μήνες πριν. Δουλεύει σε κάθε κινητό και υπολογιστή, χωρίς εφαρμογή.</span><span class="en">It is a save the date: it tells your people to keep the day free, months ahead. It works on any phone or computer, no app needed.</span></p></details>
       <details><summary><span class="el">Πώς πληρώνουμε;</span><span class="en">How do we pay?</span></summary>
-        <p><span class="el">Με κάρτα, Apple Pay ή Google Pay μέσω της ασφαλούς σελίδας πληρωμής του Whop. Οι φόροι υπολογίζονται αυτόματα.</span><span class="en">By card, Apple Pay or Google Pay through Whop's secure checkout. Taxes are calculated automatically.</span></p></details>
+        <p><span class="el">Με κάρτα, Apple Pay ή Google Pay μέσω της ασφαλούς σελίδας πληρωμής του Whop. Ο ΦΠΑ προστίθεται στο ταμείο, ανάλογα με τη χώρα σας.</span><span class="en">By card, Apple Pay or Google Pay through Whop's secure checkout. VAT is added at checkout, based on your country.</span></p></details>
     </div>
   </section>
 

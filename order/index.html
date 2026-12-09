@@ -188,13 +188,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <label for="notes"><span class="el">Κάτι που θέλετε να ξέρουμε;</span><span class="en">Anything we should know?</span> <small><span class="el">(προαιρετικό)</span><span class="en">(optional)</span></small></label>
             <textarea id="notes" maxlength="600"></textarea>
             <div class="sum" id="sum"></div>
-            <div class="price"><b id="price"></b><s id="was"></s><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span></div>
+            <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span></div>
             <label class="check"><input type="checkbox" id="terms"><span><span class="el">Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να φτιαχτεί και να σταλεί η σελίδα μας.</span><span class="en">I agree that my details are used only to make and deliver our page.</span></span></label>
             <ul class="trust">
               <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 48 ώρες</span><span class="en">Your page ready within 48 hours</span></li>
               <li><span class="el">Τη βλέπετε πριν τη στείλετε σε κανέναν · 1 γύρος διορθώσεων περιλαμβάνεται</span><span class="en">You see it before you send it to anyone · 1 round of changes included</span></li>
               <li><span class="el">Μία τιμή, για όσους καλεσμένους κι αν έχετε</span><span class="en">One price, however many guests you have</span></li>
-              <li><span class="el">Ασφαλής πληρωμή μέσω Whop · κάρτα, Apple Pay, Google Pay</span><span class="en">Secure checkout via Whop · card, Apple Pay, Google Pay</span></li>
+              <li><span class="el">Ασφαλής πληρωμή μέσω Whop · κάρτα, Apple Pay, Google Pay · ο ΦΠΑ υπολογίζεται στο ταμείο ανάλογα με τη χώρα σας</span><span class="en">Secure checkout via Whop · card, Apple Pay, Google Pay · VAT is calculated at checkout based on your country</span></li>
             </ul>
             <p class="err" id="e5" role="alert"></p>
           </fieldset>
@@ -381,13 +381,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   function refresh() {
     const s = steps[step - 1];
     $('snName').textContent = s.dataset['name' + (L() === 'el' ? 'El' : 'En')];
-    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(CONFIG.price)}`, `Continue to payment · ${money(CONFIG.price)}`);
+    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(CONFIG.price)} + ΦΠΑ`, `Continue to payment · ${money(CONFIG.price)} + VAT`);
     $('price').textContent = money(CONFIG.price);
     const off = CONFIG.offer && CONFIG.was > CONFIG.price;
     $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = !off || PAID;
     $('price').parentElement.hidden = PAID;
     $('place').placeholder = pLang() === 'el' ? 'π.χ. Κατερίνη' : 'e.g. Santorini';
-    $('pay').textContent = t(`Πληρωμή · ${money(CONFIG.price)}`, `Pay · ${money(CONFIG.price)}`);
+    $('pay').textContent = t(`Πληρωμή · ${money(CONFIG.price)} + ΦΠΑ`, `Pay · ${money(CONFIG.price)} + VAT`);
     if (step === 5) summary();
   }
   function summary() {
