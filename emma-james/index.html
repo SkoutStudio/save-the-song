@@ -6,14 +6,14 @@
 <title>Emma &amp; James – Save the date</title>
 <meta name="description" content="Save the date! Saturday, September 18, 2027, Santorini.">
 <meta name="theme-color" content="#22101a">
-<link rel="icon" href="favicon.ico?v=2" sizes="any">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://skoutstudio.github.io/save-the-song/emma-james/">
 <meta property="og:title" content="Emma &amp; James · Save the date">
 <meta property="og:description" content="Save the date! Saturday, September 18, 2027 · Santorini">
-<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/emma-james/og.jpg?v=2">
+<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/emma-james/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Emma &amp; James · Save the date · 18.09.2027">
@@ -299,7 +299,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   let playing = false, cur = -1;
   const setLine = i => { if (i === cur) return; cur = i; lines.forEach((l, k) => l.classList.toggle('on', k === i)); };
   // [second, line]: line follows the song's sections (intro, verses, choruses, outro)
-  const CUES = [[0.0,0],[7.83,1],[15.66,2],[23.49,3],[31.32,4],[39.15,0],[46.98,1],[54.81,3],[62.64,4],[70.47,0]];
+  const CUES = [[0,0],[7,1],[14,2],[27,0],[46,1],[65,3],[79,4],[93,0],[107,1],[120,2],[132,3],[147,4],[161,3],[175,4],[187,0]];
   function syncLyrics(t) { let i = 0; for (const [s, l] of CUES) if (t >= s) i = l; setLine(i); }
   function setPlaying(on) {
     if (on === playing) return;

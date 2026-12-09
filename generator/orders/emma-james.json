@@ -11,9 +11,70 @@
   "palette": "rose",
   "cover_style": "natural",
   "photo": "../photos/emma-james.png",
-  "song": "../music/waltz-g.mp3",
-  "cue_step": 7.83,
+  "song": "../music/marry-you-giannis.mp3",
   "start": "2026-12-09",
   "sample": true,
-  "version": 2
+  "version": 3,
+  "cues": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      27,
+      0
+    ],
+    [
+      46,
+      1
+    ],
+    [
+      65,
+      3
+    ],
+    [
+      79,
+      4
+    ],
+    [
+      93,
+      0
+    ],
+    [
+      107,
+      1
+    ],
+    [
+      120,
+      2
+    ],
+    [
+      132,
+      3
+    ],
+    [
+      147,
+      4
+    ],
+    [
+      161,
+      3
+    ],
+    [
+      175,
+      4
+    ],
+    [
+      187,
+      0
+    ]
+  ]
 }

@@ -6,14 +6,14 @@
 <title>Μαρία &amp; Νίκος – Save the date</title>
 <meta name="description" content="Κράτα τη μέρα! Σάββατο 12 Ιουνίου 2027, Ναύπλιο.">
 <meta name="theme-color" content="#10241a">
-<link rel="icon" href="favicon.ico?v=3" sizes="any">
-<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v=4" sizes="any">
+<link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="el_GR">
 <meta property="og:url" content="https://skoutstudio.github.io/save-the-song/maria-nikos/">
 <meta property="og:title" content="Μαρία &amp; Νίκος · Save the date">
 <meta property="og:description" content="Κράτα τη μέρα! Σάββατο 12 Ιουνίου 2027 · Ναύπλιο">
-<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/maria-nikos/og.jpg?v=3">
+<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/maria-nikos/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Μαρία &amp; Νίκος · Save the date · 12.06.2027">
@@ -299,7 +299,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   let playing = false, cur = -1;
   const setLine = i => { if (i === cur) return; cur = i; lines.forEach((l, k) => l.classList.toggle('on', k === i)); };
   // [second, line]: line follows the song's sections (intro, verses, choruses, outro)
-  const CUES = [[0.0,0],[7.5,1],[15.0,2],[22.5,3],[30.0,4],[37.5,0],[45.0,1],[52.5,3],[60.0,4],[67.5,0]];
+  const CUES = [[0,0],[7,1],[14,2],[27,0],[46,1],[65,3],[79,4],[93,0],[107,1],[120,2],[132,3],[147,4],[161,3],[175,4],[187,0]];
   function syncLyrics(t) { let i = 0; for (const [s, l] of CUES) if (t >= s) i = l; setLine(i); }
   function setPlaying(on) {
     if (on === playing) return;
