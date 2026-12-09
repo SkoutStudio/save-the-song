@@ -1,47 +1,269 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" data-l="el">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Save the Song by Skout Studio</title>
 <meta name="description" content="Το save the date σας, σαν το νέο σας τραγούδι. Your save the date, as your new single.">
 <meta name="theme-color" content="#0b1630">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skoutstudio.github.io/save-the-song/">
 <meta property="og:title" content="Save the Song by Skout Studio">
 <meta property="og:description" content="Το save the date σας, σαν το νέο σας τραγούδι · Your save the date, as your new single">
-<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/emma-james/og.jpg">
+<meta property="og:image" content="https://skoutstudio.github.io/save-the-song/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07090f;--gold:#e6cf9f;--cream:#f2f0ea;--soft:#aab0bd;--line:rgba(230,207,159,.3)}
+:root{color-scheme:dark;--bg:#060b1a;--card:#0e1730;--wine:#1c3a7a;--wine2:#2a54a8;--gold:#e6cf9f;--cream:#f2f0ea;--soft:#a9b3c9;--line:rgba(230,207,159,.28)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(80% 50% at 50% 0%,#1a2238,transparent 70%),var(--bg);color:var(--cream);font:16px/1.5 Commissioner,system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:56px 22px 60px;text-align:center}
+html{scroll-behavior:smooth}
+html[data-l=el] .en,html[data-l=en] .el{display:none!important}
+body{margin:0;background:radial-gradient(90% 50% at 50% -5%,rgba(42,84,168,.55),transparent 70%),var(--bg);color:var(--cream);font:16px/1.55 Commissioner,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 .gold{background:linear-gradient(100deg,#f7ead0,#e6cf9f 45%,#c9a66b);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font:italic 500 clamp(44px,11vw,72px)/1 "EB Garamond",serif;margin:0}
-.by{margin:10px 0 0;color:var(--soft);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-.lead{margin:26px auto 0;max-width:560px;font-size:18px}
-.lead span{display:block;color:var(--soft);font-size:16px;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:40px}
-a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#10131c;transition:transform .2s}
+.serif{font-family:"EB Garamond",serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 0 8px}
+.brand{font:italic 500 24px "EB Garamond",serif;text-decoration:none}
+.brand small{font:500 11px Commissioner,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-left:6px;font-style:normal}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--soft);font:600 13px Commissioner,sans-serif;padding:7px 12px;cursor:pointer}
+html[data-l=el] .lang [data-set=el],html[data-l=en] .lang [data-set=en]{background:var(--gold);color:#0b1630}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:34px 0 30px}
+h1{font:italic 500 clamp(46px,8vw,84px)/1 "EB Garamond",serif;margin:0}
+.tag{font:400 clamp(20px,3.2vw,26px)/1.35 "EB Garamond",serif;margin:18px 0 0;color:var(--cream)}
+.sub{color:var(--soft);margin:14px 0 0;max-width:480px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Commissioner,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--cream)}
+.btn.pri{background:linear-gradient(100deg,#f7ead0,#d6b57e);color:#0b1630;border:0;box-shadow:0 12px 30px -12px rgba(230,207,159,.6)}
+.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.phone{justify-self:center;width:300px;height:620px;border-radius:44px;padding:12px;background:#111522;box-shadow:0 0 0 1px rgba(230,207,159,.35),0 40px 90px -30px rgba(42,84,168,.9);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:33px;overflow:hidden;position:relative;background:#000}
+.phone iframe{border:0;width:390px;height:801px;transform:scale(.705);transform-origin:0 0;position:absolute;left:0;top:0}
+.phone .note{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--soft);font-size:13px}
+.ex{display:flex;gap:8px;justify-content:center;margin-top:44px}
+.ex button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 12px;font:500 13px Commissioner,sans-serif;cursor:pointer}
+.ex button[aria-pressed=true]{color:#0b1630;background:var(--gold);border-color:var(--gold)}
+section{padding:56px 0 8px}
+h2{font:italic 500 clamp(32px,5.4vw,46px)/1.1 "EB Garamond",serif;margin:0 0 8px;text-align:center}
+.lead{text-align:center;color:var(--soft);margin:0 auto 30px;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(14,23,48,.7)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#f7ead0,#c9a66b);color:#0b1630;font:700 16px Commissioner,sans-serif;margin-bottom:12px}
+.step b{display:block;font-size:18px;margin-bottom:4px}.step p{margin:0;color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.feat li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(14,23,48,.55);border:1px solid rgba(230,207,159,.14)}
+.feat svg{flex:none;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+a.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);transition:transform .2s}
 a.card:hover{transform:translateY(-3px)}
 a.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.card div{padding:14px 16px 18px}
-.card b{display:block;font:italic 500 26px "EB Garamond",serif}
-.card small{color:var(--soft)}
-footer{margin-top:44px;color:var(--soft);font-size:14px}
+.card div{padding:14px 16px 18px}.card b{display:block;font:italic 500 26px "EB Garamond",serif}.card small{color:var(--soft)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:780px;margin:0 auto}
+.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;background:var(--card);display:flex;flex-direction:column}
+.plan.hot{background:linear-gradient(170deg,var(--wine2),var(--wine) 55%,#0f2252);border-color:rgba(230,207,159,.55)}
+.plan h3{margin:0;font:italic 500 32px "EB Garamond",serif}
+.plan .for{color:var(--soft);margin:2px 0 14px;font-size:15px}
+.plan.hot .for{color:#d5dcef}
+.price{font:600 46px/1 "EB Garamond",serif}.price s{font-size:24px;color:var(--soft);margin-left:8px;font-weight:500}
+.offer{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:4px 10px;border-radius:999px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(230,207,159,.12)}
+.plan li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:5px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plan .btn{width:100%}
+.small{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+details{border-bottom:1px solid rgba(230,207,159,.18);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font:400 24px "EB Garamond",serif;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 14px;color:var(--soft)}
+.faq{max-width:720px;margin:0 auto}
+.final{text-align:center;padding:60px 0 20px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30px,env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#14203f;border:1px solid var(--line);padding:12px 18px;border-radius:14px;transition:.35s;max-width:90vw;text-align:center;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.sub{margin-left:auto;margin-right:auto}.cta{justify-content:center}.steps{grid-template-columns:1fr}.prices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.card{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1 class="gold">Save the Song</h1>
-  <p class="by">by Skout Studio</p>
-  <p class="lead">Το save the date σας, σαν το νέο σας τραγούδι.<span>Your save the date, as your new single.</span></p>
-  <div class="grid">
-    <a class="card" href="maria-nikos/"><img src="maria-nikos/cover.jpg" alt="Μαρία & Νίκος, Ναύπλιο"><div><b>Μαρία &amp; Νίκος</b><small>Ναύπλιο · Ελληνικά</small></div></a>
-    <a class="card" href="emma-james/"><img src="emma-james/cover.jpg" alt="Emma & James, Santorini"><div><b>Emma &amp; James</b><small>Santorini · English</small></div></a>
+<div class="wrap">
+  <nav>
+    <a class="brand gold" href="./">Save the Song<small>by Skout Studio</small></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-set="el">ΕΛ</button><button type="button" data-set="en">EN</button></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1 class="gold">Save the Song</h1>
+      <p class="tag"><span class="el">Το save the date σας, σαν το νέο σας τραγούδι.</span><span class="en">Your save the date, as your new single.</span></p>
+      <p class="sub"><span class="el">Ένα λινκ που ανοίγει σαν player: η φωτογραφία σας, το τραγούδι σας, στίχοι με την ημερομηνία και τον τόπο του γάμου, αντίστροφη μέτρηση και κουμπί για το ημερολόγιο. Το στέλνετε σε Viber, WhatsApp ή Messenger και οι καλεσμένοι πατάνε Play.</span><span class="en">A link that opens like a music player: your photo, your song, lyrics with your date and place, a countdown and an add-to-calendar button. Send it on WhatsApp, Messenger or iMessage and your guests press Play.</span></p>
+      <div class="cta">
+        <a class="btn pri" href="#pricing"><span class="el">Θέλω το δικό μας</span><span class="en">I want ours</span></a>
+        <a class="btn" href="#samples"><span class="el">Δείτε δείγματα</span><span class="en">See samples</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr"><iframe id="demo" title="Save the Song sample" src="emma-james/" loading="lazy"></iframe></div>
+        <div class="note"><span class="el">Ζωντανό δείγμα · πατήστε Play</span><span class="en">Live sample · press Play</span></div></div>
+      <div class="ex" role="group" aria-label="Sample">
+        <button type="button" data-demo="maria-nikos/" aria-pressed="false">Μαρία &amp; Νίκος</button>
+        <button type="button" data-demo="emma-james/" aria-pressed="true">Emma &amp; James</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="how">
+    <h2 class="gold"><span class="el">Πώς δουλεύει</span><span class="en">How it works</span></h2>
+    <p class="lead"><span class="el">Τρία βήματα, χωρίς ραντεβού και χωρίς πολλά μηνύματα.</span><span class="en">Three steps, no meetings, no back-and-forth.</span></p>
+    <div class="steps">
+      <div class="step"><b><span class="el">Διαλέγετε πακέτο</span><span class="en">Pick a package</span></b><p><span class="el">Πληρώνετε με κάρτα, Apple Pay ή Google Pay. Ο ΦΠΑ περιλαμβάνεται.</span><span class="en">Pay by card, Apple Pay or Google Pay. Taxes included.</span></p></div>
+      <div class="step"><b><span class="el">Μας στέλνετε τα στοιχεία</span><span class="en">Send us your details</span></b><p><span class="el">Μια σύντομη φόρμα, περίπου 3 λεπτά: ονόματα, ημερομηνία, τόπος, φωτογραφία, χρώμα, τραγούδι.</span><span class="en">A short form, about 3 minutes: names, date, place, photo, colour, song.</span></p></div>
+      <div class="step"><b><span class="el">Παίρνετε το λινκ σας</span><span class="en">Get your link</span></b><p><span class="el">Μέσα σε 48 ώρες σας στέλνουμε το έτοιμο λινκ. Το μοιράζεστε με όλους με ένα πάτημα.</span><span class="en">Within 48 hours we send your finished link. Share it with everyone in one tap.</span></p></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2 class="gold"><span class="el">Τι περιλαμβάνει</span><span class="en">What's inside</span></h2>
+    <p class="lead"><span class="el">Δουλεύει σε κάθε κινητό, χωρίς εφαρμογή.</span><span class="en">Works on every phone, no app needed.</span></p>
+    <ul class="feat">
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span><span class="el">Η φωτογραφία σας ως εξώφυλλο «νέου single»</span><span class="en">Your photo as the cover of a "new single"</span></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><span class="el">Τραγούδι με στίχους που αλλάζουν με τη μουσική</span><span class="en">A song with lyrics that move with the music</span></span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span><span class="el">Αντίστροφη μέτρηση μέχρι τη μεγάλη μέρα</span><span class="en">Countdown to the big day</span></span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span class="el">«Pre-save»: προσθήκη στο ημερολόγιο Google και iPhone</span><span class="en">"Pre-save": add to Google or Apple calendar</span></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><span class="el">Όμορφη προεπισκόπηση όταν στέλνεται σε Viber, WhatsApp, Messenger</span><span class="en">A beautiful preview when shared on WhatsApp, Messenger, iMessage</span></span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><span><span class="el">Player και στην οθόνη κλειδώματος του κινητού</span><span class="en">Player on the phone's lock screen too</span></span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7A2 2 0 0 1 12 22z"/></svg><span><span class="el">5 χρωματικές παλέτες, ελληνικά ή αγγλικά</span><span class="en">5 colour palettes, Greek or English</span></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg><span><span class="el">Μικρές εκπλήξεις στα κουμπιά για τους καλεσμένους</span><span class="en">Little surprises behind the buttons for your guests</span></span></li>
+    </ul>
+  </section>
+
+  <section id="samples">
+    <h2 class="gold"><span class="el">Δείγματα</span><span class="en">Samples</span></h2>
+    <p class="lead"><span class="el">Ανοίξτε τα στο κινητό σας, όπως θα τα δουν οι καλεσμένοι.</span><span class="en">Open them on your phone, just as your guests will.</span></p>
+    <div class="samples">
+      <a class="card" href="maria-nikos/"><img src="maria-nikos/cover.jpg" alt="Μαρία & Νίκος, Ναύπλιο" loading="lazy"><div><b>Μαρία &amp; Νίκος</b><small><span class="el">Ναύπλιο · στα ελληνικά · παλέτα φασκόμηλο</span><span class="en">Nafplio · in Greek · sage palette</span></small></div></a>
+      <a class="card" href="emma-james/"><img src="emma-james/cover.jpg" alt="Emma & James, Santorini" loading="lazy"><div><b>Emma &amp; James</b><small><span class="el">Σαντορίνη · στα αγγλικά · παλέτα ροζ</span><span class="en">Santorini · in English · rose palette</span></small></div></a>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="gold"><span class="el">Πακέτα</span><span class="en">Packages</span></h2>
+    <p class="lead"><span class="el">Μία πληρωμή. Χωρίς συνδρομή.</span><span class="en">One payment. No subscription.</span></p>
+    <div class="prices">
+      <div class="plan">
+        <h3 class="gold">Basic</h3>
+        <p class="for"><span class="el">Όλα όσα χρειάζεστε για να το στείλετε σε όλους</span><span class="en">Everything you need to send it to everyone</span></p>
+        <div class="price"><span data-price="basic"></span><s data-price="basicWas"></s></div>
+        <span class="offer" data-show="offer"><span class="el">Τιμή εκκίνησης · μόνο για τα πρώτα <span data-v="offerCount"></span> ζευγάρια</span><span class="en">Launch price · first <span data-v="offerCount"></span> couples only</span></span>
+        <ul>
+          <li><span class="el">Δικό σας λινκ, π.χ. …/maria-nikos</span><span class="en">Your own link, e.g. …/emma-james</span></li>
+          <li><span class="el">Η φωτογραφία σας, 1 παλέτα από τις 5</span><span class="en">Your photo, 1 of 5 palettes</span></li>
+          <li><span class="el">Τραγούδι από τη βιβλιοθήκη μας ή δική σας ηχογράφηση</span><span class="en">A song from our library or your own recording</span></li>
+          <li><span class="el">Στίχοι με τα στοιχεία του γάμου, αντίστροφη μέτρηση, ημερολόγιο</span><span class="en">Lyrics with your details, countdown, calendar</span></li>
+          <li><span class="el">1 γύρος διορθώσεων</span><span class="en">1 round of changes</span></li>
+        </ul>
+        <a class="btn" data-buy="basic" href="#"><span class="el">Παραγγελία Basic</span><span class="en">Order Basic</span></a>
+      </div>
+      <div class="plan hot">
+        <h3 class="gold">Premium</h3>
+        <p class="for"><span class="el">Για όσους το θέλουν εντελώς δικό τους</span><span class="en">For couples who want it entirely their own</span></p>
+        <div class="price"><span data-price="premium"></span></div>
+        <ul>
+          <li><span class="el">Όλα του Basic</span><span class="en">Everything in Basic</span></li>
+          <li><span class="el">Δικό σας domain, π.χ. marianikos.com*</span><span class="en">Your own domain, e.g. emmaandjames.com*</span></li>
+          <li><span class="el">Μονόγραμμα με τα αρχικά σας στην καρτέλα</span><span class="en">Monogram with your initials in the browser tab</span></li>
+          <li><span class="el">Δικοί σας στίχοι και δικά σας χρώματα</span><span class="en">Your own lyrics and your own colours</span></li>
+          <li><span class="el">Έως 3 γύροι διορθώσεων</span><span class="en">Up to 3 rounds of changes</span></li>
+        </ul>
+        <a class="btn pri" data-buy="premium" href="#"><span class="el">Παραγγελία Premium</span><span class="en">Order Premium</span></a>
+      </div>
+    </div>
+    <p class="small"><span class="el">* Το κόστος του domain (~12 €/χρόνο) το πληρώνετε απευθείας στον πάροχο. Ασφαλής πληρωμή μέσω Whop.</span><span class="en">* The domain itself (~€12/year) is paid directly to the registrar. Secure checkout via Whop.</span></p>
+  </section>
+
+  <section id="faq">
+    <h2 class="gold"><span class="el">Συχνές ερωτήσεις</span><span class="en">FAQ</span></h2>
+    <div class="faq">
+      <details><summary><span class="el">Μπορούμε να βάλουμε δικό μας τραγούδι;</span><span class="en">Can we use our own song?</span></summary>
+        <p><span class="el">Ναι, αν είναι δική σας ηχογράφηση (π.χ. τραγουδάτε ή παίζετε εσείς ή φίλοι σας). Για γνωστές δισκογραφικές ηχογραφήσεις προτείνουμε τις δικές μας πρωτότυπες μελωδίες, γιατί τα πνευματικά δικαιώματα δεν επιτρέπουν να ανεβαίνουν ελεύθερα σε σελίδες.</span><span class="en">Yes, if it is your own recording (you, or friends, singing or playing). For well-known commercial recordings we suggest one of our original tunes, because copyright does not allow them to be published freely on web pages.</span></p></details>
+      <details><summary><span class="el">Πόσο γρήγορα το παίρνουμε;</span><span class="en">How fast do we get it?</span></summary>
+        <p><span class="el">Μέσα σε 48 ώρες από τη στιγμή που θα συμπληρώσετε τη φόρμα, συνήθως πολύ νωρίτερα.</span><span class="en">Within 48 hours of filling in the form, usually much sooner.</span></p></details>
+      <details><summary><span class="el">Μπορούμε να αλλάξουμε κάτι μετά;</span><span class="en">Can we change something afterwards?</span></summary>
+        <p><span class="el">Ναι. Το Basic έχει 1 γύρο διορθώσεων και το Premium έως 3. Το λινκ μένει το ίδιο, οπότε όσοι το έχουν ήδη βλέπουν αυτόματα την καινούρια εκδοχή.</span><span class="en">Yes. Basic includes 1 round of changes and Premium up to 3. The link stays the same, so anyone who already has it sees the new version automatically.</span></p></details>
+      <details><summary><span class="el">Πόσο καιρό μένει online;</span><span class="en">How long does it stay online?</span></summary>
+        <p><span class="el">Μέχρι και 3 μήνες μετά τον γάμο σας. Δεν εμφανίζεται στο Google· το βλέπουν μόνο όσοι έχουν το λινκ.</span><span class="en">Until 3 months after your wedding. It does not show up on Google; only people with the link can see it.</span></p></details>
+      <details><summary><span class="el">Είναι πρόσκληση;</span><span class="en">Is it an invitation?</span></summary>
+        <p><span class="el">Είναι save the date: λέει στους δικούς σας να κρατήσουν τη μέρα, μήνες πριν. Δουλεύει σε κάθε κινητό και υπολογιστή, χωρίς εφαρμογή.</span><span class="en">It is a save the date: it tells your people to keep the day free, months ahead. It works on any phone or computer, no app needed.</span></p></details>
+      <details><summary><span class="el">Πώς πληρώνουμε;</span><span class="en">How do we pay?</span></summary>
+        <p><span class="el">Με κάρτα, Apple Pay ή Google Pay μέσω της ασφαλούς σελίδας πληρωμής του Whop. Οι φόροι υπολογίζονται αυτόματα.</span><span class="en">By card, Apple Pay or Google Pay through Whop's secure checkout. Taxes are calculated automatically.</span></p></details>
+    </div>
+  </section>
+
+  <div class="final">
+    <h2 class="gold"><span class="el">Πατήστε Play στη μεγάλη σας είδηση</span><span class="en">Press Play on your big news</span></h2>
+    <div class="cta" style="justify-content:center"><a class="btn pri" href="#pricing"><span class="el">Δείτε τα πακέτα</span><span class="en">See packages</span></a></div>
   </div>
-  <footer>Δείγματα · Samples</footer>
-</main>
+
+  <footer><b class="gold serif" style="font-style:italic;font-size:18px">Save the Song</b> by Skout Studio<span data-show="ig"> · <a data-ig href="#">Instagram</a></span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  // ── Settings: change prices and links here ──
+  const CONFIG = {
+    currency: '€',
+    basic: 19, basicWas: 29,        // launch price and regular price
+    offerCount: 10,                 // set offer:false to end the launch offer
+    offer: true,
+    premium: 59,
+    whopBasic: '',                  // paste the Whop checkout link for Basic
+    whopPremium: '',                // paste the Whop checkout link for Premium
+    instagram: ''                   // e.g. 'https://instagram.com/skoutstudio'
+  };
+
+  const root = document.documentElement;
+  const setLang = l => { root.dataset.l = l; root.lang = l; try { localStorage.setItem('sts-lang', l); } catch (e) {} };
+  let saved = null; try { saved = localStorage.getItem('sts-lang'); } catch (e) {}
+  setLang(saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'));
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  const fmt = n => root.dataset.l === 'el' ? `${n} ${CONFIG.currency}` : `${CONFIG.currency}${n}`;
+  const paint = () => {
+    const showOffer = CONFIG.offer && CONFIG.basicWas > CONFIG.basic;
+    document.querySelector('[data-price=basic]').textContent = fmt(showOffer ? CONFIG.basic : CONFIG.basicWas);
+    document.querySelector('[data-price=basicWas]').textContent = showOffer ? fmt(CONFIG.basicWas) : '';
+    document.querySelector('[data-price=premium]').textContent = fmt(CONFIG.premium);
+    document.querySelectorAll('[data-show=offer]').forEach(e => e.hidden = !showOffer);
+    document.querySelectorAll('[data-v=offerCount]').forEach(e => e.textContent = CONFIG.offerCount);
+  };
+  paint();
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', paint));
+
+  let tt;
+  const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); };
+  document.querySelectorAll('[data-buy]').forEach(a => {
+    const url = a.dataset.buy === 'basic' ? CONFIG.whopBasic : CONFIG.whopPremium;
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else a.addEventListener('click', e => { e.preventDefault(); toast(root.dataset.l === 'el' ? 'Οι παραγγελίες ανοίγουν πολύ σύντομα!' : 'Orders open very soon!'); });
+  });
+  document.querySelectorAll('[data-show=ig]').forEach(e => e.hidden = !CONFIG.instagram);
+  document.querySelectorAll('[data-ig]').forEach(a => { a.href = CONFIG.instagram; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // switch the live sample in the phone
+  const frame = document.getElementById('demo');
+  document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => {
+    frame.src = b.dataset.demo;
+    document.querySelectorAll('[data-demo]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+}
+</script>
 </body>
 </html>
