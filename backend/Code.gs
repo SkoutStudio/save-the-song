@@ -8,7 +8,7 @@
  */
 const SETTINGS = {
   folderName: 'Save the Song – παραγγελίες',
-  checkout: '',          // Whop checkout link for Basic (same as in order/index.html)
+  checkout: 'https://whop.com/checkout/plan_81P2uuHvLbzzo',   // Whop checkout link for Basic (same as in order/index.html)
   brand: 'Save the Song by Skout Studio'
 };
 
