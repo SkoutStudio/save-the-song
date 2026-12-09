@@ -1,0 +1,36 @@
+# Save the Song by Skout Studio – γεννήτρια σελίδων
+
+Μια παραγγελία = ένα αρχείο JSON στο `orders/`. Μία εντολή φτιάχνει όλη τη σελίδα:
+
+```
+python3 generator/build.py generator/orders/emma-james.json
+```
+
+Βγαίνει στον φάκελο `<slug>/` στη ρίζα του repo (λινκ: `https://skoutstudio.github.io/save-the-song/<slug>/`): `index.html`, εξώφυλλο, εικόνα κλειδώματος, προεπισκόπηση λινκ (og.jpg),
+favicon με τα αρχικά, αρχείο ημερολογίου (.ics) και τραγούδι. Μετά: commit + push και είναι online.
+
+## Πεδία παραγγελίας
+
+| πεδίο | τι είναι | παράδειγμα |
+|---|---|---|
+| `slug` | το τέλος του λινκ | `"emma-james"` |
+| `lang` | `el` ή `en` | `"en"` |
+| `names` | τα δύο ονόματα | `["Emma", "James"]` |
+| `date` | ημερομηνία γάμου | `"2027-09-18"` |
+| `place` / `place_phrase` | τόπος / φράση για τους στίχους | `"Santorini"` / `"in Santorini"`, `"στο Ναύπλιο"` |
+| `palette` | `navy`, `sage`, `rose`, `wine`, `black` | `"rose"` |
+| `cover_style` | `natural` (φυσικά χρώματα) ή `tinted` (ασπρόμαυρη με χρώμα παλέτας) | `"natural"` |
+| `photo` / `photo_focus` | φωτογραφία / ποιο σημείο να κρατήσει στο τετράγωνο κόψιμο | `"../photos/x.jpg"` / `"50% 40%"` |
+| `song` | mp3 (από `music/` ή του πελάτη) | `"../music/waltz-g.mp3"` |
+| `lyrics` | προαιρετικά δικοί τους 5 στίχοι (`{long_date}`, `{place_phrase}` συμπληρώνονται) | |
+| `cues` / `cue_step` | προαιρετικά: χρονισμός στίχων ή κάθε πόσα δευτερόλεπτα αλλάζει στίχος | `7.5` |
+| `date_order` | `dmy` (προεπιλογή) ή `mdy` για ΗΠΑ | |
+| `sample` | `true` μόνο για δείγματα (βάζει τη γραμμή «Δείγμα · Save the Song») | |
+| `version` | ανέβασέ το όταν αλλάζεις εικόνες, για να ανανεωθεί η προεπισκόπηση στο Viber/Messenger | `2` |
+| `base_url` / `out` | πού θα ζουν οι σελίδες (όταν πάρουμε το domain του brand) | |
+
+## Μουσική βιβλιοθήκη (πρωτότυπη, χωρίς πνευματικά δικαιώματα τρίτων)
+- `music/waltz-f.mp3` – music box βαλς σε Φα, 96 BPM, 77 δευτ. (`cue_step` 7.5)
+- `music/waltz-g.mp3` – music box βαλς σε Σολ, 92 BPM, 81 δευτ. (`cue_step` 7.83)
+
+Χρειάζεται: Python 3.9+ με Pillow, ffmpeg/ffprobe, Node με Playwright.

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Save the Song//Skout Studio//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:maria-nikos-20270612@savethesong
+DTSTAMP:20261209T105443Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:Γάμος · Μαρία & Νίκος
+LOCATION:Ναύπλιο
+DESCRIPTION:Save the date! Μαρία & Νίκος\nhttps://skoutstudio.github.io/save-the-song/maria-nikos/
+URL:https://skoutstudio.github.io/save-the-song/maria-nikos/
+END:VEVENT
+END:VCALENDAR

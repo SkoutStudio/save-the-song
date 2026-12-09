@@ -1,0 +1,15 @@
+{
+  "slug": "maria-nikos",
+  "lang": "el",
+  "names": ["Μαρία", "Νίκος"],
+  "date": "2027-06-12",
+  "place": "Ναύπλιο",
+  "place_phrase": "στο Ναύπλιο",
+  "palette": "sage",
+  "cover_style": "natural",
+  "photo": "../photos/maria-nikos.png",
+  "song": "../music/waltz-f.mp3",
+  "start": "2026-12-09",
+  "sample": true,
+  "version": 3
+}
