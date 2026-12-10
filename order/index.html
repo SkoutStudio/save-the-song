@@ -363,26 +363,33 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   }
   // re-apply a few times after a load: some phones fire 'load' before the page is ready to patch
   pv.addEventListener('load', () => { applyPreview(); setTimeout(applyPreview, 250); setTimeout(applyPreview, 1000); });
+  // while a preview page is loading, keep patching it so the sample couple never shows
+  setInterval(() => { if ($('side').classList.contains('open') || matchMedia('(min-width:861px)').matches) applyPreview(); }, 700);
   const warmStyles = () => Object.keys(PALS).forEach(k => getStyle(`${pLang()}-${k}`));
   function applyPreview() {
     let d; try { d = pv.contentDocument; } catch (e) { return; }
-    if (!d || !d.querySelector('.meta')) return;
+    if (!d) return;
+    const q = sel => d.querySelector(sel), set = (sel, txt) => { const el = q(sel); if (el) el.textContent = txt; };
+    // the photo first: whatever else is still loading, the couple must never see the sample photo
+    const img = q('.cover img'), tint = q('.cover .tint');
+    const tinted = (document.querySelector('[name=cover]:checked') || {}).value === 'tinted';
+    if (img) {
+      if (photoURL && img.src !== photoURL) img.src = photoURL;
+      img.style.filter = tinted ? 'grayscale(1) contrast(1.1) brightness(1.25)' : 'none';
+    }
+    if (tint) tint.style.display = tinted ? 'block' : 'none';
     const l = pLang(), n1 = $('n1').value.trim(), n2 = $('n2').value.trim(), place = $('place').value.trim(), date = $('date').value;
     const names = n1 && n2 ? `${n1} & ${n2}` : null;
-    const metaP = d.querySelector('.meta p'), [pn, pp] = metaP.textContent.split(' · ');
-    metaP.textContent = `${names || pn} · ${place || pp}`;
-    if (names) d.querySelector('.foot').textContent = (l === 'el' ? 'Με αγάπη, ' : 'With love, ') + names;
+    const metaP = q('.meta p');
+    if (metaP) { const [pn, pp] = metaP.textContent.split(' · '); metaP.textContent = `${names || pn} · ${place || pp}`; }
+    if (names) set('.foot', (l === 'el' ? 'Με αγάπη, ' : 'With love, ') + names);
     if (date) {
-      d.querySelector('.cover .dt span').textContent = shortDate(date);
-      const rel = d.querySelector('.release p'); rel.textContent = `${longDate(date, l)} · ${place || rel.textContent.split(' · ')[1]}`;
+      set('.cover .dt span', shortDate(date));
+      const rel = q('.release p'); if (rel) rel.textContent = `${longDate(date, l)} · ${place || rel.textContent.split(' · ')[1]}`;
       const li = d.querySelectorAll('#ly li')[2]; const ph = $('phrase').value.trim() || autoPhrase();
-      if (ph) li.textContent = `${longDate(date, l)}, ${ph}.`;
-      if (pv.contentWindow.stsSetDate) pv.contentWindow.stsSetDate(`${date}T00:00:00`);
+      if (li && ph) li.textContent = `${longDate(date, l)}, ${ph}.`;
+      try { if (pv.contentWindow.stsSetDate) pv.contentWindow.stsSetDate(`${date}T00:00:00`); } catch (e) {}
     }
-    if (photoURL) d.querySelector('.cover img').src = photoURL;
-    const tinted = (document.querySelector('[name=cover]:checked') || {}).value === 'tinted';
-    d.querySelector('.cover img').style.filter = tinted ? 'grayscale(1) contrast(1.1) brightness(1.25)' : 'none';
-    d.querySelector('.cover .tint').style.display = tinted ? 'block' : 'none';
   }
 
   // ── steps ──
