@@ -341,12 +341,29 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   // ── live preview (a ready page in the chosen language + palette, then filled in here) ──
   const pv = $('pv');
   let pvKey = '';
+  // Colours only differ in the page's <style>, so a colour change swaps the stylesheet inside the
+  // already-loaded preview instead of reloading it (no flash of the sample couple, no lag).
+  const styleCache = {};
+  const getStyle = key => styleCache[key] || (styleCache[key] = fetch(`../preview/${key}/`).then(r => r.text())
+    .then(h => (h.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || null).catch(() => { delete styleCache[key]; return null; }));
   function loadPreview() {
     const key = `${pLang()}-${palette}`;
     if (key === pvKey) return applyPreview();
+    let d = null; try { d = pv.contentDocument; } catch (e) {}
+    const sameLang = pvKey && pvKey.split('-')[0] === pLang();
+    if (sameLang && d && d.querySelector('.meta') && d.querySelector('style')) {
+      pvKey = key;
+      getStyle(key).then(css => {
+        if (pvKey !== key) return;
+        if (css) { d.querySelector('style').textContent = css; applyPreview(); } else pv.src = `../preview/${key}/`;
+      });
+      return;
+    }
     pvKey = key; pv.src = `../preview/${key}/`;
   }
-  pv.addEventListener('load', applyPreview);
+  // re-apply a few times after a load: some phones fire 'load' before the page is ready to patch
+  pv.addEventListener('load', () => { applyPreview(); setTimeout(applyPreview, 250); setTimeout(applyPreview, 1000); });
+  const warmStyles = () => Object.keys(PALS).forEach(k => getStyle(`${pLang()}-${k}`));
   function applyPreview() {
     let d; try { d = pv.contentDocument; } catch (e) { return; }
     if (!d || !d.querySelector('.meta')) return;
@@ -522,6 +539,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('side').classList.contains('open')) $('closePeek').click(); });
 
   // ── start ──
+  setTimeout(warmStyles, 1500);
   let saved = null; try { saved = localStorage.getItem('sts-lang'); } catch (e) {}
   root.dataset.l = saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'); root.lang = root.dataset.l;
   if (!document.querySelector('[name=plang]:checked')) document.querySelector(`[name=plang][value=${root.dataset.l}]`).checked = true;
