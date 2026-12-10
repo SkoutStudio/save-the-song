@@ -14,6 +14,7 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 DEFAULT_BASE = 'https://skoutstudio.github.io/save-the-song/'  # change when the brand domain is bought
+BRAND_URL = DEFAULT_BASE  # landing page that the credit line on every couple page links to
 
 PALETTES = {
     #          bg        card      wine      wine2     theme     toast     lyrics    soft      tint1     tint2
@@ -44,7 +45,9 @@ TEXT = {
         COPYMANUAL='Αντέγραψε τον σύνδεσμο από τη γραμμή διευθύνσεων', NOBACK='Δεν υπάρχει γυρισμός πια!',
         REPON='Επανάληψη; Μία φορά, για πάντα', REPOFF='Χωρίς επανάληψη', CANTPLAY='Δεν ήταν δυνατή η αναπαραγωγή',
         CALTITLE='Γάμος · {names}',
-        SAMPLE='Δείγμα · <b>Save the Song</b> by Skout Studio · Θέλεις το δικό σου; Στείλε μας μήνυμα',
+        SAMPLE='Δείγμα · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
+        CREDIT='♪ Φτιαγμένο με <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
+        SENDTO='Στείλ’ το στους δικούς σου',
         LYRICS_DEFAULT=['Έχουμε κάτι όμορφο να σου πούμε.', 'Παντρευόμαστε!', '{long_date}, {place_phrase}.',
                         'Θέλουμε γύρω μας όλους όσους αγαπάμε,', 'όπως κι εσένα.'],
         HIDDEN=['κι από εκεί και πέρα', 'η ιστορία συνεχίζεται'],
@@ -60,7 +63,9 @@ TEXT = {
         COPYMANUAL='Copy the link from the address bar', NOBACK='No going back now!',
         REPON='On repeat? Once, forever', REPOFF='Repeat off', CANTPLAY='Could not play the song',
         CALTITLE="{names}' wedding",
-        SAMPLE='Sample · <b>Save the Song</b> by Skout Studio · Want your own? Send us a message',
+        SAMPLE='Sample · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
+        CREDIT='♪ Made with <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
+        SENDTO='Send it to your people',
         LYRICS_DEFAULT=['We have something beautiful to tell you.', "We're getting married!",
                         '{long_date}, {place_phrase}.', 'We want everyone we love around us,', 'and that includes you.'],
         HIDDEN=['and from there on', 'the story continues'],
@@ -155,9 +160,14 @@ def build(order_path):
 
     cover_css = ('' if tinted else '.cover img{filter:none}.cover .tint{display:none}') + \
                 f'\n.cover img{{object-position:{focus}}}'
-    byline = f'  <p class="by">{T["SAMPLE"]}</p>\n' if o.get('sample') else ''
-    if byline:
-        cover_css += '\n.by{margin-top:10px;text-align:center;font-size:13px;color:var(--soft)}'
+    # credit line on every page: the guests are the next customers (order "credit": false hides it)
+    link = e(f"{BRAND_URL}?ref={'sample-' if o.get('sample') else ''}{slug}&utm_source=couple-page")
+    if o.get('sample'):
+        byline = f'  <p class="by">{T["SAMPLE"].format(link=link)}</p>\n'
+    elif o.get('credit', True):
+        byline = f'  <p class="by">{T["CREDIT"].format(link=link)}</p>\n'
+    else:
+        byline = ''
 
     J = lambda x: json.dumps(x, ensure_ascii=False)
     caltitle = o.get('calendar_title') or T['CALTITLE'].format(names=names)
@@ -175,7 +185,7 @@ def build(order_path):
     for k in ['LOVEYOU', 'COPIED', 'COPYMANUAL', 'NOBACK', 'REPON', 'REPOFF', 'CANTPLAY', 'PAUSE', 'PLAY']:
         sub['J_' + k] = J(T[k])
     for k in ['KEEP', 'BADGE', 'LIKE', 'HOWFAR', 'TODAY', 'FROMSTART', 'PLAY', 'NEXT', 'REPEAT', 'SHARE', 'ADDCAL',
-              'LYRICS', 'UNTIL', 'DAYS', 'HOURS', 'MIN', 'SEC', 'WITHLOVE', 'NOTE']:
+              'LYRICS', 'UNTIL', 'DAYS', 'HOURS', 'MIN', 'SEC', 'WITHLOVE', 'NOTE', 'SENDTO']:
         sub['T_' + k] = e(T[k])
     sub['T_NEXTMSG'] = e(T['NEXTMSG'].format(mid_date=mid_date))
     for k, val in pal.items():

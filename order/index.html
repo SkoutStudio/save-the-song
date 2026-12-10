@@ -438,6 +438,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       cover_style: document.querySelector('[name=cover]:checked').value, photo: 'photo.jpg',
       song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : `../../../music/${songChoice()}.mp3`,
       start: new Date().toISOString().slice(0, 10) };
+    try { const r = new URLSearchParams(location.search).get('ref') || localStorage.getItem('sts-ref'); if (r) order.ref = r.slice(0, 60); } catch (e) {}
     if (!own) order.cue_step = songChoice() === 'waltz-g' ? 7.83 : 7.5;
     try {
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
