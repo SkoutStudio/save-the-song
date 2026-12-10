@@ -99,10 +99,16 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   .wrap{padding-bottom:84px}
   .side .hintp{color:var(--cream);text-align:center;font-size:15px;margin:0 0 8px;max-width:330px}
   .side .ok{width:100%;max-width:324px;margin-top:10px;min-height:48px}
+  .opick{width:100%;max-width:340px;margin-top:10px}
+  .opick .pals{grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
+  .opick .pal{padding:4px;font-size:11px}.opick .pal span{height:30px;margin-bottom:3px}
+  .ocov{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .ocov button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:600 13px Commissioner,sans-serif}
+  .ocov button[aria-pressed=true]{background:rgba(230,207,159,.16);border-color:var(--gold);color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){.peek .pk::after{animation:none}}
 .side .hintp:empty{display:none}
-@media(min-width:861px){.side .ok,.side .hintp{display:none}}
+@media(min-width:861px){.side .ok,.side .hintp,.side .opick{display:none!important}}
 @media(min-width:861px){.side .close{display:none}}
 @media(max-width:420px){.pals{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -228,6 +234,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       <p class="hintp" id="hintp"></p>
       <div class="pw" id="pw"><div class="phone" id="pphone"><div class="scr"><iframe id="pv" title="Preview"></iframe></div></div></div>
       <p class="live"><i></i><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></p>
+      <div class="opick" id="opick" hidden>
+        <div class="pals" id="opals"></div>
+        <div class="ocov" id="ocov"><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Χρώματα παλέτας</span><span class="en">Palette tint</span></button></div>
+      </div>
       <button type="button" class="btn pri ok" id="okPeek"></button>
     </aside>
   </div>
@@ -257,10 +267,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   const PALS = { navy: ['#060b1a', '#2a54a8', 'Navy', 'Μπλε'], sage: ['#08130e', '#4c735e', 'Sage', 'Φασκόμηλο'],
     rose: ['#160a0f', '#a35a72', 'Rose', 'Ροζ'], wine: ['#13060a', '#9c2a48', 'Wine', 'Μπορντό'], black: ['#0a0a0b', '#5f5f66', 'Black', 'Μαύρο'] };
   let palette = 'navy';
-  $('pals').innerHTML = Object.entries(PALS).map(([k, [a, b, en, el]]) =>
+  const palHTML = Object.entries(PALS).map(([k, [a, b, en, el]]) =>
     `<button type="button" class="pal" data-p="${k}" aria-pressed="${k === palette}"><span style="background:linear-gradient(135deg,${b},${a})"></span><i class="el" style="font-style:normal">${el}</i><i class="en" style="font-style:normal">${en}</i></button>`).join('');
-  $('pals').addEventListener('click', e => { const b = e.target.closest('.pal'); if (!b) return; palette = b.dataset.p;
-    document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x === b))); loadPreview(); save(); });
+  $('pals').innerHTML = palHTML; $('opals').innerHTML = palHTML;
+  const syncPals = () => document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette)));
+  const pickPal = e => { const b = e.target.closest('.pal'); if (!b) return; palette = b.dataset.p; syncPals(); loadPreview(); save(); };
+  $('pals').addEventListener('click', pickPal); $('opals').addEventListener('click', pickPal);
+  const syncCov = () => { const c = (document.querySelector('[name=cover]:checked') || {}).value; $('ocov').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === c))); };
+  $('ocov').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    const r = document.querySelector(`[name=cover][value=${b.dataset.c}]`); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); syncCov(); });
 
   // ── dates ──
   const EL_D = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
@@ -390,6 +405,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     $('back').hidden = n === 1;
     refresh();
     if (n === 5) summary();
+    if (n === 3 && mobile() && !PAID) setTimeout(openPick, 350);
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function refresh() {
@@ -483,20 +499,23 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── mobile preview overlay ──
   const fit = () => {
-    const sc = Math.min(1, (innerHeight - 190 - $('hintp').offsetHeight) / 644, (innerWidth - 28) / 324);
+    const sc = Math.min(1, (innerHeight - 190 - $('hintp').offsetHeight - $('opick').offsetHeight) / 644, (innerWidth - 28) / 324);
     $('pphone').style.transform = `scale(${sc})`; $('pw').style.height = (644 * sc) + 'px';
   };
   // On phones the preview lives behind a floating button; it also opens by itself at the moments that
   // matter (first names typed, photo added) and once before payment, so nobody pays without seeing it.
   const mobile = () => matchMedia('(max-width:860px)').matches;
   let seen = false, shown = {}, afterOk = null;
-  const openPeek = (hint, okTxt, then) => {
+  const openPeek = (hint, okTxt, then, pick) => {
+    $('opick').hidden = !pick; if (pick) { syncPals(); syncCov(); }
     $('hintp').textContent = hint || ''; $('okPeek').textContent = okTxt || t('Συνέχεια', 'Continue'); afterOk = then || null;
     $('side').classList.add('open'); seen = true; fit(); applyPreview(); $('okPeek').focus();
   };
   const closePeek = () => { $('side').classList.remove('open'); $('pphone').style.transform = ''; $('pw').style.height = ''; };
   const autoPeek = (key, hint) => { if (!mobile() || shown[key] || PAID) return; shown[key] = true; setTimeout(() => openPeek(hint), 350); };
-  $('peek').addEventListener('click', () => openPeek(''));
+  const openPick = () => openPeek(t('Πατήστε ένα χρώμα και δείτε το ζωντανά', 'Tap a colour and see it live'),
+    t('Αυτό μ’ αρέσει · συνέχεια', 'I like this · continue'), () => { if (step === 3) show(4); }, true);
+  $('peek').addEventListener('click', () => step === 3 ? openPick() : openPeek(''));
   $('closePeek').addEventListener('click', () => { closePeek(); afterOk = null; $('peek').focus(); });
   $('okPeek').addEventListener('click', () => { const f = afterOk; closePeek(); afterOk = null; if (f) f(); });
   addEventListener('resize', () => { if ($('side').classList.contains('open')) fit(); });
