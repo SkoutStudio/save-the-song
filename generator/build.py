@@ -4,7 +4,8 @@
     python3 generator/build.py generator/orders/emma-james.json
 
 Reads the order (JSON), writes <slug>/ at the repo root (served by GitHub Pages) with index.html, cover.jpg,
-artwork.jpg, og.jpg, favicon.ico, favicon-32.png, save-the-date.ics, song.mp3.
+artwork.jpg, og.jpg, favicon.ico, favicon-32.png, save-the-date.ics, song.mp3,
+story.jpg + story.mp4 (Instagram story; order "story": false skips them).
 Needs: Python 3.9+, Pillow, ffprobe, node + playwright (for og.jpg and favicon).
 """
 import json, sys, shutil, subprocess, datetime as dt, html, pathlib
@@ -216,6 +217,17 @@ def build(order_path):
     fav.save(out / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     fav.resize((32, 32), Image.LANCZOS).save(out / 'favicon-32.png')
     (out / 'fav512.png').unlink()
+    # Instagram story: story.jpg + story.mp4 with the song and the first three lyric lines
+    if o.get('story', True):
+        first = {}
+        for t, i in cues:
+            first.setdefault(i, t)
+        lt = [first.get(i, i * 7.5) for i in range(3)]
+        dur = round(min(lt[2] + 6, 25), 2)
+        story = dict(out=str(out), cover=str(out / 'cover.jpg'), tinted=tinted, focus=focus, pal=pal, names=names,
+                     place=place, short=short_date, badge=T['BADGE'], lines=lyr[:3], cues=lt, stillLine=2,
+                     song=str(out / 'song.mp3'), songStart=0, songDur=round(duration(out / 'song.mp3'), 2), dur=dur)
+        render('story', [json.dumps(story, ensure_ascii=False)])
     print(f'built {out.relative_to(ROOT)}  ->  {url}')
 
 
