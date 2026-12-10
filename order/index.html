@@ -86,7 +86,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .done p{color:var(--soft);max-width:440px;margin:0 auto 18px}
 @media(max-width:860px){
   .grid{grid-template-columns:1fr}
-  .side{position:fixed;inset:0;z-index:20;background:rgba(3,6,14,.96);display:none;align-items:center;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
+  .side{position:fixed;inset:0;z-index:20;background:#03060e;display:none;align-items:center;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
   .side.open{display:flex}
   .side .close{align-self:flex-end;min-height:42px;margin-bottom:8px}
   .side .pw{width:324px;flex:none}
@@ -103,7 +103,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   .opick .pals{grid-template-columns:repeat(5,1fr);gap:6px;margin:0}
   .opick .pal{padding:4px;font-size:11px}.opick .pal span{height:30px;margin-bottom:3px}
   .ocov{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-  .ocov button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:600 13px Commissioner,sans-serif}
+  .ocov button{min-height:38px;padding:4px 8px;line-height:1.15;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);font:600 13px Commissioner,sans-serif}
   .ocov button[aria-pressed=true]{background:rgba(230,207,159,.16);border-color:var(--gold);color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){.peek .pk::after{animation:none}}
@@ -173,7 +173,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <label><span class="el">Η φωτογραφία στο εξώφυλλο</span><span class="en">The cover photo</span></label>
             <div class="opts">
               <label class="opt"><input type="radio" name="cover" value="natural" checked><span><b class="el">Φυσικά χρώματα</b><b class="en">Natural colours</b><small class="el">όπως είναι η φωτογραφία</small><small class="en">as the photo is</small></span></label>
-              <label class="opt"><input type="radio" name="cover" value="tinted"><span><b class="el">Στα χρώματα της παλέτας</b><b class="en">In the palette colours</b><small class="el">ασπρόμαυρη με χρωματιστό φίλτρο, πιο «εξώφυλλο δίσκου»</small><small class="en">black &amp; white with a colour wash, more "album cover"</small></span></label>
+              <label class="opt"><input type="radio" name="cover" value="tinted"><span><b class="el">Ταιριαστή με την ταπετσαρία</b><b class="en">Matching the background</b><small class="el">η φωτογραφία παίρνει το χρώμα της σελίδας, σαν εξώφυλλο δίσκου</small><small class="en">the photo takes on the colour of the page, like an album cover</small></span></label>
             </div>
             <p class="err" id="e3" role="alert"></p>
           </fieldset>
@@ -236,7 +236,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       <p class="live"><i></i><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></p>
       <div class="opick" id="opick" hidden>
         <div class="pals" id="opals"></div>
-        <div class="ocov" id="ocov"><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Χρώματα παλέτας</span><span class="en">Palette tint</span></button></div>
+        <div class="ocov" id="ocov"><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Ταιριαστή με την ταπετσαρία</span><span class="en">Matching the background</span></button></div>
       </div>
       <button type="button" class="btn pri ok" id="okPeek"></button>
     </aside>
