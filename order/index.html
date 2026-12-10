@@ -91,8 +91,18 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   .side .close{align-self:flex-end;min-height:42px;margin-bottom:8px}
   .side .pw{width:324px;flex:none}
   .side .phone{transform-origin:top center}
-  .peek{display:flex;width:100%;margin:14px 0 0;min-height:44px}
+  .peek{display:flex;position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:15;min-height:56px;padding:6px 18px 6px 6px;gap:10px;
+    background:linear-gradient(100deg,#f7ead0,#d6b57e);color:#0b1630;border:0;border-radius:999px;font-weight:700;box-shadow:0 12px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(230,207,159,.5)}
+  .peek .pk{width:44px;height:44px;border-radius:50%;background:#0b1630 center/cover;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;position:relative}
+  .peek .pk::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #0b1630;animation:pk 2s ease-out infinite;opacity:0}
+  @keyframes pk{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+  .wrap{padding-bottom:84px}
+  .side .hintp{color:var(--cream);text-align:center;font-size:15px;margin:0 0 8px;max-width:330px}
+  .side .ok{width:100%;max-width:324px;margin-top:10px;min-height:48px}
 }
+@media(prefers-reduced-motion:reduce){.peek .pk::after{animation:none}}
+.side .hintp:empty{display:none}
+@media(min-width:861px){.side .ok,.side .hintp{display:none}}
 @media(min-width:861px){.side .close{display:none}}
 @media(max-width:420px){.pals{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -111,7 +121,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
         <p class="intro"><span class="el">Γράψτε τα στοιχεία σας και δείτε τη σελίδα σας να στήνεται ζωντανά. Η πληρωμή γίνεται στο τέλος, αφού τη δείτε.</span><span class="en">Fill in your details and watch your page come together live. You pay at the end, once you have seen it.</span></p>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
         <div class="stepno"><span><span class="el">Βήμα</span><span class="en">Step</span> <b id="sn">1</b> / 5</span><span id="snName"></span></div>
-        <button type="button" class="btn peek" id="peek"><span class="el">👁 Δείτε τη σελίδα σας</span><span class="en">👁 See your page</span></button>
+        <button type="button" class="btn peek" id="peek"><span class="pk" id="pk" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6cf9f" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><span class="el">Η σελίδα σας</span><span class="en">Your page</span></span></button>
 
         <form id="f" novalidate>
           <!-- 1 -->
@@ -215,8 +225,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
     <aside class="side" id="side" aria-label="Preview">
       <button type="button" class="btn close" id="closePeek"><span class="el">Κλείσιμο</span><span class="en">Close</span></button>
+      <p class="hintp" id="hintp"></p>
       <div class="pw" id="pw"><div class="phone" id="pphone"><div class="scr"><iframe id="pv" title="Preview"></iframe></div></div></div>
       <p class="live"><i></i><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></p>
+      <button type="button" class="btn pri ok" id="okPeek"></button>
     </aside>
   </div>
 </div>
@@ -294,6 +306,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       $('thumb').src = photoURL; $('thumb').hidden = false;
       $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
       $('e2').textContent = ''; applyPreview();
+      $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
+      autoPeek('photo', t('Η φωτογραφία σας μπήκε στη σελίδα! 💛', 'Your photo is on your page! 💛'));
     } catch (err) { $('e2').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
 
@@ -427,7 +441,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid(step)) return;
-    if (step < 5) return show(step + 1);
+    if (step < 5) {
+      if (step === 1) autoPeek('names', t('Αυτή είναι η σελίδα σας, ζωντανά. Ό,τι αλλάζετε φαίνεται εδώ.', 'This is your page, live. Everything you change shows up here.'));
+      return show(step + 1);
+    }
+    if (mobile() && !shown.final && !PAID) {
+      shown.final = true;
+      return openPeek(t('Ρίξτε μια τελευταία ματιά: έτσι θα τη δουν οι καλεσμένοι σας.', 'One last look: this is what your guests will see.'),
+        t('Όλα σωστά · συνέχεια', 'All good · continue'), () => $('f').requestSubmit());
+    }
     const btn = $('next');
     if (!CONFIG.endpoint) { err(5, t('Οι παραγγελίες ανοίγουν πολύ σύντομα! Δοκιμάστε ξανά σε λίγες μέρες.', 'Orders open very soon! Please try again in a few days.')); return; }
     btn.disabled = true; $('nextTxt').textContent = t('Αποστολή…', 'Sending…');
@@ -461,11 +483,22 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── mobile preview overlay ──
   const fit = () => {
-    const sc = Math.min(1, (innerHeight - 120) / 644, (innerWidth - 28) / 324);
+    const sc = Math.min(1, (innerHeight - 190 - $('hintp').offsetHeight) / 644, (innerWidth - 28) / 324);
     $('pphone').style.transform = `scale(${sc})`; $('pw').style.height = (644 * sc) + 'px';
   };
-  $('peek').addEventListener('click', () => { $('side').classList.add('open'); fit(); applyPreview(); $('closePeek').focus(); });
-  $('closePeek').addEventListener('click', () => { $('side').classList.remove('open'); $('pphone').style.transform = ''; $('pw').style.height = ''; $('peek').focus(); });
+  // On phones the preview lives behind a floating button; it also opens by itself at the moments that
+  // matter (first names typed, photo added) and once before payment, so nobody pays without seeing it.
+  const mobile = () => matchMedia('(max-width:860px)').matches;
+  let seen = false, shown = {}, afterOk = null;
+  const openPeek = (hint, okTxt, then) => {
+    $('hintp').textContent = hint || ''; $('okPeek').textContent = okTxt || t('Συνέχεια', 'Continue'); afterOk = then || null;
+    $('side').classList.add('open'); seen = true; fit(); applyPreview(); $('okPeek').focus();
+  };
+  const closePeek = () => { $('side').classList.remove('open'); $('pphone').style.transform = ''; $('pw').style.height = ''; };
+  const autoPeek = (key, hint) => { if (!mobile() || shown[key] || PAID) return; shown[key] = true; setTimeout(() => openPeek(hint), 350); };
+  $('peek').addEventListener('click', () => openPeek(''));
+  $('closePeek').addEventListener('click', () => { closePeek(); afterOk = null; $('peek').focus(); });
+  $('okPeek').addEventListener('click', () => { const f = afterOk; closePeek(); afterOk = null; if (f) f(); });
   addEventListener('resize', () => { if ($('side').classList.contains('open')) fit(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('side').classList.contains('open')) $('closePeek').click(); });
 
