@@ -14,8 +14,10 @@ from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_BASE = 'https://skoutstudio.github.io/save-the-song/'  # change when the brand domain is bought
-BRAND_URL = DEFAULT_BASE  # landing page that the credit line on every couple page links to
+DOMAIN = 'savethesong.com'
+BRAND_URL = f'https://{DOMAIN}/'  # landing page that the credit line on every couple page links to
+# each couple gets https://<slug>.savethesong.com/ (Cloudflare Worker, backend/worker.js);
+# pages built into a subfolder ("out", e.g. the order-form previews) live at savethesong.com/<out>/<slug>/
 
 PALETTES = {
     #          bg        card      wine      wine2     theme     toast     lyrics    soft      tint1     tint2
@@ -120,8 +122,13 @@ def build(order_path):
     slug = o['slug']
     out = (ROOT / o.get('out', '.') / slug)
     out.mkdir(parents=True, exist_ok=True)
-    base = o.get('base_url', DEFAULT_BASE)
-    url = f"{base}{slug}/"
+    if o.get('base_url'):
+        url = f"{o['base_url']}{slug}/"
+    elif '/' in slug or o.get('out', '.') not in ('.', ''):   # e.g. preview/el-navy
+        sub = '/'.join(x for x in [o.get('out', '.').strip('./'), slug] if x)
+        url = f"{BRAND_URL}{sub}/"
+    else:
+        url = f"https://{slug}.{DOMAIN}/"
     names = f"{o['names'][0]} & {o['names'][1]}"
     place = o['place']
     place_phrase = o.get('place_phrase') or (f'in {place}' if lang == 'en' else place)

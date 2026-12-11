@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:preview/el-navy-20270925@savethesong
-DTSTAMP:20261210T192545Z
+DTSTAMP:20261211T091337Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 SUMMARY:Γάμος · Ελένη & Γιώργος
 LOCATION:Κατερίνη
-DESCRIPTION:Save the date! Ελένη & Γιώργος\nhttps://skoutstudio.github.io/save-the-song/preview/el-navy/
-URL:https://skoutstudio.github.io/save-the-song/preview/el-navy/
+DESCRIPTION:Save the date! Ελένη & Γιώργος\nhttps://savethesong.com/preview/el-navy/
+URL:https://savethesong.com/preview/el-navy/
 END:VEVENT
 END:VCALENDAR

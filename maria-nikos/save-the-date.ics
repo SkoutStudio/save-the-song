@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:maria-nikos-20270612@savethesong
-DTSTAMP:20261210T193319Z
+DTSTAMP:20261211T091234Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 SUMMARY:Γάμος · Μαρία & Νίκος
 LOCATION:Ναύπλιο
-DESCRIPTION:Save the date! Μαρία & Νίκος\nhttps://skoutstudio.github.io/save-the-song/maria-nikos/
-URL:https://skoutstudio.github.io/save-the-song/maria-nikos/
+DESCRIPTION:Save the date! Μαρία & Νίκος\nhttps://maria-nikos.savethesong.com/
+URL:https://maria-nikos.savethesong.com/
 END:VEVENT
 END:VCALENDAR

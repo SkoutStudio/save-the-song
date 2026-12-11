@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:preview/el-wine-20270925@savethesong
-DTSTAMP:20261210T192553Z
+DTSTAMP:20261211T091344Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 SUMMARY:Γάμος · Ελένη & Γιώργος
 LOCATION:Κατερίνη
-DESCRIPTION:Save the date! Ελένη & Γιώργος\nhttps://skoutstudio.github.io/save-the-song/preview/el-wine/
-URL:https://skoutstudio.github.io/save-the-song/preview/el-wine/
+DESCRIPTION:Save the date! Ελένη & Γιώργος\nhttps://savethesong.com/preview/el-wine/
+URL:https://savethesong.com/preview/el-wine/
 END:VEVENT
 END:VCALENDAR

@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:preview/en-navy-20270925@savethesong
-DTSTAMP:20261210T192559Z
+DTSTAMP:20261211T091349Z
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
 SUMMARY:Anna & Leo' wedding
 LOCATION:Santorini
-DESCRIPTION:Save the date! Anna & Leo\nhttps://skoutstudio.github.io/save-the-song/preview/en-navy/
-URL:https://skoutstudio.github.io/save-the-song/preview/en-navy/
+DESCRIPTION:Save the date! Anna & Leo\nhttps://savethesong.com/preview/en-navy/
+URL:https://savethesong.com/preview/en-navy/
 END:VEVENT
 END:VCALENDAR

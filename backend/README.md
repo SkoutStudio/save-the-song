@@ -10,7 +10,7 @@
 5. Δώσε μου το URL (και το λινκ του Whop) να τα βάλω στη φόρμα.
 
 Στο Whop, στο λινκ πληρωμής → Advanced Options → **Redirect after checkout**:
-`https://skoutstudio.github.io/save-the-song/thanks/`
+`https://savethesong.com/thanks/`
 
 Κάθε παραγγελία γίνεται φάκελος στο Drive: «Save the Song – παραγγελίες / ημερομηνία slug»
 με `order.json`, `photo.jpg`, (`song.*`) και `contact.txt`. Σου έρχεται email.
@@ -19,4 +19,4 @@
 1. Έλεγξε στο Whop ότι πλήρωσε (ίδιο email).
 2. Κατέβασε τον φάκελο στο `generator/orders/private/<slug>/` (δεν ανεβαίνει ποτέ στο GitHub).
 3. `python3 generator/build.py generator/orders/private/<slug>/order.json`
-4. Commit + push → στείλε στο ζευγάρι το λινκ `https://skoutstudio.github.io/save-the-song/<slug>/`.
+4. Commit + push → στείλε στο ζευγάρι το λινκ `https://<slug>.savethesong.com/`.

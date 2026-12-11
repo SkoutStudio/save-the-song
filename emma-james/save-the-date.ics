@@ -5,12 +5,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:emma-james-20270918@savethesong
-DTSTAMP:20261210T193401Z
+DTSTAMP:20261211T091304Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
 SUMMARY:Emma & James' wedding
 LOCATION:Santorini
-DESCRIPTION:Save the date! Emma & James\nhttps://skoutstudio.github.io/save-the-song/emma-james/
-URL:https://skoutstudio.github.io/save-the-song/emma-james/
+DESCRIPTION:Save the date! Emma & James\nhttps://emma-james.savethesong.com/
+URL:https://emma-james.savethesong.com/
 END:VEVENT
 END:VCALENDAR

@@ -6,7 +6,7 @@
 python3 generator/build.py generator/orders/emma-james.json
 ```
 
-Βγαίνει στον φάκελο `<slug>/` στη ρίζα του repo (λινκ: `https://skoutstudio.github.io/save-the-song/<slug>/`): `index.html`, εξώφυλλο, εικόνα κλειδώματος, προεπισκόπηση λινκ (og.jpg),
+Βγαίνει στον φάκελο `<slug>/` στη ρίζα του repo (λινκ: `https://<slug>.savethesong.com/`): `index.html`, εξώφυλλο, εικόνα κλειδώματος, προεπισκόπηση λινκ (og.jpg),
 favicon με τα αρχικά, αρχείο ημερολογίου (.ics) και τραγούδι. Μετά: commit + push και είναι online.
 
 ## Πεδία παραγγελίας
