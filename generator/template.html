@@ -79,6 +79,12 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{0%,100%{height:3px}50%{height:14px}}
 
+.ytc{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid rgba(230,207,159,.28);background:rgba(0,0,0,.35);transition:box-shadow .3s}
+.ytc .ytl{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;color:var(--soft)}
+.ytc .ytl b{color:var(--gold);font-weight:700}
+.ytc .ytw{position:relative;height:200px;background:#000}
+.ytc .ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytc.tap{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(230,207,159,.45)}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 14px;border-radius:999px;font:700 15px Commissioner,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn.pri{background:linear-gradient(100deg,#f7ead0,#d6b57e);color:{{P_THEME}};border:0}
@@ -166,6 +172,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     <button class="ol" type="button" id="rep" aria-label="{{T_REPEAT}}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h12l-3-3M20 12v3a3 3 0 0 1-3 3H5l3 3"/></svg></button>
   </div>
 
+{{YTCARD}}
   <div class="actions">
     <button class="btn pri" id="cal" type="button" aria-expanded="false" aria-controls="calm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pre-save</button>
     <button class="btn sec" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>{{T_SHARE}}</button>
@@ -250,8 +257,51 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   // used by the order form's live preview
   window.stsSetDate = iso => { WEDDING = new Date(iso); tick(); };
 
-  // the song
-  const audio = new Audio('song.mp3');
+  // the song: our mp3, or the couple's song through YouTube's official player
+  const YTS = {{J_YT}};
+  const ytAudio = o => {
+    const ev = {}, fire = k => (ev[k] || []).forEach(f => f());
+    let p = null, ready = false, want = false, tm = 0;
+    const card = $('ytc');
+    const a = {
+      paused: true, loop: false,
+      addEventListener(k, f) { (ev[k] = ev[k] || []).push(f); },
+      get currentTime() { return p && p.getCurrentTime ? Math.max(0, p.getCurrentTime() - o.start) : 0; },
+      set currentTime(v) { if (ready) p.seekTo(o.start + v, true); },
+      play() {
+        want = true;
+        if (ready) {
+          p.playVideo(); clearTimeout(tm);
+          // some phones only let the video itself start the sound: point at it
+          tm = setTimeout(() => { if (a.paused) { card.classList.add('tap'); card.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast({{J_TAPYT}}); } }, 2000);
+        }
+        return Promise.resolve();
+      },
+      pause() { want = false; clearTimeout(tm); if (ready) p.pauseVideo(); }
+    };
+    window.onYouTubeIframeAPIReady = () => {
+      p = new YT.Player('ytp', {
+        videoId: o.id, host: 'https://www.youtube-nocookie.com',
+        playerVars: { start: o.start, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady() { ready = true; if (want) a.play(); },
+          onStateChange(e) {
+            if (e.data === 1) { a.paused = false; clearTimeout(tm); card.classList.remove('tap'); fire('play'); }
+            else if (e.data === 2) { a.paused = true; fire('pause'); }
+            else if (e.data === 0) {
+              if (a.loop) { p.seekTo(o.start, true); p.playVideo(); }
+              else { a.paused = true; fire('pause'); fire('ended'); }
+            }
+          },
+          onError() { toast({{J_CANTPLAY}}); }
+        }
+      });
+    };
+    const js = document.createElement('script'); js.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(js);
+    setInterval(() => { if (!a.paused) fire('timeupdate'); }, 250);
+    return a;
+  };
+  const audio = YTS ? ytAudio(YTS) : new Audio('song.mp3');
   audio.preload = 'auto';
   audio.addEventListener('play', () => setPlaying(true));
   audio.addEventListener('pause', () => setPlaying(false));

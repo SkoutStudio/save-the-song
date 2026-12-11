@@ -11,70 +11,10 @@
   "palette": "sage",
   "cover_style": "natural",
   "photo": "../photos/maria-nikos.png",
-  "song": "../music/marry-you-giannis.mp3",
+  "song": "https://www.youtube.com/watch?v=dElRVQFqj-k",
   "start": "2026-12-09",
   "sample": true,
-  "version": 4,
-  "cues": [
-    [
-      0,
-      0
-    ],
-    [
-      7,
-      1
-    ],
-    [
-      14,
-      2
-    ],
-    [
-      27,
-      0
-    ],
-    [
-      46,
-      1
-    ],
-    [
-      65,
-      3
-    ],
-    [
-      79,
-      4
-    ],
-    [
-      93,
-      0
-    ],
-    [
-      107,
-      1
-    ],
-    [
-      120,
-      2
-    ],
-    [
-      132,
-      3
-    ],
-    [
-      147,
-      4
-    ],
-    [
-      161,
-      3
-    ],
-    [
-      175,
-      4
-    ],
-    [
-      187,
-      0
-    ]
-  ]
+  "version": 5,
+  "cue_step": 8,
+  "yt_dur": 230
 }

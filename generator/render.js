@@ -101,11 +101,14 @@ async function story(s) {
   await page.evaluate(() => at(0, true)); await page.waitForTimeout(200);
   await page.screenshot({ path: `${s.out}/story.jpg`, type: 'jpeg', quality: 90 });
   const fps = 24, n = Math.round(s.dur * fps);
+  // no song file (a YouTube song): a silent video; the couple adds the song with Instagram's music sticker
+  const audio = s.song ? ['-ss', String(s.songStart), '-t', String(s.dur), '-i', s.song,
+    '-af', `afade=t=in:d=0.4,afade=t=out:st=${s.dur - 1.5}:d=1.5`] : [];
+  const aout = s.song ? ['-c:a', 'aac', '-b:a', '160k', '-shortest'] : ['-an'];
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
-    '-ss', String(s.songStart), '-t', String(s.dur), '-i', s.song,
-    '-af', `afade=t=in:d=0.4,afade=t=out:st=${s.dur - 1.5}:d=1.5`,
+    ...audio,
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(fps),
-    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', `${s.out}/story.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...aout, '-movflags', '+faststart', `${s.out}/story.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   const done = new Promise((res, rej) => ff.on('close', c => c ? rej(new Error('ffmpeg ' + c)) : res()));
   for (let i = 0; i < n; i++) {
     await page.evaluate(t => at(t, false), i / fps);

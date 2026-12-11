@@ -39,7 +39,7 @@ legend{padding:0 8px;font:italic 500 26px "EB Garamond",serif}
 label{display:block;font-weight:600;margin:14px 0 6px}
 label small,.hint{font-weight:400;color:var(--soft);font-size:14px}
 .hint{margin:6px 0 0}
-input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,240,234,.22);background:#0a1226;color:var(--cream);font:16px Commissioner,sans-serif}
+input[type=text],input[type=url],input[type=email],input[type=tel],input[type=date],textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,240,234,.22);background:#0a1226;color:var(--cream);font:16px Commissioner,sans-serif}
 textarea{min-height:90px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -57,6 +57,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .opt:has(input:checked){border-color:var(--gold);background:rgba(230,207,159,.07)}
 .opt input{accent-color:#e6cf9f;width:20px;height:20px;flex:none}
 .opt b{display:block}.opt small{color:var(--soft)}
+.hint2{margin:6px 0 12px;font-size:13px;color:var(--soft,rgba(244,233,223,.7))}
+.ytpv{position:relative;aspect-ratio:16/9;margin:0 0 14px;border-radius:14px;overflow:hidden;background:#000}
+.ytpv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .opt .listen{margin-left:auto;flex:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:6px 12px;font:600 13px Commissioner,sans-serif;cursor:pointer}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0 0}
 .check input{accent-color:#e6cf9f;width:20px;height:20px;margin:2px 0 0;flex:none}
@@ -182,9 +185,16 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
           <fieldset data-step="4" hidden data-name-el="Τραγούδι" data-name-en="Song">
             <legend class="gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></legend>
             <div class="opts" id="songs">
-              <label class="opt"><input type="radio" name="song" value="waltz-f" checked><span><b class="el">Μουσικό κουτί · Βαλς</b><b class="en">Music box · Waltz</b><small class="el">τρυφερό, κλασικό</small><small class="en">tender, classic</small></span><button type="button" class="listen" data-src="../generator/music/waltz-f.mp3">▶</button></label>
-              <label class="opt"><input type="radio" name="song" value="waltz-g"><span><b class="el">Μουσικό κουτί · Ηλιοβασίλεμα</b><b class="en">Music box · Sunset</b><small class="el">φωτεινό, χαρούμενο</small><small class="en">bright, happy</small></span><button type="button" class="listen" data-src="../generator/music/waltz-g.mp3">▶</button></label>
+              <label class="opt"><input type="radio" name="song" value="yt" checked><span><b class="el">Το τραγούδι σας από το YouTube</b><b class="en">Your song from YouTube</b><small class="el">οποιοδήποτε τραγούδι · επικολλήστε το λινκ</small><small class="en">any song · paste the link</small></span></label>
               <label class="opt"><input type="radio" name="song" value="own"><span><b class="el">Δική μας ηχογράφηση</b><b class="en">Our own recording</b><small class="el">τραγουδάτε ή παίζετε εσείς ή φίλοι σας (mp3/m4a, έως 15 MB)</small><small class="en">you or friends singing or playing (mp3/m4a, up to 15 MB)</small></span></label>
+            </div>
+            <div id="ytWrap">
+              <label for="ytUrl"><span class="el">Λινκ YouTube</span><span class="en">YouTube link</span></label>
+              <input type="url" id="ytUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…">
+              <p class="hint2"><span class="el">Στο YouTube: <b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>. Προτιμήστε την επίσημη έκδοση («Official Audio» ή «– Topic»), έχει λιγότερες διαφημίσεις.</span><span class="en">On YouTube: <b>Share → Copy link</b>. Prefer the official version ("Official Audio" or "– Topic"): fewer ads.</span></p>
+              <div class="ytpv" id="ytPv" hidden><iframe id="ytFrame" title="YouTube" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+              <label for="ytStart"><span class="el">Να ξεκινά από (προαιρετικό, π.χ. 1:05 για το ρεφρέν)</span><span class="en">Start at (optional, e.g. 1:05 for the chorus)</span></label>
+              <input type="text" id="ytStart" inputmode="numeric" autocomplete="off" placeholder="0:00">
             </div>
             <div id="ownWrap" hidden>
               <label for="songFile"><span class="el">Αρχείο ήχου</span><span class="en">Audio file</span></label>
@@ -327,16 +337,22 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   });
 
   // ── song ──
-  const player = new Audio(); let playingBtn = null;
-  document.querySelectorAll('.listen').forEach(b => b.addEventListener('click', e => {
-    e.preventDefault();
-    if (playingBtn === b && !player.paused) { player.pause(); b.textContent = '▶'; return; }
-    document.querySelectorAll('.listen').forEach(x => x.textContent = '▶');
-    player.src = b.dataset.src; player.play().catch(() => {}); b.textContent = '❚❚'; playingBtn = b;
-  }));
-  player.addEventListener('ended', () => document.querySelectorAll('.listen').forEach(x => x.textContent = '▶'));
-  const songChoice = () => document.querySelector('[name=song]:checked').value;
-  document.querySelectorAll('[name=song]').forEach(r => r.addEventListener('change', () => { $('ownWrap').hidden = songChoice() !== 'own'; save(); }));
+  const songChoice = () => (document.querySelector('[name=song]:checked') || {}).value || 'yt';
+  const syncSong = () => { $('ownWrap').hidden = songChoice() !== 'own'; $('ytWrap').hidden = songChoice() !== 'yt'; };
+  document.querySelectorAll('[name=song]').forEach(r => r.addEventListener('change', () => { syncSong(); save(); }));
+  // any youtube / youtu.be / music.youtube / shorts link -> the 11-character video id
+  const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; };
+  const ytT = u => { const m = String(u).match(/[?&]t=(\d+)/); return m ? +m[1] : 0; };
+  const secs = v => { v = String(v).trim(); if (!v) return 0; const p = v.split(/[:.]/).map(Number); return p.some(isNaN) ? NaN : p.reduce((a, x) => a * 60 + x, 0); };
+  let ytShown = '';
+  function ytPreview() {
+    const id = ytId($('ytUrl').value);
+    $('ytPv').hidden = !id;
+    if (id && id !== ytShown) { ytShown = id; $('ytFrame').src = `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0`; }
+    if (ytT($('ytUrl').value) && !$('ytStart').value) { const t0 = ytT($('ytUrl').value); $('ytStart').value = `${Math.floor(t0 / 60)}:${String(t0 % 60).padStart(2, '0')}`; }
+  }
+  $('ytUrl').addEventListener('input', () => { ytPreview(); save(); });
+  $('ytStart').addEventListener('input', save);
 
   // ── live preview (a ready page in the chosen language + palette, then filled in here) ──
   const pv = $('pv');
@@ -410,9 +426,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!photoData) return err(2, t('Διαλέξτε μια φωτογραφία σας.', 'Please choose a photo of you two.'));
       if (!$('rights').checked) return err(2, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
     }
+    if (n === 4 && songChoice() === 'yt') {
+      if (!ytId($('ytUrl').value)) return err(4, t('Επικολλήστε το λινκ του τραγουδιού από το YouTube.', 'Paste the song’s YouTube link.'), $('ytUrl'));
+      if (isNaN(secs($('ytStart').value))) return err(4, t('Γράψτε την ώρα έναρξης σαν 1:05.', 'Write the start time like 1:05.'), $('ytStart'));
+    }
     if (n === 4 && songChoice() === 'own') {
       const f = $('songFile').files[0];
-      if (!f) return err(4, t('Ανεβάστε το αρχείο ήχου ή διαλέξτε μια μελωδία μας.', 'Upload your audio file or pick one of our tunes.'), $('songFile'));
+      if (!f) return err(4, t('Ανεβάστε το αρχείο ήχου ή διαλέξτε τραγούδι από το YouTube.', 'Upload your audio file or pick a song from YouTube.'), $('songFile'));
       if (f.size > 15 * 1024 * 1024) return err(4, t('Το αρχείο είναι πάνω από 15 MB.', 'The file is larger than 15 MB.'), $('songFile'));
       if (!$('songRights').checked) return err(4, t('Τσεκάρετε ότι η ηχογράφηση είναι δική σας.', 'Please confirm the recording is your own.'), $('songRights'));
     }
@@ -445,7 +465,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     if (step === 5) summary();
   }
   function summary() {
-    const songName = { 'waltz-f': t('Μουσικό κουτί · Βαλς', 'Music box · Waltz'), 'waltz-g': t('Μουσικό κουτί · Ηλιοβασίλεμα', 'Music box · Sunset'), own: t('Δική σας ηχογράφηση', 'Your own recording') }[songChoice()];
+    const songName = { yt: 'YouTube · ' + $('ytUrl').value.trim(), own: t('Δική σας ηχογράφηση', 'Your own recording') }[songChoice()];
     const rows = [[t('Ονόματα', 'Names'), `${$('n1').value.trim()} & ${$('n2').value.trim()}`], [t('Ημερομηνία', 'Date'), $('date').value ? longDate($('date').value, L()) : '–'],
       [t('Τόπος', 'Place'), $('place').value.trim()], [t('Χρώματα', 'Colours'), PALS[palette][L() === 'el' ? 3 : 2]], [t('Τραγούδι', 'Song'), songName],
       [t('Το λινκ σας', 'Your link'), `…/${slug()}`]];
@@ -454,7 +474,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   $('back').addEventListener('click', () => show(step - 1));
 
   // ── keep progress if they leave and come back (no photo) ──
-  const FIELDS = ['n1', 'n2', 'date', 'place', 'phrase', 'email', 'phone', 'notes'];
+  const FIELDS = ['n1', 'n2', 'date', 'place', 'phrase', 'email', 'phone', 'notes', 'ytUrl', 'ytStart'];
   function save() {
     try { localStorage.setItem('sts-order', JSON.stringify({ ...Object.fromEntries(FIELDS.map(k => [k, $(k).value])), palette, phraseEdited, plang: pLang(),
       cover: (document.querySelector('[name=cover]:checked') || {}).value, song: songChoice() })); } catch (e) {}
@@ -467,6 +487,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (s.song && s.song !== 'own' && r(`[name=song][value=${s.song}]`)) r(`[name=song][value=${s.song}]`).checked = true;
       document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette))); }
   } catch (e) {}
+  syncSong(); ytPreview();
 
   $('f').addEventListener('input', e => {
     if (['place'].includes(e.target.id)) syncPhrase();
@@ -498,10 +519,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const order = { slug: slug(), lang: l, names: [$('n1').value.trim(), $('n2').value.trim()], date: $('date').value,
       place: $('place').value.trim(), place_phrase: $('phrase').value.trim() || autoPhrase(), palette,
       cover_style: document.querySelector('[name=cover]:checked').value, photo: 'photo.jpg',
-      song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : `../../../music/${songChoice()}.mp3`,
+      song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : `https://youtu.be/${ytId($('ytUrl').value)}`,
       start: new Date().toISOString().slice(0, 10) };
     try { const r = new URLSearchParams(location.search).get('ref') || localStorage.getItem('sts-ref'); if (r) order.ref = r.slice(0, 60); } catch (e) {}
-    if (!own) order.cue_step = songChoice() === 'waltz-g' ? 7.83 : 7.5;
+    if (!own) { order.youtube = ytId($('ytUrl').value); order.yt_start = secs($('ytStart').value) || 0; order.cue_step = 8; }
     try {
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
         photo: photoData.split(',')[1], song: own ? await b64(f) : null, songName: own ? order.song : null, songType: own ? f.type : null };

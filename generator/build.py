@@ -8,7 +8,8 @@ artwork.jpg, og.jpg, favicon.ico, favicon-32.png, save-the-date.ics, song.mp3,
 story.jpg + story.mp4 (Instagram story; order "story": false skips them).
 Needs: Python 3.9+, Pillow, ffprobe, node + playwright (for og.jpg and favicon).
 """
-import json, sys, shutil, subprocess, datetime as dt, html, pathlib
+import json
+import re, sys, shutil, subprocess, datetime as dt, html, pathlib
 from zoneinfo import ZoneInfo
 from PIL import Image
 
@@ -48,6 +49,7 @@ TEXT = {
         COPYMANUAL='Αντέγραψε τον σύνδεσμο από τη γραμμή διευθύνσεων', NOBACK='Δεν υπάρχει γυρισμός πια!',
         REPON='Επανάληψη; Μία φορά, για πάντα', REPOFF='Χωρίς επανάληψη', CANTPLAY='Δεν ήταν δυνατή η αναπαραγωγή',
         CALTITLE='Γάμος · {names}',
+        TAPYT='Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι', OURSONG='Το τραγούδι μας',
         SAMPLE='Δείγμα · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
         CREDIT='♪ Φτιαγμένο με <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
         SENDTO='Στείλ’ το στους δικούς σου',
@@ -66,6 +68,7 @@ TEXT = {
         COPYMANUAL='Copy the link from the address bar', NOBACK='No going back now!',
         REPON='On repeat? Once, forever', REPOFF='Repeat off', CANTPLAY='Could not play the song',
         CALTITLE="{names}' wedding",
+        TAPYT='Tap ▶ on the video to start the song', OURSONG='Our song',
         SAMPLE='Sample · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
         CREDIT='♪ Made with <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
         SENDTO='Send it to your people',
@@ -109,6 +112,18 @@ def dates(o, lang):
     dot = f"{parts[0]}.{parts[1]}.{d.year}"
     ms = f"{parts[0]}.{parts[1]}.{str(d.year)[2:]}"
     return d, long_, mid, short, dot, ms
+
+
+def youtube(o):
+    """{"id", "start"} when the order's song is a YouTube link ("youtube": id or any youtube/youtu.be URL)."""
+    v = o.get('youtube') or (o.get('song') if 'youtu' in str(o.get('song', '')) else None)
+    if not v:
+        return None
+    m = re.search(r'(?:v=|youtu\.be/|shorts/|embed/|live/)([\w-]{11})', v) or re.fullmatch(r'([\w-]{11})', v)
+    if not m:
+        sys.exit(f'not a YouTube link: {v}')
+    t = re.search(r'[?&]t=(\d+)', v)
+    return {'id': m.group(1), 'start': int(o.get('yt_start') or (t.group(1) if t else 0))}
 
 
 def render(kind, args):
@@ -176,14 +191,19 @@ def build(order_path):
     im.resize((min(s, 1200),) * 2, Image.LANCZOS).save(out / 'cover.jpg', quality=86, optimize=True, progressive=True)
     im.resize((512, 512), Image.LANCZOS).save(out / 'artwork.jpg', quality=85)
 
-    # song + lyric timing
-    song = (order_path.parent / o['song']).resolve()
-    if song.suffix.lower() == '.mp3':
-        shutil.copyfile(song, out / 'song.mp3')
-    else:  # e.g. an m4a recorded on a phone
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(song), '-vn', '-codec:a', 'libmp3lame',
-                        '-b:a', '128k', str(out / 'song.mp3')], check=True)
-    cues = o.get('cues') or auto_cues(duration(song), o.get('cue_step', 7.5))
+    # song + lyric timing: an mp3 we host, or the couple's song played by YouTube's own player
+    yt = youtube(o)
+    if yt:
+        (out / 'song.mp3').unlink(missing_ok=True)
+        cues = o.get('cues') or auto_cues(o.get('yt_dur', 240), o.get('cue_step', 8))
+    else:
+        song = (order_path.parent / o['song']).resolve()
+        if song.suffix.lower() == '.mp3':
+            shutil.copyfile(song, out / 'song.mp3')
+        else:  # e.g. an m4a recorded on a phone
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(song), '-vn', '-codec:a', 'libmp3lame',
+                            '-b:a', '128k', str(out / 'song.mp3')], check=True)
+        cues = o.get('cues') or auto_cues(duration(song), o.get('cue_step', 7.5))
 
     lyr = o.get('lyrics') or T['LYRICS_DEFAULT']
     lyr = [l.format(long_date=long_date, place_phrase=place_phrase, place=place, names=names) for l in lyr]
@@ -210,12 +230,14 @@ def build(order_path):
         'LONG_DATE': e(long_date), 'SHORT_DATE': short_date, 'DOT_DATE': dot_date,
         'COVER_CSS': cover_css, 'BYLINE': byline, 'LYRICS': '\n'.join(lis),
         'WEDDING_ISO': wedding.isoformat(timespec='seconds'), 'START_ISO': start.isoformat(timespec='seconds'),
-        'CUES': json.dumps(cues, separators=(',', ':')),
+        'CUES': json.dumps(cues, separators=(',', ':')), 'J_YT': J(yt),
+        'YTCARD': (f'  <div class="ytc" id="ytc"><div class="ytl">♪ <b>{e(T["OURSONG"])}</b></div>'
+                   f'<div class="ytw"><div id="ytp"></div></div></div>') if yt else '',
         'J_DAYS': J(T['DAYS']), 'J_MSTITLE': J(f'Save the date · {ms_date}'), 'J_NAMES': J(names), 'J_PLACE': J(place),
         'J_CALTITLE': J(caltitle), 'J_CALDATES': J(f'{d:%Y%m%d}/{end:%Y%m%d}'), 'J_CALDETAILS': J(f'Save the date! {names}'),
         'J_SHARETITLE': J(f'{names} · Save the date'), 'J_SHARETEXT': J(f'{T["KEEP"]} {dot_date} · {place}'),
     }
-    for k in ['LOVEYOU', 'COPIED', 'COPYMANUAL', 'NOBACK', 'REPON', 'REPOFF', 'CANTPLAY', 'PAUSE', 'PLAY']:
+    for k in ['LOVEYOU', 'COPIED', 'COPYMANUAL', 'NOBACK', 'REPON', 'REPOFF', 'CANTPLAY', 'PAUSE', 'PLAY', 'TAPYT']:
         sub['J_' + k] = J(T[k])
     for k in ['KEEP', 'BADGE', 'LIKE', 'HOWFAR', 'TODAY', 'FROMSTART', 'PLAY', 'NEXT', 'REPEAT', 'SHARE', 'ADDCAL',
               'LYRICS', 'UNTIL', 'DAYS', 'HOURS', 'MIN', 'SEC', 'WITHLOVE', 'NOTE', 'SENDTO']:
@@ -258,7 +280,8 @@ def build(order_path):
         dur = round(min(lt[2] + 6, 25), 2)
         story = dict(out=str(out), cover=str(out / 'cover.jpg'), tinted=tinted, focus=focus, pal=pal, names=names,
                      place=place, short=short_date, badge=T['BADGE'], lines=lyr[:3], cues=lt, stillLine=2,
-                     song=str(out / 'song.mp3'), songStart=0, songDur=round(duration(out / 'song.mp3'), 2), dur=dur)
+                     song='' if yt else str(out / 'song.mp3'), songStart=0,
+                     songDur=o.get('yt_dur', 240) if yt else round(duration(out / 'song.mp3'), 2), dur=dur)
         render('story', [json.dumps(story, ensure_ascii=False)])
     print(f'built {out.relative_to(ROOT)}  ->  {url}')
 
