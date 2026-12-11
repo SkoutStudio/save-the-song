@@ -204,18 +204,31 @@ def build(order_path):
     im.resize((512, 512), Image.LANCZOS).save(out / 'artwork.jpg', quality=85)
 
     # song + lyric timing: an mp3 we host, or the couple's song played by YouTube's own player
+    # a song requested by link ("song": URL or title): use the audio file saved next to the order (song.mp3/m4a/…),
+    # cut to start at "song_start"; with no file, a Spotify/YouTube link falls back to the official embed
+    start_at = float(o.get('song_start') or 0)
+    req = str(o.get('song', ''))
+    if req and not (order_path.parent / req).is_file():
+        files = [f for f in order_path.parent.iterdir() if f.stem.startswith('song') and f.suffix.lower() in ('.mp3', '.m4a', '.aac', '.wav', '.flac', '.ogg', '.opus', '.webm')]
+        if files:
+            o = {**o, 'song': files[0].name}
+        elif not re.search(r'spotify|youtu', req):
+            sys.exit(f'song "{req}": save the audio as song.mp3 next to {order_path.name}')
     yt = youtube(o)
     if yt:
         (out / 'song.mp3').unlink(missing_ok=True)
         cues = o.get('cues') or auto_cues(o.get('yt_dur', 30 if yt['kind'] == 'sp' else 240), o.get('cue_step', 6 if yt['kind'] == 'sp' else 8))
     else:
         song = (order_path.parent / o['song']).resolve()
-        if song.suffix.lower() == '.mp3':
+        if start_at:
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(start_at), '-i', str(song), '-vn',
+                            '-af', 'afade=t=in:d=0.6', '-codec:a', 'libmp3lame', '-b:a', '160k', str(out / 'song.mp3')], check=True)
+        elif song.suffix.lower() == '.mp3':
             shutil.copyfile(song, out / 'song.mp3')
         else:  # e.g. an m4a recorded on a phone
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(song), '-vn', '-codec:a', 'libmp3lame',
                             '-b:a', '128k', str(out / 'song.mp3')], check=True)
-        cues = o.get('cues') or auto_cues(duration(song), o.get('cue_step', 7.5))
+        cues = o.get('cues') or auto_cues(duration(out / 'song.mp3'), o.get('cue_step', 7.5))
 
     lyr = o.get('lyrics') or T['LYRICS_DEFAULT']
     lyr = [l.format(long_date=long_date, place_phrase=place_phrase, place=place, names=names) for l in lyr]

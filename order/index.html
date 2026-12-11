@@ -58,8 +58,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .opt input{accent-color:#e6cf9f;width:20px;height:20px;flex:none}
 .opt b{display:block}.opt small{color:var(--soft)}
 .hint2{margin:6px 0 12px;font-size:13px;color:var(--soft,rgba(244,233,223,.7))}
-.sppv{margin:0 0 14px;min-height:80px}
-.sppv iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
 .opt .listen{margin-left:auto;flex:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:6px 12px;font:600 13px Commissioner,sans-serif;cursor:pointer}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0 0}
 .check input{accent-color:#e6cf9f;width:20px;height:20px;margin:2px 0 0;flex:none}
@@ -185,15 +183,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
           <fieldset data-step="4" hidden data-name-el="Τραγούδι" data-name-en="Song">
             <legend class="gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></legend>
             <div class="opts" id="songs">
-              <label class="opt"><input type="radio" name="song" value="yt" checked><span><b class="el">Το τραγούδι σας από το Spotify</b><b class="en">Your song from Spotify</b><small class="el">οποιοδήποτε τραγούδι · επικολλήστε το λινκ</small><small class="en">any song · paste the link</small></span></label>
+              <label class="opt"><input type="radio" name="song" value="yt" checked><span><b class="el">Όποιο τραγούδι θέλετε</b><b class="en">Any song you like</b><small class="el">στείλτε μας το λινκ ή τον τίτλο</small><small class="en">send us the link or the title</small></span></label>
               <label class="opt"><input type="radio" name="song" value="own"><span><b class="el">Δική μας ηχογράφηση</b><b class="en">Our own recording</b><small class="el">τραγουδάτε ή παίζετε εσείς ή φίλοι σας (mp3/m4a, έως 15 MB)</small><small class="en">you or friends singing or playing (mp3/m4a, up to 15 MB)</small></span></label>
             </div>
             <div id="ytWrap">
-              <label for="ytUrl"><span class="el">Λινκ τραγουδιού στο Spotify</span><span class="en">Spotify song link</span></label>
-              <input type="url" id="ytUrl" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/track/…">
-              <p class="hint2"><span class="el">Στο Spotify: πατήστε <b>⋯</b> στο τραγούδι → <b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>. Στη σελίδα σας παίζει από τον επίσημο player του Spotify: ολόκληρο για όσους έχουν Spotify, ένα 30″ απόσπασμα για όλους τους άλλους.</span><span class="en">In Spotify: tap <b>⋯</b> on the song → <b>Share → Copy link</b>. It plays in your page through Spotify’s official player: in full for guests with Spotify, a 30″ preview for everyone else.</span></p>
-              <div class="sppv" id="ytPv" hidden><iframe id="ytFrame" title="Spotify" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-              <label for="ytStart"><span class="el">Για όσους ακούν ολόκληρο το τραγούδι, να ξεκινά από (προαιρετικό, π.χ. 1:05 για το ρεφρέν)</span><span class="en">For guests hearing the full song, start at (optional, e.g. 1:05 for the chorus)</span></label>
+              <label for="ytUrl"><span class="el">Λινκ ή τίτλος του τραγουδιού</span><span class="en">Song link or title</span></label>
+              <input type="text" id="ytUrl" inputmode="url" autocomplete="off" maxlength="300" placeholder="YouTube, Spotify, Apple Music…">
+              <p class="hint2"><span class="el">Αντιγράψτε το λινκ από την εφαρμογή (<b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>) ή γράψτε τραγούδι και καλλιτέχνη. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.</span><span class="en">Copy the link from the app (<b>Share → Copy link</b>) or type the song and artist. We take care of the rest.</span></p>
+              <label for="ytStart"><span class="el">Να ξεκινά από (προαιρετικό, π.χ. 1:05 για το ρεφρέν)</span><span class="en">Start at (optional, e.g. 1:05 for the chorus)</span></label>
               <input type="text" id="ytStart" inputmode="numeric" autocomplete="off" placeholder="0:00">
             </div>
             <div id="ownWrap" hidden>
@@ -340,15 +337,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   const songChoice = () => (document.querySelector('[name=song]:checked') || {}).value || 'yt';
   const syncSong = () => { $('ownWrap').hidden = songChoice() !== 'own'; $('ytWrap').hidden = songChoice() !== 'yt'; };
   document.querySelectorAll('[name=song]').forEach(r => r.addEventListener('change', () => { syncSong(); save(); }));
-  // Spotify track link (open.spotify.com/…/track/<id>, spotify:track:<id>) -> id; spotify.link short links are resolved when the page is built
-  const spId = u => { const m = String(u).match(/track[\/:]([A-Za-z0-9]{22})/); return m ? m[1] : null; };
-  const spOk = u => !!spId(u) || /^https?:\/\/spotify\.link\/\w+/.test(String(u).trim());
   const secs = v => { v = String(v).trim(); if (!v) return 0; const p = v.split(/[:.]/).map(Number); return p.some(isNaN) ? NaN : p.reduce((a, x) => a * 60 + x, 0); };
-  let ytShown = '';
+  // a link with a start time in it (YouTube ?t=65, Spotify #t=1:05): fill the start field
   function ytPreview() {
-    const id = spId($('ytUrl').value);
-    $('ytPv').hidden = !id;
-    if (id && id !== ytShown) { ytShown = id; $('ytFrame').src = `https://open.spotify.com/embed/track/${id}?utm_source=generator&theme=0`; }
+    const m = $('ytUrl').value.match(/[?&#]t=(\d+(?::\d+)?)/);
+    if (m && !$('ytStart').value) { const t0 = secs(m[1]); $('ytStart').value = `${Math.floor(t0 / 60)}:${String(t0 % 60).padStart(2, '0')}`; }
   }
   $('ytUrl').addEventListener('input', () => { ytPreview(); save(); });
   $('ytStart').addEventListener('input', save);
@@ -426,12 +419,12 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!$('rights').checked) return err(2, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
     }
     if (n === 4 && songChoice() === 'yt') {
-      if (!spOk($('ytUrl').value)) return err(4, t('Επικολλήστε το λινκ του τραγουδιού από το Spotify (Κοινοποίηση → Αντιγραφή συνδέσμου).', 'Paste the song’s Spotify link (Share → Copy link).'), $('ytUrl'));
+      if ($('ytUrl').value.trim().length < 3) return err(4, t('Στείλτε μας το λινκ ή τον τίτλο του τραγουδιού.', 'Send us the song’s link or title.'), $('ytUrl'));
       if (isNaN(secs($('ytStart').value))) return err(4, t('Γράψτε την ώρα έναρξης σαν 1:05.', 'Write the start time like 1:05.'), $('ytStart'));
     }
     if (n === 4 && songChoice() === 'own') {
       const f = $('songFile').files[0];
-      if (!f) return err(4, t('Ανεβάστε το αρχείο ήχου ή διαλέξτε τραγούδι από το Spotify.', 'Upload your audio file or pick a song from Spotify.'), $('songFile'));
+      if (!f) return err(4, t('Ανεβάστε το αρχείο ήχου ή στείλτε μας το λινκ του τραγουδιού.', 'Upload your audio file or send us the song’s link.'), $('songFile'));
       if (f.size > 15 * 1024 * 1024) return err(4, t('Το αρχείο είναι πάνω από 15 MB.', 'The file is larger than 15 MB.'), $('songFile'));
       if (!$('songRights').checked) return err(4, t('Τσεκάρετε ότι η ηχογράφηση είναι δική σας.', 'Please confirm the recording is your own.'), $('songRights'));
     }
@@ -464,7 +457,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     if (step === 5) summary();
   }
   function summary() {
-    const songName = { yt: 'Spotify · ' + $('ytUrl').value.trim(), own: t('Δική σας ηχογράφηση', 'Your own recording') }[songChoice()];
+    const songName = { yt: $('ytUrl').value.trim() + ($('ytStart').value.trim() ? ` · ${t('από', 'from')} ${$('ytStart').value.trim()}` : ''), own: t('Δική σας ηχογράφηση', 'Your own recording') }[songChoice()];
     const rows = [[t('Ονόματα', 'Names'), `${$('n1').value.trim()} & ${$('n2').value.trim()}`], [t('Ημερομηνία', 'Date'), $('date').value ? longDate($('date').value, L()) : '–'],
       [t('Τόπος', 'Place'), $('place').value.trim()], [t('Χρώματα', 'Colours'), PALS[palette][L() === 'el' ? 3 : 2]], [t('Τραγούδι', 'Song'), songName],
       [t('Το λινκ σας', 'Your link'), `…/${slug()}`]];
@@ -518,10 +511,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const order = { slug: slug(), lang: l, names: [$('n1').value.trim(), $('n2').value.trim()], date: $('date').value,
       place: $('place').value.trim(), place_phrase: $('phrase').value.trim() || autoPhrase(), palette,
       cover_style: document.querySelector('[name=cover]:checked').value, photo: 'photo.jpg',
-      song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : (spId($('ytUrl').value) ? `https://open.spotify.com/track/${spId($('ytUrl').value)}` : $('ytUrl').value.trim()),
+      song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : $('ytUrl').value.trim(),
       start: new Date().toISOString().slice(0, 10) };
     try { const r = new URLSearchParams(location.search).get('ref') || localStorage.getItem('sts-ref'); if (r) order.ref = r.slice(0, 60); } catch (e) {}
-    if (!own) { order.sp_start = secs($('ytStart').value) || 0; }
+    if (!own) { order.song_start = secs($('ytStart').value) || 0; }
     try {
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
         photo: photoData.split(',')[1], song: own ? await b64(f) : null, songName: own ? order.song : null, songType: own ? f.type : null };
