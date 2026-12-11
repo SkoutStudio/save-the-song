@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Save the Song//Skout Studio//EL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:petros-afroditi-20270528@savethesong
+DTSTAMP:20261211T092632Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Γάμος · Πέτρος & Αφροδίτη
+LOCATION:Κατερίνη
+DESCRIPTION:Save the date! Πέτρος & Αφροδίτη\nhttps://petros-afroditi.savethesong.com/
+URL:https://petros-afroditi.savethesong.com/
+END:VEVENT
+END:VCALENDAR
