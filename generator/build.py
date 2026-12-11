@@ -49,7 +49,7 @@ TEXT = {
         COPYMANUAL='Αντέγραψε τον σύνδεσμο από τη γραμμή διευθύνσεων', NOBACK='Δεν υπάρχει γυρισμός πια!',
         REPON='Επανάληψη; Μία φορά, για πάντα', REPOFF='Χωρίς επανάληψη', CANTPLAY='Δεν ήταν δυνατή η αναπαραγωγή',
         CALTITLE='Γάμος · {names}',
-        TAPYT='Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι', OURSONG='Το τραγούδι μας',
+        TAPYT='Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι', TAPSP='Πατήστε ▶ στον player του Spotify για να ξεκινήσει το τραγούδι', OURSONG='Το τραγούδι μας',
         SAMPLE='Δείγμα · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
         CREDIT='♪ Φτιαγμένο με <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
         SENDTO='Στείλ’ το στους δικούς σου',
@@ -68,7 +68,7 @@ TEXT = {
         COPYMANUAL='Copy the link from the address bar', NOBACK='No going back now!',
         REPON='On repeat? Once, forever', REPOFF='Repeat off', CANTPLAY='Could not play the song',
         CALTITLE="{names}' wedding",
-        TAPYT='Tap ▶ on the video to start the song', OURSONG='Our song',
+        TAPYT='Tap ▶ on the video to start the song', TAPSP='Tap ▶ on the Spotify player to start the song', OURSONG='Our song',
         SAMPLE='Sample · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
         CREDIT='♪ Made with <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
         SENDTO='Send it to your people',
@@ -115,15 +115,27 @@ def dates(o, lang):
 
 
 def youtube(o):
-    """{"id", "start"} when the order's song is a YouTube link ("youtube": id or any youtube/youtu.be URL)."""
-    v = o.get('youtube') or (o.get('song') if 'youtu' in str(o.get('song', '')) else None)
+    """The couple's song played by an official embed: {"kind": "sp"|"yt", "id", "start"}, or None for an mp3.
+    Spotify: "spotify" (track id or link) or a song link on open.spotify.com / spotify.link.
+    YouTube: "youtube" (video id or link) or a song link on youtube.com / youtu.be."""
+    song = str(o.get('song', ''))
+    v = o.get('spotify') or (song if 'spotify' in song else None)
+    if v:
+        if 'spotify.link' in v:   # short share link -> follow the redirect once
+            import urllib.request
+            v = urllib.request.urlopen(urllib.request.Request(v, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).geturl()
+        m = re.search(r'track[/:]([A-Za-z0-9]{22})', v) or re.fullmatch(r'([A-Za-z0-9]{22})', v)
+        if not m:
+            sys.exit(f'not a Spotify track link: {v}')
+        return {'kind': 'sp', 'id': m.group(1), 'start': int(o.get('sp_start') or 0)}
+    v = o.get('youtube') or (song if 'youtu' in song else None)
     if not v:
         return None
     m = re.search(r'(?:v=|youtu\.be/|shorts/|embed/|live/)([\w-]{11})', v) or re.fullmatch(r'([\w-]{11})', v)
     if not m:
         sys.exit(f'not a YouTube link: {v}')
     t = re.search(r'[?&]t=(\d+)', v)
-    return {'id': m.group(1), 'start': int(o.get('yt_start') or (t.group(1) if t else 0))}
+    return {'kind': 'yt', 'id': m.group(1), 'start': int(o.get('yt_start') or (t.group(1) if t else 0))}
 
 
 def render(kind, args):
@@ -195,7 +207,7 @@ def build(order_path):
     yt = youtube(o)
     if yt:
         (out / 'song.mp3').unlink(missing_ok=True)
-        cues = o.get('cues') or auto_cues(o.get('yt_dur', 240), o.get('cue_step', 8))
+        cues = o.get('cues') or auto_cues(o.get('yt_dur', 30 if yt['kind'] == 'sp' else 240), o.get('cue_step', 6 if yt['kind'] == 'sp' else 8))
     else:
         song = (order_path.parent / o['song']).resolve()
         if song.suffix.lower() == '.mp3':
@@ -231,13 +243,14 @@ def build(order_path):
         'COVER_CSS': cover_css, 'BYLINE': byline, 'LYRICS': '\n'.join(lis),
         'WEDDING_ISO': wedding.isoformat(timespec='seconds'), 'START_ISO': start.isoformat(timespec='seconds'),
         'CUES': json.dumps(cues, separators=(',', ':')), 'J_YT': J(yt),
-        'YTCARD': (f'  <div class="ytc" id="ytc"><div class="ytl">♪ <b>{e(T["OURSONG"])}</b></div>'
-                   f'<div class="ytw"><div id="ytp"></div></div></div>') if yt else '',
+        'YTCARD': ('  <div class="spc" id="ytc"><div id="ytp"></div></div>' if yt and yt['kind'] == 'sp' else
+                   f'  <div class="ytc" id="ytc"><div class="ytl">♪ <b>{e(T["OURSONG"])}</b></div>'
+                   f'<div class="ytw"><div id="ytp"></div></div></div>' if yt else ''),
         'J_DAYS': J(T['DAYS']), 'J_MSTITLE': J(f'Save the date · {ms_date}'), 'J_NAMES': J(names), 'J_PLACE': J(place),
         'J_CALTITLE': J(caltitle), 'J_CALDATES': J(f'{d:%Y%m%d}/{end:%Y%m%d}'), 'J_CALDETAILS': J(f'Save the date! {names}'),
         'J_SHARETITLE': J(f'{names} · Save the date'), 'J_SHARETEXT': J(f'{T["KEEP"]} {dot_date} · {place}'),
     }
-    for k in ['LOVEYOU', 'COPIED', 'COPYMANUAL', 'NOBACK', 'REPON', 'REPOFF', 'CANTPLAY', 'PAUSE', 'PLAY', 'TAPYT']:
+    for k in ['LOVEYOU', 'COPIED', 'COPYMANUAL', 'NOBACK', 'REPON', 'REPOFF', 'CANTPLAY', 'PAUSE', 'PLAY', 'TAPYT', 'TAPSP']:
         sub['J_' + k] = J(T[k])
     for k in ['KEEP', 'BADGE', 'LIKE', 'HOWFAR', 'TODAY', 'FROMSTART', 'PLAY', 'NEXT', 'REPEAT', 'SHARE', 'ADDCAL',
               'LYRICS', 'UNTIL', 'DAYS', 'HOURS', 'MIN', 'SEC', 'WITHLOVE', 'NOTE', 'SENDTO']:

@@ -84,7 +84,9 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .ytc .ytl b{color:var(--gold);font-weight:700}
 .ytc .ytw{position:relative;height:200px;background:#000}
 .ytc .ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ytc.tap{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(230,207,159,.45)}
+.spc{margin-top:18px;min-height:80px;border-radius:14px;transition:box-shadow .3s}
+.spc iframe{display:block;border:0;border-radius:12px}
+.ytc.tap,.spc.tap{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(230,207,159,.45)}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 14px;border-radius:999px;font:700 15px Commissioner,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn.pri{background:linear-gradient(100deg,#f7ead0,#d6b57e);color:{{P_THEME}};border:0}
@@ -301,7 +303,49 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     setInterval(() => { if (!a.paused) fire('timeupdate'); }, 250);
     return a;
   };
-  const audio = YTS ? ytAudio(YTS) : new Audio('song.mp3');
+  // Spotify's official embed: full song for guests logged in to Spotify, its 30" preview for everyone else
+  const spAudio = o => {
+    const ev = {}, fire = k => (ev[k] || []).forEach(f => f());
+    let c = null, want = false, tm = 0, pos = 0, dur = 0, started = false;
+    const card = $('ytc');
+    const a = {
+      paused: true, loop: false,
+      addEventListener(k, f) { (ev[k] = ev[k] || []).push(f); },
+      get currentTime() { return pos / 1000; },
+      set currentTime(v) { if (c) c.seek(v); },
+      play() {
+        want = true;
+        if (c) {
+          started ? c.resume() : c.play(); clearTimeout(tm);
+          tm = setTimeout(() => { if (a.paused) { card.classList.add('tap'); card.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast({{J_TAPSP}}); } }, 2500);
+        }
+        return Promise.resolve();
+      },
+      pause() { want = false; clearTimeout(tm); if (c) c.pause(); }
+    };
+    window.onSpotifyIframeApiReady = api => {
+      api.createController($('ytp'), { uri: 'spotify:track:' + o.id, width: '100%', height: 80 }, ctrl => {
+        c = ctrl;
+        c.addListener('ready', () => { if (want) a.play(); });
+        c.addListener('playback_update', e => {
+          const d = e.data || {}; pos = d.position || 0; dur = d.duration || dur;
+          const was = a.paused; a.paused = !!d.isPaused;
+          if (!a.paused) {
+            started = true; clearTimeout(tm); card.classList.remove('tap');
+            if (o.start && dur > 40000 && pos < 1000) c.seek(o.start);   // full song: jump to the chosen part
+          }
+          if (was !== a.paused) fire(a.paused ? 'pause' : 'play');
+          if (a.paused && started && dur && (pos === 0 || pos >= dur - 600)) {
+            if (a.loop) { c.seek(0); c.resume(); } else fire('ended');
+          }
+        });
+      });
+    };
+    const js = document.createElement('script'); js.src = 'https://open.spotify.com/embed/iframe-api/v1'; document.head.appendChild(js);
+    setInterval(() => { if (!a.paused) { pos += 250; fire('timeupdate'); } }, 250);
+    return a;
+  };
+  const audio = !YTS ? new Audio('song.mp3') : YTS.kind === 'sp' ? spAudio(YTS) : ytAudio(YTS);
   audio.preload = 'auto';
   audio.addEventListener('play', () => setPlaying(true));
   audio.addEventListener('pause', () => setPlaying(false));

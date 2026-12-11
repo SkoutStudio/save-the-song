@@ -11,10 +11,8 @@
   "palette": "rose",
   "cover_style": "natural",
   "photo": "../photos/emma-james.png",
-  "song": "https://www.youtube.com/watch?v=dElRVQFqj-k",
+  "song": "https://open.spotify.com/track/3lzz9rlIb4Ye5A3x1o3dhd",
   "start": "2026-12-09",
   "sample": true,
-  "version": 4,
-  "cue_step": 8,
-  "yt_dur": 230
+  "version": 5
 }
