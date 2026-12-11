@@ -69,8 +69,11 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .sum{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
 .sum div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
 .sum span:first-child{color:var(--soft)}
-.price{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px}
 .price b{font:600 34px "EB Garamond",serif}.price s{color:var(--soft)}
+.price .cdl{display:block;flex-basis:100%;width:100%;margin-top:6px;font:500 13px Commissioner,sans-serif;color:#f7ead0}
+.price .cdl[hidden]{display:none}
+.price .cdl b{font:700 13px Commissioner,sans-serif;font-variant-numeric:tabular-nums}
 .badge{font-size:12px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:3px 9px;border-radius:999px}
 .trust{list-style:none;padding:0;margin:14px 0 0;color:var(--soft);font-size:14px}
 .trust li{padding:3px 0 3px 22px;position:relative}
@@ -204,7 +207,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <label for="notes"><span class="el">Κάτι που θέλετε να ξέρουμε;</span><span class="en">Anything we should know?</span> <small><span class="el">(προαιρετικό)</span><span class="en">(optional)</span></small></label>
             <textarea id="notes" maxlength="600"></textarea>
             <div class="sum" id="sum"></div>
-            <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span></div>
+            <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span><span class="cdl" id="cdl"><span class="el">λήγει σε</span><span class="en">ends in</span> <b data-cd></b></span></div>
             <label class="check"><input type="checkbox" id="terms"><span><span class="el">Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να φτιαχτεί και να σταλεί η σελίδα μας.</span><span class="en">I agree that my details are used only to make and deliver our page.</span></span></label>
             <ul class="trust">
               <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 48 ώρες</span><span class="en">Your page ready within 48 hours</span></li>
@@ -248,11 +251,28 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   // ── Settings ──
   const CONFIG = {
     price: 19, was: 29, offer: true, currency: '€',
+    offerEnds: '2026-12-31T23:59:59+02:00',   // launch price ends here (Athens time), same as the landing page
     endpoint: 'https://script.google.com/macros/s/AKfycbxCCRZKquJT5-KTC56e_8hQ3MfcCFQuKFxk8RaM8ETZp8kRORxnPS9I83lHqs3PL8IuJQ/exec',   // Google Apps Script web app URL (see backend/README.md)
     checkout: 'https://whop.com/checkout/plan_81P2uuHvLbzzo'    // Whop checkout link for Basic
   };
 
   const $ = id => document.getElementById(id);
+
+  // launch offer countdown: one fixed end date for everyone (CONFIG.offerEnds); at zero the offer ends by itself
+  const offerOn = () => CONFIG.offer && Date.now() < new Date(CONFIG.offerEnds).getTime();
+  const cdText = () => {
+    let s = Math.max(0, Math.floor((new Date(CONFIG.offerEnds).getTime() - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+    const p = n => String(n).padStart(2, '0'), el = document.documentElement.dataset.l === 'el';
+    return el ? `${d}μ ${p(h)}ω ${p(m)}λ ${p(s)}δ` : `${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;
+  };
+  let wasOn = offerOn();
+  const cdTick = () => {
+    document.querySelectorAll('[data-cd]').forEach(e => e.textContent = cdText());
+    if (wasOn && !offerOn()) { wasOn = false; refresh(); }
+  };
+  setInterval(cdTick, 1000); setTimeout(cdTick);
+  const NOWP = () => offerOn() && CONFIG.was > CONFIG.price ? CONFIG.price : CONFIG.was;
   const root = document.documentElement;
   const L = () => root.dataset.l;
   const t = (el, en) => L() === 'el' ? el : en;
@@ -441,13 +461,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   function refresh() {
     const s = steps[step - 1];
     $('snName').textContent = s.dataset['name' + (L() === 'el' ? 'El' : 'En')];
-    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(CONFIG.price)} + ΦΠΑ`, `Continue to payment · ${money(CONFIG.price)} + VAT`);
-    $('price').textContent = money(CONFIG.price);
-    const off = CONFIG.offer && CONFIG.was > CONFIG.price;
-    $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = !off || PAID;
+    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(NOWP())} + ΦΠΑ`, `Continue to payment · ${money(NOWP())} + VAT`);
+    const off = offerOn() && CONFIG.was > CONFIG.price;
+    $('price').textContent = money(NOWP());
+    $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = $('cdl').hidden = !off || PAID;
     $('price').parentElement.hidden = PAID;
     $('place').placeholder = pLang() === 'el' ? 'π.χ. Κατερίνη' : 'e.g. Santorini';
-    $('pay').textContent = t(`Πληρωμή · ${money(CONFIG.price)} + ΦΠΑ`, `Pay · ${money(CONFIG.price)} + VAT`);
+    $('pay').textContent = t(`Πληρωμή · ${money(NOWP())} + ΦΠΑ`, `Pay · ${money(NOWP())} + VAT`);
     if (step === 5) summary();
   }
   function summary() {

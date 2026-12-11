@@ -9,7 +9,11 @@
 const SETTINGS = {
   folderName: 'Save the Song – παραγγελίες',
   checkout: 'https://whop.com/checkout/plan_81P2uuHvLbzzo',   // Whop checkout link for Basic (same as in order/index.html)
-  brand: 'Save the Song by Skout Studio'
+  brand: 'Save the Song by Skout Studio',
+  // reminders to couples who filled in the form but did not pay (see remindUnpaid below)
+  whopProduct: 'prod_RU0GhC1nDH8x7',              // the Whop product of the checkout link
+  remindAfterHours: 24,                            // first and only reminder, this long after the order
+  price: 19, offerEnds: '2026-12-31T23:59:59+02:00' // launch price and its end, as on the site
 };
 
 function doPost(e) {
@@ -73,4 +77,77 @@ function json_(o) {
 function authorize() {
   rootFolder_();
   MailApp.getRemainingDailyQuota();
+}
+
+/* ── Reminders for unpaid orders ────────────────────────────────────────────────
+ * Once an hour: every order older than 24 hours (and younger than 14 days) whose email has no paid
+ * payment on Whop gets ONE friendly reminder with the payment link; you get a copy.
+ * Setup (once): Project Settings → Script properties → add WHOP_API_KEY = your Whop API key,
+ * then run installReminders from the editor. Run remindUnpaid by hand to test it right away.
+ */
+function installReminders() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'remindUnpaid').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('remindUnpaid').timeBased().everyHours(1).create();
+  remindUnpaid();
+}
+
+function remindUnpaid() {
+  const key = PropertiesService.getScriptProperties().getProperty('WHOP_API_KEY');
+  if (!key) throw new Error('Add WHOP_API_KEY in Project Settings → Script properties');
+  const paid = paidEmails_(key);
+  const now = Date.now(), folders = rootFolder_().getFolders(), sent = [];
+  while (folders.hasNext()) {
+    const f = folders.next();
+    const hours = (now - f.getDateCreated().getTime()) / 36e5;
+    if (hours < SETTINGS.remindAfterHours || hours > 24 * 14) continue;
+    if (f.getFilesByName('reminded.txt').hasNext() || f.getFilesByName('paid.txt').hasNext()) continue;
+    const contact = text_(f, 'contact.txt');
+    const email = ((contact.match(/^Email: *(\S+)/m) || [])[1] || '').toLowerCase();
+    if (!email) continue;
+    if (paid.has(email)) { f.createFile('paid.txt', 'Πληρώθηκε (Whop) · ' + new Date().toISOString()); continue; }
+    let o = {}; try { o = JSON.parse(text_(f, 'order.json') || '{}'); } catch (e) {}
+    const el = ((contact.match(/^Γλώσσα φόρμας: *(\w+)/m) || [])[1] || o.lang) === 'el';
+    MailApp.sendEmail(email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
+      reminderText_(el, (o.names || []).join(' & ')), { name: SETTINGS.brand });
+    f.createFile('reminded.txt', 'Υπενθύμιση πληρωμής στάλθηκε · ' + new Date().toISOString());
+    sent.push(((o.names || []).join(' & ') || f.getName()) + ' <' + email + '>');
+  }
+  if (sent.length) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Υπενθυμίσεις πληρωμής: ' + sent.length,
+    'Στάλθηκε υπενθύμιση πληρωμής σε:\n\n' + sent.join('\n'));
+}
+
+function reminderText_(el, names) {
+  const offer = Date.now() < new Date(SETTINGS.offerEnds).getTime();
+  const end = Utilities.formatDate(new Date(SETTINGS.offerEnds), 'Europe/Athens', 'dd/MM');
+  return el
+    ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\n' +
+      'Τα στοιχεία της σελίδας σας είναι αποθηκευμένα. Λείπει μόνο η πληρωμή για να την ετοιμάσουμε:\n' + SETTINGS.checkout + '\n\n' +
+      (offer ? 'Η τιμή εκκίνησης ' + SETTINGS.price + ' € + ΦΠΑ ισχύει έως ' + end + ' ή μέχρι να καλυφθούν οι 10 θέσεις.\n\n' : '') +
+      'Μόλις ολοκληρωθεί η πληρωμή, θα έχετε το λινκ σας μέσα σε 48 ώρες.\n' +
+      'Αν έχετε ήδη πληρώσει, αγνοήστε αυτό το μήνυμα.\n\nΜε αγάπη,\n' + SETTINGS.brand
+    : 'Hi' + (names ? ' ' + names : '') + '!\n\n' +
+      'Your page details are saved. Only the payment is missing for us to make it:\n' + SETTINGS.checkout + '\n\n' +
+      (offer ? 'The launch price of €' + SETTINGS.price + ' + VAT is valid until ' + end + ' or until the 10 spots are gone.\n\n' : '') +
+      'Once the payment is done, you will have your link within 48 hours.\n' +
+      'If you have already paid, please ignore this message.\n\nWith love,\n' + SETTINGS.brand;
+}
+
+function paidEmails_(key) {
+  const out = new Set();
+  let after = '';
+  for (let page = 0; page < 20; page++) {
+    const r = UrlFetchApp.fetch('https://api.whop.com/api/v1/payments?first=100&product_ids=' + SETTINGS.whopProduct + (after ? '&after=' + encodeURIComponent(after) : ''),
+      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) throw new Error('Whop ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
+    const d = JSON.parse(r.getContentText());
+    (d.data || []).forEach(p => { if ((p.status === 'paid' || p.paid_at) && p.customer_email) out.add(String(p.customer_email).toLowerCase()); });
+    if (!d.page_info || !d.page_info.has_next_page) break;
+    after = d.page_info.end_cursor;
+  }
+  return out;
+}
+
+function text_(folder, name) {
+  const it = folder.getFilesByName(name);
+  return it.hasNext() ? it.next().getBlob().getDataAsString('UTF-8') : '';
 }

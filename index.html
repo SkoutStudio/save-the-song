@@ -72,6 +72,10 @@ a.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .plan .for{color:var(--soft);margin:2px 0 14px;font-size:15px}
 .plan.hot .for{color:#d5dcef}
 .price{font:600 46px/1 "EB Garamond",serif}.price .vat{font:500 16px Commissioner,sans-serif;color:#d5dcef;margin-left:6px}.price s{font-size:24px;color:var(--soft);margin-left:8px;font-weight:500}
+.topbar{display:block;position:sticky;top:0;z-index:30;text-align:center;padding:9px 12px;font:600 14px Commissioner,sans-serif;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);text-decoration:none}
+.topbar[hidden]{display:none}
+.topbar b,.cdl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cdl{display:block;margin-top:8px;font-size:14px;color:#f7ead0}
 .offer{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:4px 10px;border-radius:999px}
 .plan ul{list-style:none;padding:0;margin:18px 0 22px;flex:1}
 .plan li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(230,207,159,.12)}
@@ -94,6 +98,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
 </style>
 </head>
 <body>
+<a class="topbar" href="order/" data-show="offer"><span class="el">Τιμή εκκίνησης <span data-p="b"></span> αντί <span data-p="w"></span> · λήγει σε</span><span class="en">Launch price <span data-p="b"></span> instead of <span data-p="w"></span> · ends in</span> <b data-cd></b></a>
 <div class="wrap">
   <nav>
     <a class="brand gold" href="./">Save the Song<small>by Skout Studio</small></a>
@@ -164,10 +169,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
         <p class="for"><span class="el">Όλα όσα χρειάζεστε για να το στείλετε σε όλους</span><span class="en">Everything you need to send it to everyone</span></p>
         <div class="price"><span data-price="basic"></span><s data-price="basicWas"></s> <small class="vat"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small></div>
         <span class="offer" data-show="offer"><span class="el">Τιμή εκκίνησης · μόνο για τα πρώτα <span data-v="offerCount"></span> ζευγάρια</span><span class="en">Launch price · first <span data-v="offerCount"></span> couples only</span></span>
+        <span class="cdl" data-show="offer"><span class="el">Η τιμή εκκίνησης λήγει σε</span><span class="en">Launch price ends in</span> <b data-cd></b></span>
         <ul>
-          <li><span class="el">Δικό σας λινκ, π.χ. …/maria-nikos</span><span class="en">Your own link, e.g. …/emma-james</span></li>
+          <li><span class="el">Δικό σας λινκ, π.χ. maria-nikos.savethesong.com</span><span class="en">Your own link, e.g. emma-james.savethesong.com</span></li>
           <li><span class="el">Η φωτογραφία σας ως εξώφυλλο, σε 1 από 5 παλέτες</span><span class="en">Your photo as the cover, in 1 of 5 palettes</span></li>
-          <li><span class="el">Τραγούδι από τη βιβλιοθήκη μας ή δική σας ηχογράφηση</span><span class="en">A song from our library or your own recording</span></li>
+          <li><span class="el">Όποιο τραγούδι θέλετε: μας στέλνετε το λινκ από το YouTube</span><span class="en">Any song you like: just send us its YouTube link</span></li>
           <li><span class="el">Στίχοι με τα στοιχεία του γάμου, αντίστροφη μέτρηση, ημερολόγιο</span><span class="en">Lyrics with your details, countdown, calendar</span></li>
           <li><span class="el">Ελληνικά ή αγγλικά</span><span class="en">Greek or English</span></li>
           <li><span class="el">1 γύρος διορθώσεων</span><span class="en">1 round of changes</span></li>
@@ -214,6 +220,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
     basic: 19, basicWas: 29,        // launch price and regular price
     offerCount: 10,                 // set offer:false to end the launch offer
     offer: true,
+    offerEnds: '2026-12-31T23:59:59+02:00',   // launch price ends here (Athens time); the countdown runs to it
     instagram: ''                   // e.g. 'https://instagram.com/skoutstudio'
   };
 
@@ -225,12 +232,29 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
 
   const fmt = n => root.dataset.l === 'el' ? `${n} ${CONFIG.currency}` : `${CONFIG.currency}${n}`;
   const paint = () => {
-    const showOffer = CONFIG.offer && CONFIG.basicWas > CONFIG.basic;
+    const showOffer = offerOn() && CONFIG.basicWas > CONFIG.basic;
     document.querySelector('[data-price=basic]').textContent = fmt(showOffer ? CONFIG.basic : CONFIG.basicWas);
     document.querySelector('[data-price=basicWas]').textContent = showOffer ? fmt(CONFIG.basicWas) : '';
+    document.querySelectorAll('[data-p=b]').forEach(e => e.textContent = fmt(CONFIG.basic));
+    document.querySelectorAll('[data-p=w]').forEach(e => e.textContent = fmt(CONFIG.basicWas));
     document.querySelectorAll('[data-show=offer]').forEach(e => e.hidden = !showOffer);
     document.querySelectorAll('[data-v=offerCount]').forEach(e => e.textContent = CONFIG.offerCount);
   };
+
+  // launch offer countdown: one fixed end date for everyone (CONFIG.offerEnds); at zero the offer ends by itself
+  const offerOn = () => CONFIG.offer && Date.now() < new Date(CONFIG.offerEnds).getTime();
+  const cdText = () => {
+    let s = Math.max(0, Math.floor((new Date(CONFIG.offerEnds).getTime() - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+    const p = n => String(n).padStart(2, '0'), el = document.documentElement.dataset.l === 'el';
+    return el ? `${d}μ ${p(h)}ω ${p(m)}λ ${p(s)}δ` : `${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;
+  };
+  let wasOn = offerOn();
+  const cdTick = () => {
+    document.querySelectorAll('[data-cd]').forEach(e => e.textContent = cdText());
+    if (wasOn && !offerOn()) { wasOn = false; paint(); }
+  };
+  setInterval(cdTick, 1000); setTimeout(cdTick);
   paint();
   document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', paint));
 
