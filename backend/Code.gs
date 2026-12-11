@@ -13,7 +13,7 @@ const SETTINGS = {
   // reminders to couples who filled in the form but did not pay (see remindUnpaid below)
   whopProduct: 'prod_RU0GhC1nDH8x7',              // the Whop product of the checkout link
   remindAfterHours: 24,                            // first and only reminder, this long after the order
-  price: 19, offerEnds: '2026-12-31T23:59:59+02:00' // launch price and its end, as on the site
+  price: 19, offerEnds: '2027-01-31T23:59:59+02:00' // launch price and its end, as on the site
 };
 
 function doPost(e) {
