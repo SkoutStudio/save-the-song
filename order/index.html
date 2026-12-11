@@ -82,6 +82,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .live{text-align:center;color:var(--soft);font-size:13px;margin-top:10px}
 .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ee2a8;margin-right:6px;vertical-align:1px}
 .peek{display:none}
+.peek[hidden]{display:none!important}
 .done{text-align:center;padding:30px 10px}
 .done h2{font:italic 500 40px "EB Garamond",serif;margin:0 0 8px}
 .done p{color:var(--soft);max-width:440px;margin:0 auto 18px}
@@ -128,7 +129,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
         <p class="intro"><span class="el">Γράψτε τα στοιχεία σας και δείτε τη σελίδα σας να στήνεται ζωντανά. Η πληρωμή γίνεται στο τέλος, αφού τη δείτε.</span><span class="en">Fill in your details and watch your page come together live. You pay at the end, once you have seen it.</span></p>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
         <div class="stepno"><span><span class="el">Βήμα</span><span class="en">Step</span> <b id="sn">1</b> / 5</span><span id="snName"></span></div>
-        <button type="button" class="btn peek" id="peek"><span class="pk" id="pk" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6cf9f" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><span class="el">Η σελίδα σας</span><span class="en">Your page</span></span></button>
+        <button type="button" class="btn peek" id="peek" hidden><span class="pk" id="pk" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6cf9f" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><span class="el">Η σελίδα σας</span><span class="en">Your page</span></span></button>
 
         <form id="f" novalidate>
           <!-- 1 -->
@@ -321,6 +322,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
       $('e2').textContent = ''; applyPreview();
       $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
+      $('peek').hidden = false;
       autoPeek('photo', t('Η φωτογραφία σας μπήκε στη σελίδα! 💛', 'Your photo is on your page! 💛'));
     } catch (err) { $('e2').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
@@ -487,7 +489,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     e.preventDefault();
     if (!valid(step)) return;
     if (step < 5) {
-      if (step === 1) autoPeek('names', t('Αυτή είναι η σελίδα σας, ζωντανά. Ό,τι αλλάζετε φαίνεται εδώ.', 'This is your page, live. Everything you change shows up here.'));
       return show(step + 1);
     }
     if (mobile() && !shown.final && !PAID) {
