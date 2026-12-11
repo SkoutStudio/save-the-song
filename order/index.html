@@ -182,21 +182,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
           <!-- 4 -->
           <fieldset data-step="4" hidden data-name-el="Τραγούδι" data-name-en="Song">
             <legend class="gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></legend>
-            <div class="opts" id="songs">
-              <label class="opt"><input type="radio" name="song" value="yt" checked><span><b class="el">Όποιο τραγούδι θέλετε</b><b class="en">Any song you like</b><small class="el">στείλτε μας το λινκ ή τον τίτλο</small><small class="en">send us the link or the title</small></span></label>
-              <label class="opt"><input type="radio" name="song" value="own"><span><b class="el">Δική μας ηχογράφηση</b><b class="en">Our own recording</b><small class="el">τραγουδάτε ή παίζετε εσείς ή φίλοι σας (mp3/m4a, έως 15 MB)</small><small class="en">you or friends singing or playing (mp3/m4a, up to 15 MB)</small></span></label>
-            </div>
+            <div id="songs" hidden><input type="radio" name="song" value="yt" checked></div>
             <div id="ytWrap">
-              <label for="ytUrl"><span class="el">Λινκ ή τίτλος του τραγουδιού</span><span class="en">Song link or title</span></label>
-              <input type="text" id="ytUrl" inputmode="url" autocomplete="off" maxlength="300" placeholder="YouTube, Spotify, Apple Music…">
-              <p class="hint2"><span class="el">Αντιγράψτε το λινκ από την εφαρμογή (<b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>) ή γράψτε τραγούδι και καλλιτέχνη. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.</span><span class="en">Copy the link from the app (<b>Share → Copy link</b>) or type the song and artist. We take care of the rest.</span></p>
+              <label for="ytUrl"><span class="el">Το λινκ του τραγουδιού στο YouTube</span><span class="en">The song’s YouTube link</span></label>
+              <input type="url" id="ytUrl" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://youtu.be/…">
+              <p class="hint2"><span class="el">Βρείτε το τραγούδι σας στο YouTube και πατήστε <b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.</span><span class="en">Find your song on YouTube and tap <b>Share → Copy link</b>. We take care of the rest.</span></p>
               <label for="ytStart"><span class="el">Να ξεκινά από (προαιρετικό, π.χ. 1:05 για το ρεφρέν)</span><span class="en">Start at (optional, e.g. 1:05 for the chorus)</span></label>
               <input type="text" id="ytStart" inputmode="numeric" autocomplete="off" placeholder="0:00">
-            </div>
-            <div id="ownWrap" hidden>
-              <label for="songFile"><span class="el">Αρχείο ήχου</span><span class="en">Audio file</span></label>
-              <input type="file" id="songFile" accept="audio/*">
-              <label class="check"><input type="checkbox" id="songRights"><span><span class="el">Η ηχογράφηση είναι δική μας (δεν είναι η δισκογραφική εκτέλεση άλλου καλλιτέχνη).</span><span class="en">The recording is our own (not another artist's commercial release).</span></span></label>
             </div>
             <p class="err" id="e4" role="alert"></p>
           </fieldset>
@@ -335,7 +327,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── song ──
   const songChoice = () => (document.querySelector('[name=song]:checked') || {}).value || 'yt';
-  const syncSong = () => { $('ownWrap').hidden = songChoice() !== 'own'; $('ytWrap').hidden = songChoice() !== 'yt'; };
+  const syncSong = () => {};
   document.querySelectorAll('[name=song]').forEach(r => r.addEventListener('change', () => { syncSong(); save(); }));
   const secs = v => { v = String(v).trim(); if (!v) return 0; const p = v.split(/[:.]/).map(Number); return p.some(isNaN) ? NaN : p.reduce((a, x) => a * 60 + x, 0); };
   // a link with a start time in it (YouTube ?t=65, Spotify #t=1:05): fill the start field
@@ -419,7 +411,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!$('rights').checked) return err(2, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
     }
     if (n === 4 && songChoice() === 'yt') {
-      if ($('ytUrl').value.trim().length < 3) return err(4, t('Στείλτε μας το λινκ ή τον τίτλο του τραγουδιού.', 'Send us the song’s link or title.'), $('ytUrl'));
+      if (!/(youtube\.com|youtu\.be)\/\S+/i.test($('ytUrl').value)) return err(4, t('Επικολλήστε το λινκ του τραγουδιού από το YouTube (Κοινοποίηση → Αντιγραφή συνδέσμου).', 'Paste the song’s YouTube link (Share → Copy link).'), $('ytUrl'));
       if (isNaN(secs($('ytStart').value))) return err(4, t('Γράψτε την ώρα έναρξης σαν 1:05.', 'Write the start time like 1:05.'), $('ytStart'));
     }
     if (n === 4 && songChoice() === 'own') {
