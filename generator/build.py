@@ -114,12 +114,37 @@ def dates(o, lang):
 def render(kind, args):
     subprocess.run(['node', str(HERE / 'render.js'), kind] + [str(a) for a in args], check=True)
 
+RESERVED = {'www', 'order', 'thanks', 'preview', 'generator', 'backend', 'music', 'api', 'mail'}
+
+
+def free_slug(o, order_path):
+    """Two couples can share names: never overwrite another couple's page.
+    The same couple (same wedding date) keeps its link on a rebuild; anyone else gets
+    <slug>-<year>, then <slug>-<ddmm>, then <slug>-2, -3... The chosen slug is saved back into the order."""
+    slug = o['slug']
+    if '/' in slug or o.get('out', '.') not in ('.', ''):
+        return slug
+    d = dt.date.fromisoformat(o['date'])
+    base = slug
+    tries = [base, f'{base}-{d.year}', f'{base}-{d.day:02d}{d.month:02d}'] + [f'{base}-{n}' for n in range(2, 100)]
+    for c in tries:
+        if c in RESERVED:
+            continue
+        ics = ROOT / c / 'save-the-date.ics'
+        if not (ROOT / c).exists() or (ics.exists() and f'UID:{c}-{d:%Y%m%d}@' in ics.read_text(encoding='utf-8')):
+            break
+    if c != slug:
+        print(f'!! {slug}.{DOMAIN} is taken by another couple -> using {c}.{DOMAIN}')
+        o['slug'] = c
+        order_path.write_text(json.dumps(o, ensure_ascii=False, indent=2), encoding='utf-8')
+    return c
+
 
 def build(order_path):
     order_path = pathlib.Path(order_path).resolve()
     o = json.loads(order_path.read_text(encoding='utf-8'))
     lang = o.get('lang', 'el'); T = TEXT[lang]
-    slug = o['slug']
+    slug = free_slug(o, order_path)
     out = (ROOT / o.get('out', '.') / slug)
     out.mkdir(parents=True, exist_ok=True)
     if o.get('base_url'):
