@@ -122,12 +122,12 @@ function reminderText_(el, names) {
   return el
     ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\n' +
       'Τα στοιχεία της σελίδας σας είναι αποθηκευμένα. Λείπει μόνο η πληρωμή για να την ετοιμάσουμε:\n' + SETTINGS.checkout + '\n\n' +
-      (offer ? 'Η τιμή εκκίνησης ' + SETTINGS.price + ' € + ΦΠΑ ισχύει έως ' + end + ' ή μέχρι να καλυφθούν οι 10 θέσεις.\n\n' : '') +
+      (offer ? 'Η τιμή εκκίνησης ' + SETTINGS.price + ' € + ΦΠΑ ισχύει έως ' + end + '.\n\n' : '') +
       'Μόλις ολοκληρωθεί η πληρωμή, θα έχετε το λινκ σας μέσα σε 48 ώρες.\n' +
       'Αν έχετε ήδη πληρώσει, αγνοήστε αυτό το μήνυμα.\n\nΜε αγάπη,\n' + SETTINGS.brand
     : 'Hi' + (names ? ' ' + names : '') + '!\n\n' +
       'Your page details are saved. Only the payment is missing for us to make it:\n' + SETTINGS.checkout + '\n\n' +
-      (offer ? 'The launch price of €' + SETTINGS.price + ' + VAT is valid until ' + end + ' or until the 10 spots are gone.\n\n' : '') +
+      (offer ? 'The launch price of €' + SETTINGS.price + ' + VAT is valid until ' + end + '.\n\n' : '') +
       'Once the payment is done, you will have your link within 48 hours.\n' +
       'If you have already paid, please ignore this message.\n\nWith love,\n' + SETTINGS.brand;
 }
