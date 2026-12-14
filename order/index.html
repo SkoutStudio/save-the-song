@@ -77,6 +77,10 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .price .cdl[hidden]{display:none}
 .price .cdl b{font:700 13px Commissioner,sans-serif;font-variant-numeric:tabular-nums}
 .badge{font-size:12px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:3px 9px;border-radius:999px}
+.more{background:none;border:0;padding:10px 0 0;color:var(--gold);font:500 15px Commissioner,sans-serif;cursor:pointer}
+.agree{color:var(--soft);font-size:13px;margin:14px 0 0}
+.sub{display:block;margin-top:22px;font-size:20px}
+.later{margin:4px 0 6px}
 .trust{list-style:none;padding:0;margin:14px 0 0;color:var(--soft);font-size:14px}
 .trust li{padding:3px 0 3px 22px;position:relative}
 .trust li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:5px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
@@ -133,7 +137,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
         <h1 class="gold"><span class="el">Φτιάξτε το δικό σας</span><span class="en">Make your own</span></h1>
         <p class="intro"><span class="el">Γράψτε τα στοιχεία σας και δείτε τη σελίδα σας να στήνεται ζωντανά. Η πληρωμή γίνεται στο τέλος, αφού τη δείτε.</span><span class="en">Fill in your details and watch your page come together live. You pay at the end, once you have seen it.</span></p>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <div class="stepno"><span><span class="el">Βήμα</span><span class="en">Step</span> <b id="sn">1</b> / 5</span><span id="snName"></span></div>
+        <div class="stepno"><span><span class="el">Βήμα</span><span class="en">Step</span> <b id="sn">1</b> / 3</span><span id="snName"></span></div>
         <button type="button" class="btn peek" id="peek" hidden><span class="pk" id="pk" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6cf9f" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><span class="el">Η σελίδα σας</span><span class="en">Your page</span></span></button>
 
         <form id="f" novalidate>
@@ -157,12 +161,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
               <label class="opt"><input type="radio" name="plang" value="el"><span><b>Ελληνικά</b><small class="el">για καλεσμένους από Ελλάδα</small><small class="en">for Greek-speaking guests</small></span></label>
               <label class="opt"><input type="radio" name="plang" value="en"><span><b>English</b><small class="el">για καλεσμένους από το εξωτερικό</small><small class="en">for international guests</small></span></label>
             </div>
-            <p class="err" id="e1" role="alert"></p>
-          </fieldset>
-
-          <!-- 2 -->
-          <fieldset data-step="2" hidden data-name-el="Φωτογραφία" data-name-en="Photo">
-            <legend class="gold"><span class="el">Η φωτογραφία σας</span><span class="en">Your photo</span></legend>
+            <label><span class="el">Η φωτογραφία σας</span><span class="en">Your photo</span></label>
             <div class="drop" id="drop">
               <img id="thumb" alt="" hidden>
               <b id="dropTxt"><span class="el">Πατήστε για να διαλέξετε φωτογραφία</span><span class="en">Tap to choose a photo</span></b>
@@ -170,25 +169,21 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
               <input type="file" id="photo" accept="image/*" aria-label="Photo">
             </div>
             <label class="check"><input type="checkbox" id="rights"><span><span class="el">Η φωτογραφία είναι δική μας και επιτρέπουμε να μπει στη σελίδα μας.</span><span class="en">The photo is ours and we allow it to be used on our page.</span></span></label>
-            <p class="err" id="e2" role="alert"></p>
+            <p class="err" id="e1" role="alert"></p>
           </fieldset>
 
-          <!-- 3 -->
-          <fieldset data-step="3" hidden data-name-el="Χρώματα" data-name-en="Colours">
-            <legend class="gold"><span class="el">Τα χρώματά σας</span><span class="en">Your colours</span></legend>
+          <!-- 2 -->
+          <fieldset data-step="2" hidden data-name-el="Η σελίδα σας" data-name-en="Your page">
+            <legend class="gold"><span class="el">Χρώματα και τραγούδι</span><span class="en">Colours and song</span></legend>
             <div class="pals" id="pals"></div>
             <label><span class="el">Η φωτογραφία στο εξώφυλλο</span><span class="en">The cover photo</span></label>
             <div class="opts">
               <label class="opt"><input type="radio" name="cover" value="natural" checked><span><b class="el">Φυσικά χρώματα</b><b class="en">Natural colours</b><small class="el">όπως είναι η φωτογραφία</small><small class="en">as the photo is</small></span></label>
               <label class="opt"><input type="radio" name="cover" value="tinted"><span><b class="el">Ταιριαστή με την ταπετσαρία</b><b class="en">Matching the background</b><small class="el">η φωτογραφία παίρνει το χρώμα της σελίδας, σαν εξώφυλλο δίσκου</small><small class="en">the photo takes on the colour of the page, like an album cover</small></span></label>
             </div>
-            <p class="err" id="e3" role="alert"></p>
-          </fieldset>
-
-          <!-- 4 -->
-          <fieldset data-step="4" hidden data-name-el="Τραγούδι" data-name-en="Song">
-            <legend class="gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></legend>
+            <label class="sub gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></label>
             <div id="songs" hidden><input type="radio" name="song" value="yt" checked></div>
+            <label class="check later"><input type="checkbox" id="songLater"><span><span class="el">Δεν το έχουμε αποφασίσει ακόμα, θα σας το στείλουμε αργότερα</span><span class="en">We have not decided yet, we will send it later</span></span></label>
             <div id="ytWrap">
               <label for="ytUrl"><span class="el">Το λινκ του τραγουδιού στο YouTube</span><span class="en">The song’s YouTube link</span></label>
               <input type="url" id="ytUrl" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://youtu.be/…">
@@ -198,28 +193,31 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
                 <input type="text" id="ytSec" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="00"><span class="el">δευτ.</span><span class="en">sec</span></div>
               <input type="hidden" id="ytStart">
             </div>
-            <p class="err" id="e4" role="alert"></p>
+            <p class="err" id="e2" role="alert"></p>
           </fieldset>
 
-          <!-- 5 -->
-          <fieldset data-step="5" hidden data-name-el="Ολοκλήρωση" data-name-en="Finish">
-            <legend class="gold"><span class="el">Πού να το στείλουμε</span><span class="en">Where to send it</span></legend>
+          <!-- 3 -->
+          <fieldset data-step="3" hidden data-name-el="Πληρωμή" data-name-en="Payment">
+            <legend class="gold"><span class="el">Τελευταίο βήμα</span><span class="en">Last step</span></legend>
             <label for="email">Email</label>
             <input type="email" id="email" autocomplete="email" required>
+            <button type="button" class="more" id="moreBtn"><span class="el">+ Τηλέφωνο ή κάποια σημείωση</span><span class="en">+ Phone or a note</span></button>
+            <div id="more" hidden>
             <label for="phone"><span class="el">Κινητό / Viber</span><span class="en">Phone / WhatsApp</span> <small><span class="el">(προαιρετικό)</span><span class="en">(optional)</span></small></label>
             <input type="tel" id="phone" autocomplete="tel">
             <label for="notes"><span class="el">Κάτι που θέλετε να ξέρουμε;</span><span class="en">Anything we should know?</span> <small><span class="el">(προαιρετικό)</span><span class="en">(optional)</span></small></label>
             <textarea id="notes" maxlength="600"></textarea>
+            </div>
             <div class="sum" id="sum"></div>
             <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span><span class="cdl" id="cdl"><span class="el">λήγει σε</span><span class="en">ends in</span> <b data-cd></b></span></div>
-            <label class="check"><input type="checkbox" id="terms"><span><span class="el">Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να φτιαχτεί και να σταλεί η σελίδα μας.</span><span class="en">I agree that my details are used only to make and deliver our page.</span></span></label>
             <ul class="trust">
               <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 48 ώρες</span><span class="en">Your page ready within 48 hours</span></li>
               <li><span class="el">Τη βλέπετε πριν τη στείλετε σε κανέναν · 1 γύρος διορθώσεων περιλαμβάνεται</span><span class="en">You see it before you send it to anyone · 1 round of changes included</span></li>
               <li><span class="el">Μία τιμή, για όσους καλεσμένους κι αν έχετε</span><span class="en">One price, however many guests you have</span></li>
               <li><span class="el">Ασφαλής πληρωμή μέσω Whop · κάρτα, Apple Pay, Google Pay · ο ΦΠΑ υπολογίζεται στο ταμείο ανάλογα με τη χώρα σας</span><span class="en">Secure checkout via Whop · card, Apple Pay, Google Pay · VAT is calculated at checkout based on your country</span></li>
             </ul>
-            <p class="err" id="e5" role="alert"></p>
+            <p class="agree"><span class="el">Πατώντας «Πληρωμή» συμφωνείτε να χρησιμοποιηθούν τα στοιχεία σας μόνο για να φτιαχτεί και να σταλεί η σελίδα σας.</span><span class="en">By tapping “Pay” you agree that your details are used only to make and deliver your page.</span></p>
+            <p class="err" id="e3" role="alert"></p>
           </fieldset>
 
           <div class="nav">
@@ -344,16 +342,18 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       photoURL = await new Promise(r => c.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .88));
       $('thumb').src = photoURL; $('thumb').hidden = false;
       $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
-      $('e2').textContent = ''; applyPreview();
+      $('e1').textContent = ''; applyPreview();
       $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
       $('peek').hidden = false;
       autoPeek('photo', t('Η φωτογραφία σας μπήκε στη σελίδα! 💛', 'Your photo is on your page! 💛'));
-    } catch (err) { $('e2').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
+    } catch (err) { $('e1').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
 
   // ── song ──
-  const songChoice = () => (document.querySelector('[name=song]:checked') || {}).value || 'yt';
-  const syncSong = () => {};
+  const songChoice = () => $('songLater').checked ? 'later' : 'yt';
+  const syncSong = () => { $('ytWrap').hidden = $('songLater').checked; };
+  $('songLater').addEventListener('change', () => { syncSong(); if ($('songLater').checked) $('e2').textContent = ''; save(); });
+  $('moreBtn').addEventListener('click', () => { $('more').hidden = false; $('moreBtn').hidden = true; $('phone').focus(); });
   document.querySelectorAll('[name=song]').forEach(r => r.addEventListener('change', () => { syncSong(); save(); }));
   const secs = v => { v = String(v).trim(); if (!v) return 0; const p = v.split(/[:.]/).map(Number); return p.some(isNaN) ? NaN : p.reduce((a, x) => a * 60 + x, 0); };
   // a link with a start time in it (YouTube ?t=65, Spotify #t=1:05): fill the start field
@@ -435,51 +435,42 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!$('date').value) return err(1, t('Διαλέξτε την ημερομηνία του γάμου.', 'Please choose your wedding date.'), $('date'));
       if ($('date').value < minDate) return err(1, t('Η ημερομηνία πρέπει να είναι τουλάχιστον 2 εβδομάδες από σήμερα.', 'The date must be at least 2 weeks from today.'), $('date'));
       if (!$('place').value.trim()) return err(1, t('Γράψτε πού γίνεται ο γάμος.', 'Please tell us where the wedding is.'), $('place'));
+      if (!photoData) return err(1, t('Διαλέξτε μια φωτογραφία σας.', 'Please choose a photo of you two.'));
+      if (!$('rights').checked) return err(1, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
     }
-    if (n === 2) {
-      if (!photoData) return err(2, t('Διαλέξτε μια φωτογραφία σας.', 'Please choose a photo of you two.'));
-      if (!$('rights').checked) return err(2, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
+    if (n === 2 && songChoice() === 'yt') {
+      if (!/(youtube\.com|youtu\.be)\/\S+/i.test($('ytUrl').value)) return err(2, t('Επικολλήστε το λινκ του τραγουδιού από το YouTube (Κοινοποίηση → Αντιγραφή συνδέσμου).', 'Paste the song’s YouTube link (Share → Copy link).'), $('ytUrl'));
+      if (+$('ytSec').value > 59) return err(2, t('Τα δευτερόλεπτα πάνε μέχρι 59.', 'Seconds go up to 59.'), $('ytSec'));
     }
-    if (n === 4 && songChoice() === 'yt') {
-      if (!/(youtube\.com|youtu\.be)\/\S+/i.test($('ytUrl').value)) return err(4, t('Επικολλήστε το λινκ του τραγουδιού από το YouTube (Κοινοποίηση → Αντιγραφή συνδέσμου).', 'Paste the song’s YouTube link (Share → Copy link).'), $('ytUrl'));
-      if (+$('ytSec').value > 59) return err(4, t('Τα δευτερόλεπτα πάνε μέχρι 59.', 'Seconds go up to 59.'), $('ytSec'));
-    }
-    if (n === 4 && songChoice() === 'own') {
-      const f = $('songFile').files[0];
-      if (!f) return err(4, t('Ανεβάστε το αρχείο ήχου ή στείλτε μας το λινκ του τραγουδιού.', 'Upload your audio file or send us the song’s link.'), $('songFile'));
-      if (f.size > 15 * 1024 * 1024) return err(4, t('Το αρχείο είναι πάνω από 15 MB.', 'The file is larger than 15 MB.'), $('songFile'));
-      if (!$('songRights').checked) return err(4, t('Τσεκάρετε ότι η ηχογράφηση είναι δική σας.', 'Please confirm the recording is your own.'), $('songRights'));
-    }
-    if (n === 5) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) return err(5, t('Γράψτε ένα σωστό email: εκεί θα σας στείλουμε το λινκ.', 'Please enter a valid email: that is where we send your link.'), $('email'));
-      if (!$('terms').checked) return err(5, t('Τσεκάρετε τη συναίνεση για να συνεχίσουμε.', 'Please tick the consent box to continue.'), $('terms'));
+    if (n === 3) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) return err(3, t('Γράψτε ένα σωστό email: εκεί θα σας στείλουμε το λινκ.', 'Please enter a valid email: that is where we send your link.'), $('email'));
     }
     return true;
   }
   function show(n) {
     step = n;
     steps.forEach(s => s.hidden = Number(s.dataset.step) !== n);
-    $('sn').textContent = n; $('bar').style.width = (n / 5 * 100) + '%';
+    $('sn').textContent = n; $('bar').style.width = (n / 3 * 100) + '%';
     $('back').hidden = n === 1;
     refresh();
-    if (n === 5) summary();
-    if (n === 3 && mobile() && !PAID) setTimeout(openPick, 350);
+    if (n === 3) summary();
+    if (n === 2 && mobile() && !PAID && !shown.pick) { shown.pick = true; setTimeout(openPick, 350); }
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function refresh() {
     const s = steps[step - 1];
     $('snName').textContent = s.dataset['name' + (L() === 'el' ? 'El' : 'En')];
-    $('nextTxt').textContent = step < 5 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Συνέχεια στην πληρωμή · ${money(NOWP())} + ΦΠΑ`, `Continue to payment · ${money(NOWP())} + VAT`);
+    $('nextTxt').textContent = step < 3 ? t('Συνέχεια', 'Continue') : PAID ? t('Αποστολή στοιχείων', 'Send our details') : t(`Πληρωμή · ${money(NOWP())} + ΦΠΑ`, `Pay · ${money(NOWP())} + VAT`);
     const off = offerOn() && CONFIG.was > CONFIG.price;
     $('price').textContent = money(NOWP());
     $('was').textContent = off ? money(CONFIG.was) : ''; $('offer').hidden = $('cdl').hidden = !off || PAID;
     $('price').parentElement.hidden = PAID;
     $('place').placeholder = pLang() === 'el' ? 'π.χ. Κατερίνη' : 'e.g. Santorini';
     $('pay').textContent = t(`Πληρωμή · ${money(NOWP())} + ΦΠΑ`, `Pay · ${money(NOWP())} + VAT`);
-    if (step === 5) summary();
+    if (step === 3) summary();
   }
   function summary() {
-    const songName = { yt: $('ytUrl').value.trim() + ($('ytStart').value.trim() ? ` · ${t('από', 'from')} ${$('ytStart').value.trim()}` : ''), own: t('Δική σας ηχογράφηση', 'Your own recording') }[songChoice()];
+    const songName = { yt: $('ytUrl').value.trim() + ($('ytStart').value.trim() ? ` · ${t('από', 'from')} ${$('ytStart').value.trim()}` : ''), later: t('Θα μας το στείλετε αργότερα', 'You will send it later') }[songChoice()];
     const rows = [[t('Ονόματα', 'Names'), `${$('n1').value.trim()} & ${$('n2').value.trim()}`], [t('Ημερομηνία', 'Date'), $('date').value ? longDate($('date').value, L()) : '–'],
       [t('Τόπος', 'Place'), $('place').value.trim()], [t('Χρώματα', 'Colours'), PALS[palette][L() === 'el' ? 3 : 2]], [t('Τραγούδι', 'Song'), songName],
       [t('Το λινκ σας', 'Your link'), `…/${slug()}`]];
@@ -491,14 +482,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   const FIELDS = ['n1', 'n2', 'date', 'place', 'phrase', 'email', 'phone', 'notes', 'ytUrl', 'ytStart'];
   function save() {
     try { localStorage.setItem('sts-order', JSON.stringify({ ...Object.fromEntries(FIELDS.map(k => [k, $(k).value])), palette, phraseEdited, plang: pLang(),
-      cover: (document.querySelector('[name=cover]:checked') || {}).value, song: songChoice() })); } catch (e) {}
+      cover: (document.querySelector('[name=cover]:checked') || {}).value, song: songChoice(), more: !$('more').hidden })); } catch (e) {}
   }
   try {
     const s = JSON.parse(localStorage.getItem('sts-order') || 'null');
     if (s) { FIELDS.forEach(k => { if (s[k]) $(k).value = s[k]; }); phraseEdited = !!s.phraseEdited; if (s.palette && PALS[s.palette]) palette = s.palette;
       const r = q => document.querySelector(q); if (s.plang && r(`[name=plang][value=${s.plang}]`)) r(`[name=plang][value=${s.plang}]`).checked = true;
       if (s.cover && r(`[name=cover][value=${s.cover}]`)) r(`[name=cover][value=${s.cover}]`).checked = true;
-      if (s.song && s.song !== 'own' && r(`[name=song][value=${s.song}]`)) r(`[name=song][value=${s.song}]`).checked = true;
+      if (s.song === 'later') $('songLater').checked = true;
+      if (s.more || s.phone || s.notes) { $('more').hidden = false; $('moreBtn').hidden = true; }
       document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette))); }
   } catch (e) {}
   syncSong(); fromMS(); ytPreview();
@@ -512,33 +504,27 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   $('f').addEventListener('change', e => { if (e.target.name === 'plang' || e.target.name === 'cover') { syncPhrase(); loadPreview(); applyPreview(); refresh(); save(); } });
 
   // ── submit ──
-  const b64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid(step)) return;
-    if (step < 5) {
+    if (step < 3) {
       return show(step + 1);
     }
-    if (mobile() && !shown.final && !PAID) {
-      shown.final = true;
-      return openPeek(t('Ρίξτε μια τελευταία ματιά: έτσι θα τη δουν οι καλεσμένοι σας.', 'One last look: this is what your guests will see.'),
-        t('Όλα σωστά · συνέχεια', 'All good · continue'), () => $('f').requestSubmit());
-    }
     const btn = $('next');
-    if (!CONFIG.endpoint) { err(5, t('Οι παραγγελίες ανοίγουν πολύ σύντομα! Δοκιμάστε ξανά σε λίγες μέρες.', 'Orders open very soon! Please try again in a few days.')); return; }
+    if (!CONFIG.endpoint) { err(3, t('Οι παραγγελίες ανοίγουν πολύ σύντομα! Δοκιμάστε ξανά σε λίγες μέρες.', 'Orders open very soon! Please try again in a few days.')); return; }
     btn.disabled = true; $('nextTxt').textContent = t('Αποστολή…', 'Sending…');
-    const own = songChoice() === 'own', f = own ? $('songFile').files[0] : null;
+    const later = songChoice() === 'later';
     const l = pLang();
     const order = { slug: slug(), lang: l, names: [$('n1').value.trim(), $('n2').value.trim()], date: $('date').value,
       place: $('place').value.trim(), place_phrase: $('phrase').value.trim() || autoPhrase(), palette,
       cover_style: document.querySelector('[name=cover]:checked').value, photo: 'photo.jpg',
-      song: own ? 'song.' + ((f.name.split('.').pop() || 'mp3').toLowerCase()) : $('ytUrl').value.trim(),
+      song: later ? '(θα το στείλουν αργότερα)' : $('ytUrl').value.trim(),
       start: new Date().toISOString().slice(0, 10) };
     try { const r = new URLSearchParams(location.search).get('ref') || localStorage.getItem('sts-ref'); if (r) order.ref = r.slice(0, 60); } catch (e) {}
-    if (!own) { order.song_start = secs($('ytStart').value) || 0; }
+    if (later) order.song_later = true; else order.song_start = secs($('ytStart').value) || 0;
     try {
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
-        photo: photoData.split(',')[1], song: own ? await b64(f) : null, songName: own ? order.song : null, songType: own ? f.type : null };
+        photo: photoData.split(',')[1] };
       await fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       try { localStorage.removeItem('sts-order'); localStorage.setItem('sts-sent', '1'); } catch (e) {}
       $('builder').hidden = true; $('done').hidden = false;
@@ -547,11 +533,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
         $('done').querySelector('p').innerHTML = '<span class="el">Ξεκινάμε τη σελίδα σας και θα σας στείλουμε το λινκ στο email σας μέσα σε 48 ώρες.</span><span class="en">We are starting on your page and will email you the link within 48 hours.</span>';
         $('pay').hidden = true;
       }
+      if (later) $('done').querySelector('p').insertAdjacentHTML('beforeend', '<span class="el"> Για το τραγούδι: απαντήστε στο email μας με το λινκ του από το YouTube μόλις το αποφασίσετε.</span><span class="en"> For the song: reply to our email with its YouTube link once you have decided.</span>');
       const u = CONFIG.checkout ? new URL(CONFIG.checkout) : null;
       if (u) { u.searchParams.set('email', $('email').value.trim()); $('pay').href = u.toString(); }
+      // straight on to the checkout (one tap less); the Pay button stays as a fallback
+      if (u && !PAID) setTimeout(() => { location.href = u.toString(); }, later ? 2500 : 900);
       window.scrollTo(0, 0);
     } catch (x) {
-      err(5, t('Κάτι πήγε στραβά με την αποστολή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.', 'Something went wrong while sending. Check your connection and try again.'));
+      err(3, t('Κάτι πήγε στραβά με την αποστολή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.', 'Something went wrong while sending. Check your connection and try again.'));
     } finally { btn.disabled = false; refresh(); }
   });
 
@@ -561,7 +550,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     $('pphone').style.transform = `scale(${sc})`; $('pw').style.height = (644 * sc) + 'px';
   };
   // On phones the preview lives behind a floating button; it also opens by itself at the moments that
-  // matter (first names typed, photo added) and once before payment, so nobody pays without seeing it.
+  // matter (photo added, choosing colours).
   const mobile = () => matchMedia('(max-width:860px)').matches;
   let seen = false, shown = {}, afterOk = null;
   const openPeek = (hint, okTxt, then, pick) => {
@@ -572,8 +561,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   const closePeek = () => { $('side').classList.remove('open'); $('pphone').style.transform = ''; $('pw').style.height = ''; };
   const autoPeek = (key, hint) => { if (!mobile() || shown[key] || PAID) return; shown[key] = true; setTimeout(() => openPeek(hint), 350); };
   const openPick = () => openPeek(t('Πατήστε ένα χρώμα και δείτε το ζωντανά', 'Tap a colour and see it live'),
-    t('Αυτό μ’ αρέσει · συνέχεια', 'I like this · continue'), () => { if (step === 3) show(4); }, true);
-  $('peek').addEventListener('click', () => step === 3 ? openPick() : openPeek(''));
+    t('Αυτό μ’ αρέσει', 'I like this'), () => $('ytUrl').focus({ preventScroll: true }), true);
+  $('peek').addEventListener('click', () => step === 2 ? openPick() : openPeek(''));
   $('closePeek').addEventListener('click', () => { closePeek(); afterOk = null; $('peek').focus(); });
   $('okPeek').addEventListener('click', () => { const f = afterOk; closePeek(); afterOk = null; if (f) f(); });
   addEventListener('resize', () => { if ($('side').classList.contains('open')) fit(); });
