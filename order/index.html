@@ -361,7 +361,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       $('e1').textContent = ''; applyPreview();
       $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
       $('peek').hidden = false;
-      autoPeek('photo', t('Η φωτογραφία σας μπήκε στη σελίδα! 💛', 'Your photo is on your page! 💛'));
     } catch (err) { $('e1').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
 
@@ -572,7 +571,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     $('pphone').style.transform = `scale(${sc})`; $('pw').style.height = (644 * sc) + 'px';
   };
   // On phones the preview lives behind a floating button; it also opens by itself at the moments that
-  // matter (photo added, choosing colours).
+  // matter (choosing colours, one last look before paying).
   const mobile = () => matchMedia('(max-width:860px)').matches;
   let seen = false, shown = {}, afterOk = null;
   const openPeek = (hint, okTxt, then, pick) => {
