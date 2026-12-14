@@ -1,0 +1,18 @@
+{
+  "slug": "preview/el-gold",
+  "lang": "el",
+  "names": [
+    "Ελένη",
+    "Γιώργος"
+  ],
+  "date": "2027-09-25",
+  "place": "Κατερίνη",
+  "place_phrase": "στην Κατερίνη",
+  "palette": "gold",
+  "cover_style": "natural",
+  "photo": "../../photos/maria-nikos.png",
+  "song": "../../music/waltz-f.mp3",
+  "cue_step": 7.5,
+  "start": "2026-12-09",
+  "story": false
+}

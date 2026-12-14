@@ -92,6 +92,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ee2a8;margin-right:6px;vertical-align:1px}
 .peek{display:none}
 .pickb{display:none}
+.pals:not(.all) .pal.x{display:none}.pals.all .pmore{display:none}
+.pmore span{display:grid;place-items:center;font:300 26px Commissioner,sans-serif;color:var(--gold);background:rgba(255,255,255,.05)!important;border:1px dashed var(--line)}
 @media(max-width:860px){
   .palf{display:none}
   .pickb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--gold);border-radius:16px;padding:12px 14px;color:inherit;font:inherit;cursor:pointer}
@@ -185,11 +187,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <button type="button" class="pickb" id="pickBtn"><i id="pbSw"></i><span><b id="pbTxt"></b><small><span class="el">Πατήστε για να το αλλάξετε πάνω στη σελίδα σας</span><span class="en">Tap to change it on your page</span></small></span></button>
             <div class="palf">
             <div class="pals" id="pals"></div>
-            <label><span class="el">Η φωτογραφία στο εξώφυλλο</span><span class="en">The cover photo</span></label>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="cover" value="natural" checked><span><b class="el">Φυσικά χρώματα</b><b class="en">Natural colours</b><small class="el">όπως είναι η φωτογραφία</small><small class="en">as the photo is</small></span></label>
-              <label class="opt"><input type="radio" name="cover" value="tinted"><span><b class="el">Ταιριαστή με την ταπετσαρία</b><b class="en">Matching the background</b><small class="el">η φωτογραφία παίρνει το χρώμα της σελίδας, σαν εξώφυλλο δίσκου</small><small class="en">the photo takes on the colour of the page, like an album cover</small></span></label>
-            </div>
+            <div hidden><input type="radio" name="cover" value="natural" checked></div>
             </div>
             <label class="sub gold"><span class="el">Το τραγούδι σας</span><span class="en">Your song</span></label>
             <div id="songs" hidden><input type="radio" name="song" value="yt" checked></div>
@@ -251,7 +249,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       <p class="live"><i></i><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></p>
       <div class="opick" id="opick" hidden>
         <div class="pals" id="opals"></div>
-        <div class="ocov" id="ocov"><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Ταιριαστή με την ταπετσαρία</span><span class="en">Matching the background</span></button></div>
+        <div class="ocov" id="ocov" hidden><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Ταιριαστή με την ταπετσαρία</span><span class="en">Matching the background</span></button></div>
       </div>
       <button type="button" class="btn pri ok" id="okPeek"></button>
     </aside>
@@ -297,19 +295,29 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── palettes (same as the generator) ──
   const PALS = { navy: ['#060b1a', '#2a54a8', 'Navy', 'Μπλε'], sage: ['#08130e', '#4c735e', 'Sage', 'Φασκόμηλο'],
-    rose: ['#160a0f', '#a35a72', 'Rose', 'Ροζ'], wine: ['#13060a', '#9c2a48', 'Wine', 'Μπορντό'], black: ['#0a0a0b', '#5f5f66', 'Black', 'Μαύρο'] };
+    rose: ['#160a0f', '#a35a72', 'Rose', 'Ροζ'], wine: ['#13060a', '#9c2a48', 'Wine', 'Μπορντό'], black: ['#0a0a0b', '#5f5f66', 'Black', 'Μαύρο'],
+    plum: ['#15061a', '#882aa8', 'Plum', 'Μωβ', 1],
+    lilac: ['#0e0917', '#5d3d95', 'Lilac', 'Λιλά', 1],
+    teal: ['#071719', '#3096a2', 'Teal', 'Πετρόλ', 1],
+    emerald: ['#071911', '#30a26d', 'Emerald', 'Σμαραγδί', 1],
+    olive: ['#161808', '#8c983a', 'Olive', 'Λαδί', 1],
+    gold: ['#181308', '#9b7a37', 'Gold', 'Χρυσό', 1],
+    terra: ['#180c08', '#9f5033', 'Terracotta', 'Τερακότα', 1],
+    mocha: ['#150f0b', '#88654a', 'Mocha', 'Καφέ', 1] };
   let palette = 'navy';
-  const palHTML = Object.entries(PALS).map(([k, [a, b, en, el]]) =>
-    `<button type="button" class="pal" data-p="${k}" aria-pressed="${k === palette}"><span style="background:linear-gradient(135deg,${b},${a})"></span><i class="el" style="font-style:normal">${el}</i><i class="en" style="font-style:normal">${en}</i></button>`).join('');
+  const palHTML = Object.entries(PALS).map(([k, [a, b, en, el, x]]) =>
+    `<button type="button" class="pal${x ? ' x' : ''}" data-p="${k}" aria-pressed="${k === palette}"><span style="background:linear-gradient(135deg,${b},${a})"></span><i class="el" style="font-style:normal">${el}</i><i class="en" style="font-style:normal">${en}</i></button>`).join('')
+    + `<button type="button" class="pal pmore"><span>+</span><i class="el" style="font-style:normal">Περισσότερα</i><i class="en" style="font-style:normal">More</i></button>`;
   $('pals').innerHTML = palHTML; $('opals').innerHTML = palHTML;
   const syncPals = () => { document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette))); syncPickBtn(); };
   function syncPickBtn() {
     const [a, b, en, el] = PALS[palette], tinted = (document.querySelector('[name=cover]:checked') || {}).value === 'tinted';
     $('pbSw').style.background = `linear-gradient(135deg,${b},${a})`;
-    $('pbTxt').textContent = `${t('Χρώμα', 'Colour')}: ${L() === 'el' ? el : en} · ${tinted ? t('ταιριαστή φωτογραφία', 'matching photo') : t('φυσικά χρώματα', 'natural colours')}`;
+    $('pbTxt').textContent = `${t('Χρώμα', 'Colour')}: ${L() === 'el' ? el : en}`.replace(/ · $/, '');
   }
   $('pickBtn').addEventListener('click', () => openPick());
-  const pickPal = e => { const b = e.target.closest('.pal'); if (!b) return; palette = b.dataset.p; syncPals(); loadPreview(); save(); };
+  const showAllPals = () => { $('pals').classList.add('all'); $('opals').classList.add('all'); if ($('side').classList.contains('open')) fit(); };
+  const pickPal = e => { if (e.target.closest('.pmore')) return showAllPals(); const b = e.target.closest('.pal'); if (!b) return; palette = b.dataset.p; syncPals(); loadPreview(); save(); };
   $('pals').addEventListener('click', pickPal); $('opals').addEventListener('click', pickPal);
   const syncCov = () => { const c = (document.querySelector('[name=cover]:checked') || {}).value; $('ocov').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === c))); };
   $('ocov').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
@@ -504,7 +512,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const s = JSON.parse(localStorage.getItem('sts-order') || 'null');
     if (s) { FIELDS.forEach(k => { if (s[k]) $(k).value = s[k]; }); phraseEdited = !!s.phraseEdited; if (s.palette && PALS[s.palette]) palette = s.palette;
       const r = q => document.querySelector(q); if (s.plang && r(`[name=plang][value=${s.plang}]`)) r(`[name=plang][value=${s.plang}]`).checked = true;
-      if (s.cover && r(`[name=cover][value=${s.cover}]`)) r(`[name=cover][value=${s.cover}]`).checked = true;
+      if (PALS[palette][4]) showAllPals();
       if (s.song === 'later') $('songLater').checked = true;
       if (s.more || s.phone || s.notes) { $('more').hidden = false; $('moreBtn').hidden = true; }
       document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette))); }
