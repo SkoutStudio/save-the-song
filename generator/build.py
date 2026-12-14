@@ -9,6 +9,7 @@ story.jpg + story.mp4 (Instagram story; order "story": false skips them).
 Needs: Python 3.9+, Pillow, ffprobe, node + playwright (for og.jpg and favicon).
 """
 import json
+import colorsys
 import re, sys, shutil, subprocess, datetime as dt, html, pathlib
 from zoneinfo import ZoneInfo
 from PIL import Image
@@ -36,6 +37,15 @@ PALETTES = {
     'terra':   ['#180c08', '#2d1811', '#733823', '#9f5033', '#2d160e', '#3c2117', '#4d2314', '#c7b3ab', '#e4b4a3', '#9e4b2d'],
     'mocha':   ['#150f0b', '#281e16', '#634833', '#88654a', '#271c14', '#34281f', '#412e20', '#c1b8b1', '#d7c1b0', '#876144'],
 }
+def photo_palette(hue, sat):
+    # "From your photo" in the order form: the navy palette turned to the photo's main hue (same maths as order/index.html)
+    out = []
+    for c in PALETTES['navy']:
+        h, l, s = colorsys.rgb_to_hls(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+        out.append('#' + ''.join('%02x' % round(x * 255) for x in colorsys.hls_to_rgb(float(hue) / 360 % 1, l, min(1, s * float(sat)))))
+    return out
+
+
 KEYS = ['BG', 'CARD', 'WINE', 'WINE2', 'THEME', 'TOAST', 'LYR', 'SOFT', 'TINT1', 'TINT2']
 
 EL_DAYS = ['Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο', 'Κυριακή']
@@ -196,7 +206,7 @@ def build(order_path):
     tz = ZoneInfo(o.get('timezone', 'Europe/Athens'))
     wedding = dt.datetime.combine(d, dt.time.fromisoformat(o.get('time', '00:00')), tz)
     start = dt.datetime.combine(dt.date.fromisoformat(o.get('start') or dt.date.today().isoformat()), dt.time(0), tz)
-    pal = dict(zip(KEYS, PALETTES[o.get('palette', 'navy')]))
+    pal = dict(zip(KEYS, photo_palette(o.get('palette_hue', 220), o.get('palette_sat', 1)) if o.get('palette') == 'photo' else PALETTES[o.get('palette', 'navy')]))
     tinted = o.get('cover_style', 'natural') == 'tinted'
     focus = o.get('photo_focus', '50% 50%')
     v = o.get('version', 1)
