@@ -213,6 +213,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 0 max(30p
 
 <script>
   try { const r = new URLSearchParams(location.search).get('ref'); if (r) localStorage.setItem('sts-ref', r.slice(0, 60)); } catch (e) {}
+  // creators (Whop affiliates): savethesong.com/?ref=<their Whop username> (or ?a=) is kept for 30 days and passed to the Whop checkout as ?a=.
+  // Our own tags are not creators: links from couple pages (utm_source), samples, and channel names.
+  try { const q = new URLSearchParams(location.search), r = q.get('ref') || '';
+    const aff = q.get('a') || (!q.get('utm_source') && /^[\w.-]{2,40}$/.test(r) && !/^(sample-|instagram|insta|ig|facebook|fb|tiktok|skoutstudio|whatsapp|viber|google|email|test)/i.test(r) ? r : '');
+    if (aff) localStorage.setItem('sts-aff', JSON.stringify({ a: aff.slice(0, 40), t: Date.now() })); } catch (e) {}
 {
   // ── Settings: change prices and links here ──
   const CONFIG = {

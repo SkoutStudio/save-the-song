@@ -41,6 +41,7 @@ function doPost(e) {
       'Νέα παραγγελία Save the Song\n\n' +
       'Ζευγάρι: ' + names + '\nΗμερομηνία: ' + o.date + '\nΤόπος: ' + o.place + '\nΓλώσσα: ' + o.lang +
       '\nΠαλέτα: ' + o.palette + ' (' + o.cover_style + ')\nΤραγούδι: ' + (d.song ? 'δική τους ηχογράφηση' : o.song) +
+      (o.affiliate ? '\nΣυνεργάτης (Whop affiliate): ' + o.affiliate : '') + (o.ref ? '\nΠηγή (ref): ' + o.ref : '') +
       '\nEmail: ' + c.email + '\nΤηλέφωνο: ' + (c.phone || '-') + '\nΣημειώσεις: ' + (c.notes || '-') +
       '\n\nΦάκελος: ' + folder.getUrl() +
       '\n\nΈλεγξε στο Whop ότι έγινε η πληρωμή από αυτό το email πριν φτιάξεις τη σελίδα.');
@@ -51,10 +52,10 @@ function doPost(e) {
       MailApp.sendEmail(c.email,
         el ? 'Λάβαμε τα στοιχεία σας · Save the Song' : 'We have your details · Save the Song',
         el ? ('Γεια σας ' + names + '!\n\nΛάβαμε τα στοιχεία για τη σελίδα σας. ' +
-              (SETTINGS.checkout ? 'Αν δεν ολοκληρώσατε την πληρωμή, μπορείτε να το κάνετε εδώ:\n' + SETTINGS.checkout + '\n\n' : '\n') +
+              (SETTINGS.checkout ? 'Αν δεν ολοκληρώσατε την πληρωμή, μπορείτε να το κάνετε εδώ:\n' + checkoutFor_(o) + '\n\n' : '\n') +
               'Μόλις ολοκληρωθεί η πληρωμή, θα σας στείλουμε το λινκ σας μέσα σε 48 ώρες.\n\nΜε αγάπη,\n' + SETTINGS.brand)
            : ('Hi ' + names + '!\n\nWe have received the details for your page. ' +
-              (SETTINGS.checkout ? 'If you have not completed the payment yet, you can do it here:\n' + SETTINGS.checkout + '\n\n' : '\n') +
+              (SETTINGS.checkout ? 'If you have not completed the payment yet, you can do it here:\n' + checkoutFor_(o) + '\n\n' : '\n') +
               'Once the payment is done, we will send you your link within 48 hours.\n\nWith love,\n' + SETTINGS.brand),
         { name: SETTINGS.brand });
     }
@@ -108,7 +109,7 @@ function remindUnpaid() {
     let o = {}; try { o = JSON.parse(text_(f, 'order.json') || '{}'); } catch (e) {}
     const el = ((contact.match(/^Γλώσσα φόρμας: *(\w+)/m) || [])[1] || o.lang) === 'el';
     MailApp.sendEmail(email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
-      reminderText_(el, (o.names || []).join(' & ')), { name: SETTINGS.brand });
+      reminderText_(el, (o.names || []).join(' & '), o), { name: SETTINGS.brand });
     f.createFile('reminded.txt', 'Υπενθύμιση πληρωμής στάλθηκε · ' + new Date().toISOString());
     sent.push(((o.names || []).join(' & ') || f.getName()) + ' <' + email + '>');
   }
@@ -116,17 +117,18 @@ function remindUnpaid() {
     'Στάλθηκε υπενθύμιση πληρωμής σε:\n\n' + sent.join('\n'));
 }
 
-function reminderText_(el, names) {
+function reminderText_(el, names, o) {
+  o = o || {};
   const offer = Date.now() < new Date(SETTINGS.offerEnds).getTime();
   const end = Utilities.formatDate(new Date(SETTINGS.offerEnds), 'Europe/Athens', 'dd/MM');
   return el
     ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\n' +
-      'Τα στοιχεία της σελίδας σας είναι αποθηκευμένα. Λείπει μόνο η πληρωμή για να την ετοιμάσουμε:\n' + SETTINGS.checkout + '\n\n' +
+      'Τα στοιχεία της σελίδας σας είναι αποθηκευμένα. Λείπει μόνο η πληρωμή για να την ετοιμάσουμε:\n' + checkoutFor_(o) + '\n\n' +
       (offer ? 'Η τιμή εκκίνησης ' + SETTINGS.price + ' € + ΦΠΑ ισχύει έως ' + end + '.\n\n' : '') +
       'Μόλις ολοκληρωθεί η πληρωμή, θα έχετε το λινκ σας μέσα σε 48 ώρες.\n' +
       'Αν έχετε ήδη πληρώσει, αγνοήστε αυτό το μήνυμα.\n\nΜε αγάπη,\n' + SETTINGS.brand
     : 'Hi' + (names ? ' ' + names : '') + '!\n\n' +
-      'Your page details are saved. Only the payment is missing for us to make it:\n' + SETTINGS.checkout + '\n\n' +
+      'Your page details are saved. Only the payment is missing for us to make it:\n' + checkoutFor_(o) + '\n\n' +
       (offer ? 'The launch price of €' + SETTINGS.price + ' + VAT is valid until ' + end + '.\n\n' : '') +
       'Once the payment is done, you will have your link within 48 hours.\n' +
       'If you have already paid, please ignore this message.\n\nWith love,\n' + SETTINGS.brand;
@@ -150,4 +152,9 @@ function paidEmails_(key) {
 function text_(folder, name) {
   const it = folder.getFilesByName(name);
   return it.hasNext() ? it.next().getBlob().getDataAsString('UTF-8') : '';
+}
+
+// the checkout link, with the creator who sent them (Whop affiliate ?a=) when there is one
+function checkoutFor_(o) {
+  return SETTINGS.checkout + (o && o.affiliate ? (SETTINGS.checkout.indexOf('?') < 0 ? '?' : '&') + 'a=' + encodeURIComponent(o.affiliate) : '');
 }

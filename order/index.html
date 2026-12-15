@@ -268,6 +268,12 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   };
 
   const $ = id => document.getElementById(id);
+  // creators (Whop affiliates): savethesong.com/?ref=<their Whop username> (or ?a=) is kept for 30 days and passed to the Whop checkout as ?a=.
+  // Our own tags are not creators: links from couple pages (utm_source), samples, and channel names.
+  try { const q = new URLSearchParams(location.search), r = q.get('ref') || '';
+    const aff = q.get('a') || (!q.get('utm_source') && /^[\w.-]{2,40}$/.test(r) && !/^(sample-|instagram|insta|ig|facebook|fb|tiktok|skoutstudio|whatsapp|viber|google|email|test)/i.test(r) ? r : '');
+    if (aff) localStorage.setItem('sts-aff', JSON.stringify({ a: aff.slice(0, 40), t: Date.now() })); } catch (e) {}
+  const affiliate = () => { try { const x = JSON.parse(localStorage.getItem('sts-aff') || 'null'); return x && Date.now() - x.t < 30 * 864e5 ? x.a : ''; } catch (e) { return ''; } };
 
   // launch offer countdown: one fixed end date for everyone (CONFIG.offerEnds); at zero the offer ends by itself
   const offerOn = () => CONFIG.offer && Date.now() < new Date(CONFIG.offerEnds).getTime();
@@ -583,6 +589,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       song: later ? '(θα το στείλουν αργότερα)' : $('ytUrl').value.trim(),
       start: new Date().toISOString().slice(0, 10) };
     try { const r = new URLSearchParams(location.search).get('ref') || localStorage.getItem('sts-ref'); if (r) order.ref = r.slice(0, 60); } catch (e) {}
+    if (affiliate()) order.affiliate = affiliate();
     if (later) order.song_later = true; else order.song_start = secs($('ytStart').value) || 0;
     try {
       const payload = { order, contact: { email: $('email').value.trim(), phone: $('phone').value.trim(), notes: $('notes').value.trim(), ui: L() },
@@ -597,7 +604,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       }
       if (later) $('done').querySelector('p').insertAdjacentHTML('beforeend', '<span class="el"> Για το τραγούδι: απαντήστε στο email μας με το λινκ του από το YouTube μόλις το αποφασίσετε.</span><span class="en"> For the song: reply to our email with its YouTube link once you have decided.</span>');
       const u = CONFIG.checkout ? new URL(CONFIG.checkout) : null;
-      if (u) { u.searchParams.set('email', $('email').value.trim()); $('pay').href = u.toString(); }
+      if (u) { u.searchParams.set('email', $('email').value.trim()); if (affiliate()) u.searchParams.set('a', affiliate()); $('pay').href = u.toString(); }
       // straight on to the checkout (one tap less); the Pay button stays as a fallback
       if (u && !PAID) setTimeout(() => { location.href = u.toString(); }, later ? 2500 : 900);
       window.scrollTo(0, 0);

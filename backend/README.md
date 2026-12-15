@@ -27,3 +27,10 @@
 2. Κατέβασε τον φάκελο στο `generator/orders/private/<slug>/` (δεν ανεβαίνει ποτέ στο GitHub).
 3. `python3 generator/build.py generator/orders/private/<slug>/order.json`
 4. Commit + push → στείλε στο ζευγάρι το λινκ `https://<slug>.savethesong.com/`.
+
+## Creators / συνεργάτες (Whop affiliates)
+
+Κάθε creator γίνεται affiliate στο Whop και παίρνει λινκ `https://savethesong.com/?ref=<το όνομα χρήστη του στο Whop>` (ή `?a=`).
+Το site το θυμάται 30 μέρες και το περνάει στο ταμείο του Whop ως `?a=...`, οπότε το Whop μετράει την πώληση και πληρώνει την προμήθεια.
+Δεν μετράνε ως creators: τα λινκ από σελίδες ζευγαριών (`utm_source`), τα δείγματα (`sample-...`) και ονόματα καναλιών όπως `instagram`, `tiktok`, `skoutstudio`.
+Στο email της παραγγελίας βλέπεις «Συνεργάτης (Whop affiliate)». Τα email προς το ζευγάρι (επιβεβαίωση, υπενθύμιση) κρατάνε το ίδιο λινκ πληρωμής με τον creator.
