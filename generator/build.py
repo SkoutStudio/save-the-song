@@ -285,7 +285,11 @@ def build(order_path):
         'CUES': json.dumps(cues, separators=(',', ':')), 'J_YT': J(yt),
         'YTCARD': ('  <div class="spc" id="ytc"><div id="ytp"></div></div>' if yt and yt['kind'] == 'sp' else
                    f'  <div class="ytc" id="ytc"><div class="ytl">♪ <b>{e(T["OURSONG"])}</b></div>'
-                   f'<div class="ytw"><div id="ytp"></div></div></div>' if yt else ''),
+                   f'<div class="ytw"><div id="ytp"></div></div></div>' if yt else
+                   # order-form previews: a hidden card for the couple's own song (?yt=<id>&s=<start>)
+                   f'  <div class="ytc" id="ytc" hidden><div class="ytl">♪ <b>{e(T["OURSONG"])}</b></div>'
+                   f'<div class="ytw"><div id="ytp"></div></div></div>' if o['slug'].startswith('preview/') else ''),
+        'J_PVYT': J(bool(not yt and o['slug'].startswith('preview/'))),
         'J_DAYS': J(T['DAYS']), 'J_MSTITLE': J(f'Save the date · {ms_date}'), 'J_NAMES': J(names), 'J_PLACE': J(place),
         'J_CALTITLE': J(caltitle), 'J_CALDATES': J(f'{d:%Y%m%d}/{end:%Y%m%d}'), 'J_CALDETAILS': J(f'Save the date! {names}'),
         'J_SHARETITLE': J(f'{names} · Save the date'), 'J_SHARETEXT': J(f'{T["KEEP"]} {dot_date} · {place}'),

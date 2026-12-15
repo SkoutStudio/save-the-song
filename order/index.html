@@ -247,7 +247,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       <button type="button" class="btn close" id="closePeek"><span class="el">Κλείσιμο</span><span class="en">Close</span></button>
       <p class="hintp" id="hintp"></p>
       <div class="pw" id="pw"><div class="phone" id="pphone"><div class="scr"><iframe id="pv" title="Preview"></iframe></div></div></div>
-      <p class="live"><i></i><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></p>
+      <p class="live"><i></i><span id="liveTxt"><span class="el">Ζωντανή προεπισκόπηση · πατήστε Play</span><span class="en">Live preview · press Play</span></span></p>
       <div class="opick" id="opick" hidden>
         <div class="pals" id="opals"></div>
         <div class="ocov" id="ocov" hidden><button type="button" data-c="natural"><span class="el">Φυσικά χρώματα</span><span class="en">Natural</span></button><button type="button" data-c="tinted"><span class="el">Ταιριαστή με την ταπετσαρία</span><span class="en">Matching the background</span></button></div>
@@ -412,12 +412,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const m = $('ytUrl').value.match(/[?&#]t=(\d+(?::\d+)?)/);
     if (m && !$('ytStart').value) { const t0 = secs(m[1]); $('ytStart').value = `${Math.floor(t0 / 60)}:${String(t0 % 60).padStart(2, '0')}`; fromMS(); }
   }
-  $('ytUrl').addEventListener('input', () => { ytPreview(); save(); });
+  $('ytUrl').addEventListener('input', () => { ytPreview(); save(); songChanged(); });
+  $('songLater').addEventListener('change', () => songChanged());
   // minutes + seconds as two number fields (phone keypads have no ":"); #ytStart keeps "m:ss"
   const toMS = () => { const m = parseInt($('ytMin').value, 10) || 0, sx = parseInt($('ytSec').value, 10) || 0;
     $('ytStart').value = m || sx ? `${m}:${String(Math.min(sx, 59)).padStart(2, '0')}` : ''; save(); };
   const fromMS = () => { const v = secs($('ytStart').value) || 0; $('ytMin').value = v ? Math.floor(v / 60) : ''; $('ytSec').value = v ? String(v % 60).padStart(2, '0') : ''; };
-  ['ytMin', 'ytSec'].forEach(k => $(k).addEventListener('input', () => { $(k).value = $(k).value.replace(/\D/g, ''); toMS(); }));
+  ['ytMin', 'ytSec'].forEach(k => $(k).addEventListener('input', () => { $(k).value = $(k).value.replace(/\D/g, ''); toMS(); songChanged(); }));
 
   // ── live preview (a ready page in the chosen language + palette, then filled in here) ──
   const pv = $('pv');
@@ -434,9 +435,23 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     NAVY.forEach((c, i) => { css = css.split(c).join(to[i]).split(rgb(c)).join(rgb(to[i])); });
     return css;
   });
-  const pageFor = (l, p) => `../preview/${l}-${p === 'photo' ? 'navy' : p}/`;
+  // the couple's own song in the preview: their YouTube link (from their start point), else our sample tune
+  const ytId = () => { if ($('songLater').checked) return ''; const v = $('ytUrl').value.trim();
+    const m = v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : ''; };
+  const songQ = () => { const id = ytId(); return id ? `?yt=${id}&s=${secs($('ytStart').value) || 0}` : ''; };
+  const pageFor = (l, p) => `../preview/${l}-${p === 'photo' ? 'navy' : p}/` + songQ();
+  let pvSong = '';
+  function syncLive() {
+    const own = !!ytId();
+    $('liveTxt').innerHTML = own
+      ? '<span class="el">Ζωντανή προεπισκόπηση · πατήστε Play για το τραγούδι σας</span><span class="en">Live preview · press Play for your song</span>'
+      : '<span class="el">Ζωντανή προεπισκόπηση · δείγμα μουσικής, στη σελίδα σας θα παίζει το δικό σας τραγούδι</span><span class="en">Live preview · sample music, your page will play your own song</span>';
+  }
+  let songT;
+  const songChanged = () => { clearTimeout(songT); songT = setTimeout(() => { syncLive(); if (songQ() !== pvSong) { pvKey = ''; loadPreview(); } }, 700); };
   function loadPreview() {
     const key = `${pLang()}-${palette}` + (palette === 'photo' && photoTone ? `-${photoTone.hue}` : '');
+    if (songQ() !== pvSong) pvKey = '';
     if (key === pvKey) return applyPreview();
     let d = null; try { d = pv.contentDocument; } catch (e) {}
     const sameLang = pvKey && pvKey.split('-')[0] === pLang();
@@ -448,7 +463,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       });
       return;
     }
-    pvKey = key; pv.src = pageFor(pLang(), palette);
+    pvKey = key; pvSong = songQ(); pv.src = pageFor(pLang(), palette);
   }
   // re-apply a few times after a load: some phones fire 'load' before the page is ready to patch
   pv.addEventListener('load', () => {
@@ -642,7 +657,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   let saved = null; try { saved = localStorage.getItem('sts-lang'); } catch (e) {}
   root.dataset.l = saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'); root.lang = root.dataset.l;
   if (!document.querySelector('[name=plang]:checked')) document.querySelector(`[name=plang][value=${root.dataset.l}]`).checked = true;
-  syncPhrase(); show(1); loadPreview();
+  syncPhrase(); show(1); syncLive(); loadPreview();
 }
 </script>
 </body>

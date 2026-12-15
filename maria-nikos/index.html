@@ -263,7 +263,12 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   window.stsSetDate = iso => { WEDDING = new Date(iso); tick(); };
 
   // the song: our mp3, or the couple's song through YouTube's official player
-  const YTS = null;
+  let YTS = null;
+  // order-form preview: play the song the couple just chose
+  if (!YTS && false) {
+    const q = new URLSearchParams(location.search), id = q.get('yt') || '';
+    if (/^[\w-]{11}$/.test(id)) { YTS = { kind: 'yt', id, start: Math.max(0, parseInt(q.get('s'), 10) || 0) }; $('ytc').hidden = false; }
+  }
   const ytAudio = o => {
     const ev = {}, fire = k => (ev[k] || []).forEach(f => f());
     let p = null, ready = false, want = false, tm = 0;
