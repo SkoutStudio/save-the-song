@@ -6,10 +6,12 @@
 <title>Φτιάξτε το δικό σας · Save the Song</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1630">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../brand/mark-small.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:title" content="Save the Song by Skout Studio">
 <meta property="og:description" content="Φτιάξτε το save the date σας και δείτε το ζωντανά">
-<meta property="og:image" content="https://savethesong.com/og.jpg?v=1">
+<meta property="og:image" content="https://savethesong.com/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,7 +24,7 @@ body{margin:0;background:radial-gradient(90% 45% at 50% -5%,rgba(42,84,168,.5),t
 .gold{background:linear-gradient(100deg,#f7ead0,#e6cf9f 45%,#c9a66b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 nav{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 0 6px}
-.brand{font:italic 500 22px "EB Garamond",serif;text-decoration:none}
+.brand{font:italic 500 22px "EB Garamond",serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.brand img{width:28px;height:28px;flex:none}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--soft);font:600 13px Commissioner,sans-serif;padding:7px 12px;cursor:pointer}
 html[data-l=el] .lang [data-set=el],html[data-l=en] .lang [data-set=en]{background:var(--gold);color:#0b1630}
@@ -135,7 +137,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 <body>
 <div class="wrap">
   <nav>
-    <a class="brand gold" href="../">Save the Song</a>
+    <a class="brand gold" href="../"><img src="../brand/mark.svg" alt="" width="28" height="28">Save the Song</a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set="el">ΕΛ</button><button type="button" data-set="en">EN</button></div>
   </nav>
 

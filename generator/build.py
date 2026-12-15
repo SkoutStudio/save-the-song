@@ -69,8 +69,8 @@ TEXT = {
         CALTITLE='Γάμος · {names}',
         TAPYT='Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι', TAPSP='Πατήστε ▶ στον player του Spotify για να ξεκινήσει το τραγούδι', OURSONG='Το τραγούδι μας',
         BACK='Πίσω στο Save the Song',
-        SAMPLE='Δείγμα · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
-        CREDIT='♪ Φτιαγμένο με <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
+        SAMPLE='Δείγμα · <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
+        CREDIT='Φτιαγμένο με <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
         SENDTO='Στείλ’ το στους δικούς σου',
         LYRICS_DEFAULT=['Έχουμε κάτι όμορφο να σου πούμε.', 'Παντρευόμαστε!', '{long_date}, {place_phrase}.',
                         'Θέλουμε γύρω μας όλους όσους αγαπάμε,', 'όπως κι εσένα.'],
@@ -89,8 +89,8 @@ TEXT = {
         CALTITLE="{names}' wedding",
         TAPYT='Tap ▶ on the video to start the song', TAPSP='Tap ▶ on the Spotify player to start the song', OURSONG='Our song',
         BACK='Back to Save the Song',
-        SAMPLE='Sample · <a href="{link}" target="_top"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
-        CREDIT='♪ Made with <a href="{link}" target="_top"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
+        SAMPLE='Sample · <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
+        CREDIT='Made with <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
         SENDTO='Send it to your people',
         LYRICS_DEFAULT=['We have something beautiful to tell you.', "We're getting married!",
                         '{long_date}, {place_phrase}.', 'We want everyone we love around us,', 'and that includes you.'],
@@ -264,7 +264,7 @@ def build(order_path):
         byline = f'  <p class="by">{T["SAMPLE"].format(link=link)}</p>\n'
         # samples opened from savethesong.com: a way back (hidden inside the landing page's phone frame)
         byline += (f'  <a class="back" id="stsBack" href="{e(BRAND_URL)}" target="_top" hidden>'
-                   f'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>{e(T["BACK"])}</a>\n'
+                   f'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><img src="https://savethesong.com/brand/mark.svg" alt="" width="18" height="18">{e(T["BACK"])}</a>\n'
                    '  <style>.back{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));z-index:50;display:flex;align-items:center;gap:5px;'
                    'padding:7px 14px 7px 10px;border-radius:999px;background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);'
                    'border:1px solid rgba(230,207,159,.45);color:#f7ead0;font:600 13px Commissioner,system-ui,sans-serif;text-decoration:none;white-space:nowrap}.back[hidden]{display:none}</style>\n'
