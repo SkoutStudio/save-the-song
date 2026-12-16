@@ -28,14 +28,14 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:max(16
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--soft);font:600 13px Commissioner,sans-serif;padding:7px 12px;cursor:pointer}
 html[data-l=el] .lang [data-set=el],html[data-l=en] .lang [data-set=en]{background:var(--gold);color:#0b1630}
-.grid{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:start;padding:18px 0 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:start;padding:18px 0 60px}
 h1{font:italic 500 clamp(32px,6vw,46px)/1.1 "EB Garamond",serif;margin:6px 0 4px}
 .intro{color:var(--soft);margin:0 0 18px}
 .bar{height:6px;border-radius:9px;background:rgba(242,240,234,.12);overflow:hidden;margin:6px 0 6px}
 .bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#c9a66b,#f7ead0);border-radius:9px;transition:width .4s}
 .stepno{font-size:13px;color:var(--soft);display:flex;justify-content:space-between}
 form{margin-top:16px}
-fieldset{border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px;margin:0;background:rgba(14,23,48,.75)}
+fieldset{border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px;margin:0;min-width:0;background:rgba(14,23,48,.75)}
 fieldset[hidden]{display:none}
 legend{padding:0 8px;font:italic 500 26px "EB Garamond",serif}
 label{display:block;font-weight:600;margin:14px 0 6px}
@@ -61,6 +61,14 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .opt b{display:block}.opt small{color:var(--soft)}
 .mmss{display:flex;align-items:center;gap:8px;color:var(--soft,rgba(244,233,223,.7));font-size:14px}
 .mmss input{width:64px!important;text-align:center}
+.sugl{margin:4px 0 8px;font-size:14px;color:var(--soft,rgba(244,233,223,.7))}
+.chips{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 13px;border-radius:14px;border:1px solid rgba(230,207,159,.3);background:rgba(255,255,255,.04);color:var(--cream,#f2f0ea);font:600 13.5px Commissioner,sans-serif;cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .2s,background .2s}
+.chip small{font-weight:400;font-size:11.5px;opacity:.65}
+.chip:hover{border-color:rgba(230,207,159,.6)}
+.chip.on{border-color:#e6cf9f;background:rgba(230,207,159,.14)}
+.chip.on b::before{content:"♪ ";color:#e6cf9f}
 .hint2{margin:6px 0 12px;font-size:13px;color:var(--soft,rgba(244,233,223,.7))}
 .opt .listen{margin-left:auto;flex:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:6px 12px;font:600 13px Commissioner,sans-serif;cursor:pointer}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0 0}
@@ -106,7 +114,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .done h2{font:italic 500 40px "EB Garamond",serif;margin:0 0 8px}
 .done p{color:var(--soft);max-width:440px;margin:0 auto 18px}
 @media(max-width:860px){
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
   .side{position:fixed;inset:0;z-index:20;background:#03060e;display:none;align-items:center;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px 14px}
   .side.open{display:flex}
   .side .close{align-self:flex-end;min-height:42px;margin-bottom:8px}
@@ -194,7 +202,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <div id="songs" hidden><input type="radio" name="song" value="yt" checked></div>
             <label class="check later"><input type="checkbox" id="songLater"><span><span class="el">Δεν το έχουμε αποφασίσει ακόμα, θα σας το στείλουμε αργότερα</span><span class="en">We have not decided yet, we will send it later</span></span></label>
             <div id="ytWrap">
-              <label for="ytUrl"><span class="el">Το λινκ του τραγουδιού στο YouTube</span><span class="en">The song’s YouTube link</span></label>
+              <p class="sugl"><span class="el">Δεν ξέρετε ποιο; Πατήστε ένα και ακούστε το στη σελίδα σας:</span><span class="en">Not sure which? Tap one and hear it on your page:</span></p>
+              <div class="chips" id="chips"><button type="button" class="chip" data-yt="dElRVQFqj-k"><b>Marry You</b><small>Bruno Mars</small></button><button type="button" class="chip" data-yt="2Vv-BfVoq4g"><b>Perfect</b><small>Ed Sheeran</small></button><button type="button" class="chip" data-yt="450p7goxZqg"><b>All of Me</b><small>John Legend</small></button><button type="button" class="chip" data-yt="rtOvBOTyX00"><b>A Thousand Years</b><small>Christina Perri</small></button><button type="button" class="chip" data-yt="vGJTaP6anOU"><b>Can’t Help Falling in Love</b><small>Elvis Presley</small></button><button type="button" class="chip" data-yt="6Ye0NOn7nrI"><b>Αν είσαι ένα αστέρι</b><small>Νίκος Βέρτης</small></button><button type="button" class="chip" data-yt="kLHTA2lYbvs"><b>Γιατί έχω εσένα</b><small>Γιάννης Πλούταρχος</small></button><button type="button" class="chip" data-yt="lS9PNHl1Uiw"><b>Σ’ αγαπώ</b><small>Ρέμος & Πρωτοψάλτη</small></button></div>
+              <label for="ytUrl"><span class="el">ή επικολλήστε το δικό σας: </span><span class="en">or paste your own: </span><span class="el">Το λινκ του τραγουδιού στο YouTube</span><span class="en">The song’s YouTube link</span></label>
               <input type="url" id="ytUrl" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://youtu.be/…">
               <p class="hint2"><span class="el">Βρείτε το τραγούδι σας στο YouTube και πατήστε <b>Κοινοποίηση → Αντιγραφή συνδέσμου</b>. Τα υπόλοιπα τα αναλαμβάνουμε εμείς.</span><span class="en">Find your song on YouTube and tap <b>Share → Copy link</b>. We take care of the rest.</span></p>
               <label for="ytMin"><span class="el">Να ξεκινά από (προαιρετικό, π.χ. 1 λεπτό και 05 δευτ. για το ρεφρέν)</span><span class="en">Start at (optional, e.g. 1 min 05 sec for the chorus)</span></label>
@@ -412,7 +422,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const m = $('ytUrl').value.match(/[?&#]t=(\d+(?::\d+)?)/);
     if (m && !$('ytStart').value) { const t0 = secs(m[1]); $('ytStart').value = `${Math.floor(t0 / 60)}:${String(t0 % 60).padStart(2, '0')}`; fromMS(); }
   }
-  $('ytUrl').addEventListener('input', () => { ytPreview(); save(); songChanged(); });
+  $('ytUrl').addEventListener('input', () => { ytPreview(); save(); songChanged(); syncChips(); });
+  // suggested songs: one tap fills the link and plays it in the preview
+  const syncChips = () => { const id = ytId(); document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.yt === id)); };
+  $('chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    $('ytUrl').value = 'https://youtu.be/' + c.dataset.yt; $('ytUrl').removeAttribute('aria-invalid'); $('e2').textContent = '';
+    $('ytStart').value = ''; fromMS(); save(); songChanged(); syncChips();
+    if (mobile() && !PAID) setTimeout(() => openPeek(t('Πατήστε Play για να το ακούσετε', 'Press Play to hear it'), t('Αυτό θέλουμε', 'This one')), 900);
+  });
   $('songLater').addEventListener('change', () => songChanged());
   // minutes + seconds as two number fields (phone keypads have no ":"); #ytStart keeps "m:ss"
   const toMS = () => { const m = parseInt($('ytMin').value, 10) || 0, sx = parseInt($('ytSec').value, 10) || 0;
@@ -657,7 +675,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   let saved = null; try { saved = localStorage.getItem('sts-lang'); } catch (e) {}
   root.dataset.l = saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'); root.lang = root.dataset.l;
   if (!document.querySelector('[name=plang]:checked')) document.querySelector(`[name=plang][value=${root.dataset.l}]`).checked = true;
-  syncPhrase(); show(1); syncLive(); loadPreview();
+  syncPhrase(); show(1); syncLive(); syncChips(); loadPreview();
 }
 </script>
 </body>
