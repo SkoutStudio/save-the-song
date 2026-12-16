@@ -69,8 +69,8 @@ TEXT = {
         CALTITLE='Γάμος · {names}',
         TAPYT='Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι', TAPSP='Πατήστε ▶ στον player του Spotify για να ξεκινήσει το τραγούδι', OURSONG='Το τραγούδι μας',
         BACK='Πίσω στο Save the Song',
-        SAMPLE='Δείγμα · <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
-        CREDIT='Φτιαγμένο με <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
+        SAMPLE='Δείγμα · ℗ {year} <a href="{link}" target="_top">Save the Song</a> · <a href="{link}" target="_top">Θέλεις το δικό σου;</a>',
+        CREDIT='℗ {year} <a href="{link}" target="_top">Save the Song</a> · <a href="{link}" target="_top">Θέλετε κι εσείς;</a>',
         SENDTO='Στείλ’ το στους δικούς σου',
         LYRICS_DEFAULT=['Έχουμε κάτι όμορφο να σου πούμε.', 'Παντρευόμαστε!', '{long_date}, {place_phrase}.',
                         'Θέλουμε γύρω μας όλους όσους αγαπάμε,', 'όπως κι εσένα.'],
@@ -89,8 +89,8 @@ TEXT = {
         CALTITLE="{names}' wedding",
         TAPYT='Tap ▶ on the video to start the song', TAPSP='Tap ▶ on the Spotify player to start the song', OURSONG='Our song',
         BACK='Back to Save the Song',
-        SAMPLE='Sample · <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> by Skout Studio · <a href="{link}" target="_top">Want your own?</a>',
-        CREDIT='Made with <a href="{link}" target="_top"><img src="https://savethesong.com/brand/mark.svg" alt="" width="15" height="15" style="vertical-align:-3px;margin-right:4px"><b>Save the Song</b></a> · <a href="{link}" target="_top">Want one too?</a>',
+        SAMPLE='Sample · ℗ {year} <a href="{link}" target="_top">Save the Song</a> · <a href="{link}" target="_top">Want your own?</a>',
+        CREDIT='℗ {year} <a href="{link}" target="_top">Save the Song</a> · <a href="{link}" target="_top">Want one too?</a>',
         SENDTO='Send it to your people',
         LYRICS_DEFAULT=['We have something beautiful to tell you.', "We're getting married!",
                         '{long_date}, {place_phrase}.', 'We want everyone we love around us,', 'and that includes you.'],
@@ -261,7 +261,7 @@ def build(order_path):
     # credit line on every page: the guests are the next customers (order "credit": false hides it)
     link = e(f"{BRAND_URL}?ref={'sample-' if o.get('sample') else ''}{slug}&utm_source=couple-page")
     if o.get('sample'):
-        byline = f'  <p class="by">{T["SAMPLE"].format(link=link)}</p>\n'
+        byline = f'  <p class="by">{T["SAMPLE"].format(link=link, year=wedding.year)}</p>\n'
         # samples opened from savethesong.com: a way back (hidden inside the landing page's phone frame)
         byline += (f'  <a class="back" id="stsBack" href="{e(BRAND_URL)}" target="_top" hidden>'
                    f'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><img src="https://savethesong.com/brand/mark.svg" alt="" width="18" height="18">{e(T["BACK"])}</a>\n'
@@ -270,7 +270,7 @@ def build(order_path):
                    'border:1px solid rgba(230,207,159,.45);color:#f7ead0;font:600 13px Commissioner,system-ui,sans-serif;text-decoration:none;white-space:nowrap}.back[hidden]{display:none}</style>\n'
                    '  <script>if (window.top === window) document.getElementById("stsBack").hidden = false;</script>\n')
     elif o.get('credit', True):
-        byline = f'  <p class="by">{T["CREDIT"].format(link=link)}</p>\n'
+        byline = f'  <p class="by">{T["CREDIT"].format(link=link, year=wedding.year)}</p>\n'
     else:
         byline = ''
 
