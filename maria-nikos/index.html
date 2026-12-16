@@ -274,7 +274,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   }
   const ytAudio = o => {
     const ev = {}, fire = k => (ev[k] || []).forEach(f => f());
-    let p = null, ready = false, want = false, tm = 0;
+    let p = null, ready = false, want = false, tm = 0, st = -1, bad = false;
     const card = $('ytc');
     const a = {
       paused: true, loop: false,
@@ -283,10 +283,11 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
       set currentTime(v) { if (ready) p.seekTo(o.start + v, true); },
       play() {
         want = true;
+        if (bad) { toast("Δεν ήταν δυνατή η αναπαραγωγή"); return Promise.resolve(); }
         if (ready) {
           p.playVideo(); clearTimeout(tm);
           // some phones only let the video itself start the sound: point at it
-          tm = setTimeout(() => { if (a.paused) { card.classList.remove('ghost'); card.classList.add('tap'); card.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast("Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι"); } }, 2000);
+          tm = setTimeout(() => { if (a.paused && !bad && st !== 3) { card.classList.remove('ghost'); card.classList.add('tap'); card.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast("Πατήστε ▶ πάνω στο βίντεο για να ξεκινήσει το τραγούδι"); } }, 2000);
         }
         return Promise.resolve();
       },
@@ -299,6 +300,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
         events: {
           onReady() { ready = true; if (want) a.play(); },
           onStateChange(e) {
+            st = e.data;
             if (e.data === 1) { a.paused = false; clearTimeout(tm); card.classList.remove('tap'); fire('play'); }
             else if (e.data === 2) { a.paused = true; fire('pause'); }
             else if (e.data === 0) {
@@ -306,7 +308,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
               else { a.paused = true; fire('pause'); fire('ended'); }
             }
           },
-          onError() { toast("Δεν ήταν δυνατή η αναπαραγωγή"); }
+          onError() { bad = true; clearTimeout(tm); toast("Δεν ήταν δυνατή η αναπαραγωγή"); }
         }
       });
     };
