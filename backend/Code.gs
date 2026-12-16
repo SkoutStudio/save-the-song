@@ -53,10 +53,10 @@ function doPost(e) {
         el ? 'Λάβαμε τα στοιχεία σας · Save the Song' : 'We have your details · Save the Song',
         el ? ('Γεια σας ' + names + '!\n\nΛάβαμε τα στοιχεία για τη σελίδα σας. ' +
               (SETTINGS.checkout ? 'Αν δεν ολοκληρώσατε την πληρωμή, μπορείτε να το κάνετε εδώ:\n' + checkoutFor_(o) + '\n\n' : '\n') +
-              'Μόλις ολοκληρωθεί η πληρωμή, θα σας στείλουμε το λινκ σας μέσα σε 48 ώρες.\n\nΜε αγάπη,\n' + SETTINGS.brand)
+              'Μόλις ολοκληρωθεί η πληρωμή, θα σας στείλουμε το λινκ σας μέσα σε 24 ώρες.\n\nΜε αγάπη,\n' + SETTINGS.brand)
            : ('Hi ' + names + '!\n\nWe have received the details for your page. ' +
               (SETTINGS.checkout ? 'If you have not completed the payment yet, you can do it here:\n' + checkoutFor_(o) + '\n\n' : '\n') +
-              'Once the payment is done, we will send you your link within 48 hours.\n\nWith love,\n' + SETTINGS.brand),
+              'Once the payment is done, we will send you your link within 24 hours.\n\nWith love,\n' + SETTINGS.brand),
         { name: SETTINGS.brand });
     }
     return json_({ ok: true });
@@ -125,12 +125,12 @@ function reminderText_(el, names, o) {
     ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\n' +
       'Τα στοιχεία της σελίδας σας είναι αποθηκευμένα. Λείπει μόνο η πληρωμή για να την ετοιμάσουμε:\n' + checkoutFor_(o) + '\n\n' +
       (offer ? 'Η τιμή εκκίνησης ' + SETTINGS.price + ' € + ΦΠΑ ισχύει έως ' + end + '.\n\n' : '') +
-      'Μόλις ολοκληρωθεί η πληρωμή, θα έχετε το λινκ σας μέσα σε 48 ώρες.\n' +
+      'Μόλις ολοκληρωθεί η πληρωμή, θα έχετε το λινκ σας μέσα σε 24 ώρες.\n' +
       'Αν έχετε ήδη πληρώσει, αγνοήστε αυτό το μήνυμα.\n\nΜε αγάπη,\n' + SETTINGS.brand
     : 'Hi' + (names ? ' ' + names : '') + '!\n\n' +
       'Your page details are saved. Only the payment is missing for us to make it:\n' + checkoutFor_(o) + '\n\n' +
       (offer ? 'The launch price of €' + SETTINGS.price + ' + VAT is valid until ' + end + '.\n\n' : '') +
-      'Once the payment is done, you will have your link within 48 hours.\n' +
+      'Once the payment is done, you will have your link within 24 hours.\n' +
       'If you have already paid, please ignore this message.\n\nWith love,\n' + SETTINGS.brand;
 }
 

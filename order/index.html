@@ -220,7 +220,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <div class="sum" id="sum"></div>
             <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span><span class="cdl" id="cdl"><span class="el">λήγει σε</span><span class="en">ends in</span> <b data-cd></b></span></div>
             <ul class="trust">
-              <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 48 ώρες</span><span class="en">Your page ready within 48 hours</span></li>
+              <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 24 ώρες</span><span class="en">Your page ready within 24 hours</span></li>
               <li><span class="el">Τη βλέπετε πριν τη στείλετε σε κανέναν</span><span class="en">You see it before you send it to anyone</span></li>
               <li><span class="el">Μία τιμή, για όσους καλεσμένους κι αν έχετε</span><span class="en">One price, however many guests you have</span></li>
               <li><span class="el">Ασφαλής πληρωμή μέσω Whop · κάρτα, Apple Pay, Google Pay · ο ΦΠΑ υπολογίζεται στο ταμείο ανάλογα με τη χώρα σας</span><span class="en">Secure checkout via Whop · card, Apple Pay, Google Pay · VAT is calculated at checkout based on your country</span></li>
@@ -614,7 +614,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       $('builder').hidden = true; $('done').hidden = false;
       if (PAID) {
         $('done').querySelector('h2').innerHTML = '<span class="el">Τέλεια, τα έχουμε όλα!</span><span class="en">Perfect, we have everything!</span>';
-        $('done').querySelector('p').innerHTML = '<span class="el">Ξεκινάμε τη σελίδα σας και θα σας στείλουμε το λινκ στο email σας μέσα σε 48 ώρες.</span><span class="en">We are starting on your page and will email you the link within 48 hours.</span>';
+        $('done').querySelector('p').innerHTML = '<span class="el">Ξεκινάμε τη σελίδα σας και θα σας στείλουμε το λινκ στο email σας μέσα σε 24 ώρες.</span><span class="en">We are starting on your page and will email you the link within 24 hours.</span>';
         $('pay').hidden = true;
       }
       if (later) $('done').querySelector('p').insertAdjacentHTML('beforeend', '<span class="el"> Για το τραγούδι: απαντήστε στο email μας με το λινκ του από το YouTube μόλις το αποφασίσετε.</span><span class="en"> For the song: reply to our email with its YouTube link once you have decided.</span>');
