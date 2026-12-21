@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /backend/
+Disallow: /generator/
+
+Sitemap: https://savethesong.com/sitemap.xml
