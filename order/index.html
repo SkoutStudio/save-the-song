@@ -50,6 +50,17 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;min-height:150px;position:relative;overflow:hidden}
 .drop img{width:120px;height:120px;object-fit:cover;border-radius:12px}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fixbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;background:none;border:1px solid var(--line);border-radius:999px;color:var(--gold);font:600 14px Commissioner,sans-serif;padding:9px 14px;cursor:pointer}
+.crop{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.cframe{position:relative;width:min(100%,280px);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;background:#0a1226;user-select:none;-webkit-user-select:none}
+.cframe:active{cursor:grabbing}
+.cframe img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
+.cframe:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 33.3% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 66.6% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 33.3%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 66.6%/100% 1px no-repeat}
+.zoom{display:flex;align-items:center;gap:10px;max-width:280px;margin:12px auto 0;color:var(--soft);font-size:18px}
+.zoom input{flex:1;accent-color:#e6cf9f}
+.cbtns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.cbtns button{border-radius:999px;font:600 14px Commissioner,sans-serif;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--cream)}
+.cbtns .ok{background:var(--gold);color:#0b1630;border-color:var(--gold)}
 .pals{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:6px}
 .pal{border:2px solid transparent;border-radius:14px;padding:6px;background:none;cursor:pointer;color:var(--cream);font:500 13px Commissioner,sans-serif}
 .pal span{display:block;height:46px;border-radius:10px;margin-bottom:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -183,8 +194,15 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <div class="drop" id="drop">
               <img id="thumb" alt="" hidden>
               <b id="dropTxt"><span class="el">Πατήστε για να διαλέξετε φωτογραφία</span><span class="en">Tap to choose a photo</span></b>
-              <span class="hint"><span class="el">Γίνεται τετράγωνο εξώφυλλο. Καλύτερα με τα πρόσωπα στη μέση.</span><span class="en">It becomes a square cover. Best with your faces in the middle.</span></span>
+              <span class="hint"><span class="el">Γίνεται τετράγωνο εξώφυλλο. Μετά μπορείτε να τη μετακινήσετε και να κάνετε ζουμ.</span><span class="en">It becomes a square cover. You can then move and zoom it.</span></span>
               <input type="file" id="photo" accept="image/*" aria-label="Photo">
+            </div>
+            <button type="button" class="fixbtn" id="cropOpen" hidden>✥ <span class="el">Μετακίνηση και ζουμ</span><span class="en">Move and zoom</span></button>
+            <div class="crop" id="crop" hidden>
+              <div class="cframe" id="cframe"><img id="cimg" alt=""></div>
+              <div class="zoom"><span aria-hidden="true">−</span><input type="range" id="czoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+              <p class="hint"><span class="el">Σύρετε τη φωτογραφία ή κάντε ζουμ με δύο δάχτυλα.</span><span class="en">Drag the photo or pinch to zoom.</span></p>
+              <div class="cbtns"><button type="button" id="cropReset"><span class="el">Επαναφορά</span><span class="en">Reset</span></button><button type="button" class="ok" id="cropDone"><span class="el">Έτοιμο</span><span class="en">Done</span></button></div>
             </div>
             <label class="check"><input type="checkbox" id="rights"><span><span class="el">Η φωτογραφία είναι δική μας και επιτρέπουμε να μπει στη σελίδα μας.</span><span class="en">The photo is ours and we allow it to be used on our page.</span></span></label>
             <p class="err" id="e1" role="alert"></p>
@@ -388,27 +406,69 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── photo ──
   let photoData = null, photoURL = null;
+  // the couple can move/zoom their photo inside the square cover; crop = centre (cx,cy in image px) + zoom
+  let srcImg = null, crop = null;
+  const cropReset = () => { crop = { cx: srcImg.naturalWidth / 2, cy: srcImg.naturalHeight / 2, z: 1 }; };
+  const cropBox = () => {   // the square of the original photo that becomes the cover
+    const w = srcImg.naturalWidth, h = srcImg.naturalHeight, s = Math.min(w, h) / crop.z;
+    const sx = Math.max(0, Math.min(w - s, crop.cx - s / 2)), sy = Math.max(0, Math.min(h - s, crop.cy - s / 2));
+    crop.cx = sx + s / 2; crop.cy = sy + s / 2;
+    return { sx, sy, s };
+  };
+  const drawCropper = () => {
+    const F = $('cframe').clientWidth || 280, { sx, sy, s } = cropBox(), k = F / s;
+    $('cimg').style.transform = `translate(${-sx * k}px,${-sy * k}px) scale(${k})`;
+    $('czoom').value = crop.z;
+  };
+  async function renderPhoto() {
+    const { sx, sy, s } = cropBox(), out = Math.round(Math.min(s, 1600));
+    const c = document.createElement('canvas'); c.width = c.height = out;
+    c.getContext('2d').drawImage(srcImg, sx, sy, s, s, 0, 0, out, out);
+    photoData = c.toDataURL('image/jpeg', .88);
+    if (photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = await new Promise(r => c.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .88));
+    $('thumb').src = photoURL; $('thumb').hidden = false;
+    $('e1').textContent = ''; applyPreview();
+    photoTone = findTone(c); const pp = photoPal(photoTone.hue, photoTone.sat);
+    PALS.photo = [pp[0], pp[3], 'From your photo', 'Από τη φωτογραφία'];
+    document.querySelectorAll('.pauto span').forEach(x => { x.textContent = ''; x.style.background = `linear-gradient(135deg,${pp[3]},${pp[0]})`; });
+    if (palette === 'photo') { pvKey = ''; loadPreview(); }
+    $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
+    $('peek').hidden = false;
+  }
   $('photo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
-      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
-      const s = Math.min(img.naturalWidth, img.naturalHeight), out = Math.min(s, 1600);
-      const c = document.createElement('canvas'); c.width = c.height = out;
-      c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, out, out);
-      photoData = c.toDataURL('image/jpeg', .88);
-      if (photoURL) URL.revokeObjectURL(photoURL);
-      photoURL = await new Promise(r => c.toBlob(b => r(URL.createObjectURL(b)), 'image/jpeg', .88));
-      $('thumb').src = photoURL; $('thumb').hidden = false;
+      srcImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
+      $('cimg').src = srcImg.src; cropReset();
       $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
-      $('e1').textContent = ''; applyPreview();
-      photoTone = findTone(c); const pp = photoPal(photoTone.hue, photoTone.sat);
-      PALS.photo = [pp[0], pp[3], 'From your photo', 'Από τη φωτογραφία'];
-      document.querySelectorAll('.pauto span').forEach(x => { x.textContent = ''; x.style.background = `linear-gradient(135deg,${pp[3]},${pp[0]})`; });
-      if (palette === 'photo') { pvKey = ''; loadPreview(); }
-      $('pk').style.backgroundImage = `url(${photoURL})`; $('pk').innerHTML = '';
-      $('peek').hidden = false;
+      $('cropOpen').hidden = false; $('crop').hidden = true;
+      await renderPhoto();
     } catch (err) { $('e1').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
+  $('cropOpen').addEventListener('click', () => { $('crop').hidden = false; $('cropOpen').hidden = true; drawCropper(); });
+  $('cropDone').addEventListener('click', () => { $('crop').hidden = true; $('cropOpen').hidden = false; });
+  $('cropReset').addEventListener('click', () => { cropReset(); drawCropper(); renderPhoto(); });
+  {
+    const fr = $('cframe'), pts = new Map(); let last = null, timer = 0;
+    const later = () => { clearTimeout(timer); timer = setTimeout(renderPhoto, 250); };
+    const state = () => { const p = [...pts.values()];
+      return p.length > 1 ? { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2, d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) } : { x: p[0].x, y: p[0].y, d: 0 }; };
+    fr.addEventListener('pointerdown', e => { fr.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = state(); });
+    fr.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId) || !srcImg) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const now = state();
+      const k = fr.clientWidth / (Math.min(srcImg.naturalWidth, srcImg.naturalHeight) / crop.z);
+      crop.cx -= (now.x - last.x) / k; crop.cy -= (now.y - last.y) / k;
+      if (now.d && last.d) crop.z = Math.max(1, Math.min(4, crop.z * now.d / last.d));
+      last = now; drawCropper();
+    });
+    const up = e => { pts.delete(e.pointerId); last = pts.size ? state() : null; if (!pts.size) later(); };
+    fr.addEventListener('pointerup', up); fr.addEventListener('pointercancel', up);
+    fr.addEventListener('wheel', e => { e.preventDefault(); crop.z = Math.max(1, Math.min(4, crop.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08))); drawCropper(); later(); }, { passive: false });
+    $('czoom').addEventListener('input', e => { crop.z = +e.target.value; drawCropper(); later(); });
+  }
+
 
   // ── song ──
   const songChoice = () => $('songLater').checked ? 'later' : 'yt';
