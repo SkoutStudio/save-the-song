@@ -39,7 +39,7 @@ function doPost(e) {
     ].join('\n'), 'text/plain');
 
     // to you
-    MailApp.sendEmail(SETTINGS.notify,
+    send_(SETTINGS.notify,
       'Νέα παραγγελία: ' + names + ' (' + o.date + ', ' + o.place + ')',
       'Νέα παραγγελία Save the Song\n\n' +
       'Ζευγάρι: ' + names + '\nΗμερομηνία: ' + o.date + '\nΤόπος: ' + o.place + '\nΓλώσσα: ' + o.lang +
@@ -52,7 +52,7 @@ function doPost(e) {
     // to the couple
     if (c.email) {
       const el = (c.ui || o.lang) === 'el';
-      MailApp.sendEmail(c.email,
+      send_(c.email,
         el ? 'Λάβαμε τα στοιχεία σας · Save the Song' : 'We have your details · Save the Song',
         el ? ('Γεια σας ' + names + '!\n\nΛάβαμε τα στοιχεία για τη σελίδα σας. ' +
               (SETTINGS.checkout ? 'Αν δεν ολοκληρώσατε την πληρωμή, μπορείτε να το κάνετε εδώ:\n' + checkoutFor_(o) + '\n\n' : '\n') +
@@ -68,6 +68,13 @@ function doPost(e) {
   }
 }
 
+/** Sends from info@ (SETTINGS.notify) when it is set up in Gmail as "Send mail as"; otherwise from this account. */
+function send_(to, subject, body, opts) {
+  opts = Object.assign({ name: SETTINGS.brand }, opts || {});
+  try { if (GmailApp.getAliases().indexOf(SETTINGS.notify) >= 0) { opts.from = SETTINGS.notify; return GmailApp.sendEmail(to, subject, body, opts); } } catch (e) {}
+  return MailApp.sendEmail(to, subject, body, opts);
+}
+
 function rootFolder_() {
   const it = DriveApp.getFoldersByName(SETTINGS.folderName);
   return it.hasNext() ? it.next() : DriveApp.createFolder(SETTINGS.folderName);
@@ -80,7 +87,7 @@ function json_(o) {
 /** Run this once from the editor to grant Drive + Gmail permissions. */
 function authorize() {
   rootFolder_();
-  MailApp.getRemainingDailyQuota();
+  MailApp.getRemainingDailyQuota(); GmailApp.getAliases();
 }
 
 /* ── Reminders for unpaid orders ────────────────────────────────────────────────
@@ -113,12 +120,12 @@ function remindUnpaid() {
     if (paid.has(email)) { f.createFile('paid.txt', 'Πληρώθηκε (Whop) · ' + new Date().toISOString()); continue; }
     let o = {}; try { o = JSON.parse(text_(f, 'order.json') || '{}'); } catch (e) {}
     const el = ((contact.match(/^Γλώσσα φόρμας: *(\w+)/m) || [])[1] || o.lang) === 'el';
-    MailApp.sendEmail(email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
+    send_(email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
       reminderText_(el, (o.names || []).join(' & '), o), { name: SETTINGS.brand, replyTo: SETTINGS.notify });
     f.createFile('reminded.txt', 'Υπενθύμιση πληρωμής στάλθηκε · ' + new Date().toISOString());
     sent.push(((o.names || []).join(' & ') || f.getName()) + ' <' + email + '>');
   }
-  if (sent.length) MailApp.sendEmail(SETTINGS.notify, 'Υπενθυμίσεις πληρωμής: ' + sent.length,
+  if (sent.length) send_(SETTINGS.notify, 'Υπενθυμίσεις πληρωμής: ' + sent.length,
     'Στάλθηκε υπενθύμιση πληρωμής σε:\n\n' + sent.join('\n'));
 }
 
@@ -157,7 +164,7 @@ function remindLeads_() {
     if (hours < SETTINGS.remindAfterHours || l.reminded) continue;
     const el = l.ui !== 'en', names = (l.names || []).filter(String).join(' & ');
     const link = 'https://savethesong.com/order/?utm_source=reminder';
-    MailApp.sendEmail(l.email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
+    send_(l.email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
       el ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\nΞεκινήσατε να φτιάχνετε το save the date σας. Τα στοιχεία και η φωτογραφία σας είναι αποθηκευμένα στο κινητό σας, συνεχίστε από εκεί που μείνατε:\n' + link +
            '\n\nΑν κάτι σας δυσκόλεψε, απαντήστε σε αυτό το email ή στείλτε μας στο Instagram @skoutstudio και το φτιάχνουμε μαζί.\n\nΜε αγάπη,\n' + SETTINGS.brand
          : 'Hi' + (names ? ' ' + names : '') + '!\n\nYou started making your save the date. Your details and photo are saved on your phone, so pick up where you left off:\n' + link +
@@ -166,7 +173,7 @@ function remindLeads_() {
     l.reminded = new Date().toISOString(); f.setContent(JSON.stringify(l));
     sent.push((names || '-') + ' <' + l.email + '>');
   }
-  if (sent.length) MailApp.sendEmail(SETTINGS.notify, 'Υπενθυμίσεις σε όσους σταμάτησαν στη μέση: ' + sent.length,
+  if (sent.length) send_(SETTINGS.notify, 'Υπενθυμίσεις σε όσους σταμάτησαν στη μέση: ' + sent.length,
     'Στάλθηκε υπενθύμιση (δεν έστειλαν τη φόρμα) σε:\n\n' + sent.join('\n'));
 }
 
