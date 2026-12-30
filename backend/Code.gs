@@ -10,6 +10,7 @@ const SETTINGS = {
   folderName: 'Save the Song – παραγγελίες',
   checkout: 'https://whop.com/checkout/plan_81P2uuHvLbzzo',   // Whop checkout link for Basic (same as in order/index.html)
   brand: 'Save the Song by Skout Studio',
+  notify: 'info@skoutstudio.gr',                   // new orders and reminder reports go here; couples' replies too
   // reminders to couples who filled in the form but did not pay (see remindUnpaid below)
   whopProduct: 'prod_RU0GhC1nDH8x7',              // the Whop product of the checkout link
   remindAfterHours: 24,                            // first and only reminder, this long after the order
@@ -38,7 +39,7 @@ function doPost(e) {
     ].join('\n'), 'text/plain');
 
     // to you
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+    MailApp.sendEmail(SETTINGS.notify,
       'Νέα παραγγελία: ' + names + ' (' + o.date + ', ' + o.place + ')',
       'Νέα παραγγελία Save the Song\n\n' +
       'Ζευγάρι: ' + names + '\nΗμερομηνία: ' + o.date + '\nΤόπος: ' + o.place + '\nΓλώσσα: ' + o.lang +
@@ -59,7 +60,7 @@ function doPost(e) {
            : ('Hi ' + names + '!\n\nWe have received the details for your page. ' +
               (SETTINGS.checkout ? 'If you have not completed the payment yet, you can do it here:\n' + checkoutFor_(o) + '\n\n' : '\n') +
               'Once the payment is done, we will send you your link within 24 hours.\n\nWith love,\n' + SETTINGS.brand),
-        { name: SETTINGS.brand });
+        { name: SETTINGS.brand, replyTo: SETTINGS.notify });
     }
     return json_({ ok: true });
   } catch (err) {
@@ -113,11 +114,11 @@ function remindUnpaid() {
     let o = {}; try { o = JSON.parse(text_(f, 'order.json') || '{}'); } catch (e) {}
     const el = ((contact.match(/^Γλώσσα φόρμας: *(\w+)/m) || [])[1] || o.lang) === 'el';
     MailApp.sendEmail(email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
-      reminderText_(el, (o.names || []).join(' & '), o), { name: SETTINGS.brand });
+      reminderText_(el, (o.names || []).join(' & '), o), { name: SETTINGS.brand, replyTo: SETTINGS.notify });
     f.createFile('reminded.txt', 'Υπενθύμιση πληρωμής στάλθηκε · ' + new Date().toISOString());
     sent.push(((o.names || []).join(' & ') || f.getName()) + ' <' + email + '>');
   }
-  if (sent.length) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Υπενθυμίσεις πληρωμής: ' + sent.length,
+  if (sent.length) MailApp.sendEmail(SETTINGS.notify, 'Υπενθυμίσεις πληρωμής: ' + sent.length,
     'Στάλθηκε υπενθύμιση πληρωμής σε:\n\n' + sent.join('\n'));
 }
 
@@ -161,11 +162,11 @@ function remindLeads_() {
            '\n\nΑν κάτι σας δυσκόλεψε, απαντήστε σε αυτό το email ή στείλτε μας στο Instagram @skoutstudio και το φτιάχνουμε μαζί.\n\nΜε αγάπη,\n' + SETTINGS.brand
          : 'Hi' + (names ? ' ' + names : '') + '!\n\nYou started making your save the date. Your details and photo are saved on your phone, so pick up where you left off:\n' + link +
            '\n\nIf anything was unclear, reply to this email or message us on Instagram @skoutstudio and we will do it together.\n\nWith love,\n' + SETTINGS.brand,
-      { name: SETTINGS.brand, replyTo: 'info@skoutstudio.gr' });
+      { name: SETTINGS.brand, replyTo: SETTINGS.notify });
     l.reminded = new Date().toISOString(); f.setContent(JSON.stringify(l));
     sent.push((names || '-') + ' <' + l.email + '>');
   }
-  if (sent.length) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Υπενθυμίσεις σε όσους σταμάτησαν στη μέση: ' + sent.length,
+  if (sent.length) MailApp.sendEmail(SETTINGS.notify, 'Υπενθυμίσεις σε όσους σταμάτησαν στη μέση: ' + sent.length,
     'Στάλθηκε υπενθύμιση (δεν έστειλαν τη φόρμα) σε:\n\n' + sent.join('\n'));
 }
 
