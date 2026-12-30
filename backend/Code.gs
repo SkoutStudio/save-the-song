@@ -19,6 +19,7 @@ const SETTINGS = {
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.lead) return saveLead_(d.lead);
     const o = d.order || {};
     const names = (o.names || []).join(' & ');
     const stamp = Utilities.formatDate(new Date(), 'Europe/Athens', 'yyyy-MM-dd HHmm');
@@ -28,6 +29,7 @@ function doPost(e) {
     if (d.song) {
       folder.createFile(Utilities.newBlob(Utilities.base64Decode(d.song), d.songType || 'audio/mpeg', d.songName || 'song.mp3'));
     }
+    forgetLead_((d.contact || {}).email);
     folder.createFile('order.json', JSON.stringify(o, null, 2), 'application/json');
     const c = d.contact || {};
     folder.createFile('contact.txt', [
@@ -93,12 +95,14 @@ function installReminders() {
 }
 
 function remindUnpaid() {
+  remindLeads_();
   const key = PropertiesService.getScriptProperties().getProperty('WHOP_API_KEY');
   if (!key) throw new Error('Add WHOP_API_KEY in Project Settings → Script properties');
   const paid = paidEmails_(key);
   const now = Date.now(), folders = rootFolder_().getFolders(), sent = [];
   while (folders.hasNext()) {
     const f = folders.next();
+    if (f.getName() === LEADS_) continue;
     const hours = (now - f.getDateCreated().getTime()) / 36e5;
     if (hours < SETTINGS.remindAfterHours || hours > 24 * 14) continue;
     if (f.getFilesByName('reminded.txt').hasNext() || f.getFilesByName('paid.txt').hasNext()) continue;
@@ -115,6 +119,54 @@ function remindUnpaid() {
   }
   if (sent.length) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Υπενθυμίσεις πληρωμής: ' + sent.length,
     'Στάλθηκε υπενθύμιση πληρωμής σε:\n\n' + sent.join('\n'));
+}
+
+/* ── Couples who wrote their email in step 1 but never sent the form ──────────────
+ * Each one is a small file in the "_ξεκίνησαν" folder (inside the orders folder). If no order comes
+ * from that email within 24 hours, they get ONE email with a link back to the form (their details and
+ * photo are still on their phone). Runs together with remindUnpaid, no extra setup.
+ */
+const LEADS_ = '_ξεκίνησαν';
+function leadsFolder_() {
+  const root = rootFolder_(), it = root.getFoldersByName(LEADS_);
+  return it.hasNext() ? it.next() : root.createFolder(LEADS_);
+}
+function leadName_(email) { return String(email || '').trim().toLowerCase().replace(/[^\w@.+-]/g, '_').slice(0, 120) + '.json'; }
+function saveLead_(l) {
+  const email = String(l.email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json_({ ok: false });
+  const f = leadsFolder_(), name = leadName_(email);
+  if (f.getFilesByName(name).hasNext()) return json_({ ok: true });
+  f.createFile(name, JSON.stringify({ email: email, names: (l.names || []).slice(0, 2).map(x => String(x).slice(0, 60)),
+    date: String(l.date || '').slice(0, 10), place: String(l.place || '').slice(0, 80), ui: l.ui === 'en' ? 'en' : 'el', at: new Date().toISOString() }), 'application/json');
+  return json_({ ok: true });
+}
+function forgetLead_(email) {
+  if (!email) return;
+  const it = leadsFolder_().getFilesByName(leadName_(email));
+  while (it.hasNext()) it.next().setTrashed(true);
+}
+function remindLeads_() {
+  const now = Date.now(), files = leadsFolder_().getFiles(), sent = [];
+  while (files.hasNext()) {
+    const f = files.next();
+    let l = {}; try { l = JSON.parse(f.getBlob().getDataAsString()); } catch (e) { continue; }
+    const hours = (now - new Date(l.at || f.getDateCreated()).getTime()) / 36e5;
+    if (hours > 24 * 14) { f.setTrashed(true); continue; }
+    if (hours < SETTINGS.remindAfterHours || l.reminded) continue;
+    const el = l.ui !== 'en', names = (l.names || []).filter(String).join(' & ');
+    const link = 'https://savethesong.com/order/?utm_source=reminder';
+    MailApp.sendEmail(l.email, el ? 'Η σελίδα σας σας περιμένει · Save the Song' : 'Your page is waiting · Save the Song',
+      el ? 'Γεια σας' + (names ? ', ' + names : '') + '!\n\nΞεκινήσατε να φτιάχνετε το save the date σας. Τα στοιχεία και η φωτογραφία σας είναι αποθηκευμένα στο κινητό σας, συνεχίστε από εκεί που μείνατε:\n' + link +
+           '\n\nΑν κάτι σας δυσκόλεψε, απαντήστε σε αυτό το email ή στείλτε μας στο Instagram @skoutstudio και το φτιάχνουμε μαζί.\n\nΜε αγάπη,\n' + SETTINGS.brand
+         : 'Hi' + (names ? ' ' + names : '') + '!\n\nYou started making your save the date. Your details and photo are saved on your phone, so pick up where you left off:\n' + link +
+           '\n\nIf anything was unclear, reply to this email or message us on Instagram @skoutstudio and we will do it together.\n\nWith love,\n' + SETTINGS.brand,
+      { name: SETTINGS.brand, replyTo: 'info@skoutstudio.gr' });
+    l.reminded = new Date().toISOString(); f.setContent(JSON.stringify(l));
+    sent.push((names || '-') + ' <' + l.email + '>');
+  }
+  if (sent.length) MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Υπενθυμίσεις σε όσους σταμάτησαν στη μέση: ' + sent.length,
+    'Στάλθηκε υπενθύμιση (δεν έστειλαν τη φόρμα) σε:\n\n' + sent.join('\n'));
 }
 
 function reminderText_(el, names, o) {

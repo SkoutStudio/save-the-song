@@ -98,11 +98,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .price .cdl[hidden]{display:none}
 .price .cdl b{font:700 13px Commissioner,sans-serif;font-variant-numeric:tabular-nums}
 .badge{font-size:12px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:3px 9px;border-radius:999px}
+.partner{display:block;margin:12px auto 0;text-align:center}
 .more{background:none;border:0;padding:10px 0 0;color:var(--gold);font:500 15px Commissioner,sans-serif;cursor:pointer}
 .agree{color:var(--soft);font-size:13px;margin:14px 0 0}
 .sub{display:block;margin-top:22px;font-size:20px}
 .later{margin:4px 0 6px}
 .trust{list-style:none;padding:0;margin:14px 0 0;color:var(--soft);font-size:14px}
+.trust a{color:var(--gold)}
 .trust li{padding:3px 0 3px 22px;position:relative}
 .trust li::before{content:"";position:absolute;left:3px;top:10px;width:9px;height:5px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .side{position:sticky;top:18px}
@@ -190,6 +192,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
               <label class="opt"><input type="radio" name="plang" value="el"><span><b>Ελληνικά</b><small class="el">για καλεσμένους από Ελλάδα</small><small class="en">for Greek-speaking guests</small></span></label>
               <label class="opt"><input type="radio" name="plang" value="en"><span><b>English</b><small class="el">για καλεσμένους από το εξωτερικό</small><small class="en">for international guests</small></span></label>
             </div>
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" inputmode="email" required>
+            <p class="hint"><span class="el">Εκεί θα σας στείλουμε το λινκ σας, και μία υπενθύμιση αν δεν προλάβετε να τελειώσετε.</span><span class="en">We send your link there, and one reminder if you do not get to finish.</span></p>
             <label><span class="el">Η φωτογραφία σας</span><span class="en">Your photo</span></label>
             <div class="drop" id="drop">
               <img id="thumb" alt="" hidden>
@@ -236,8 +241,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
           <!-- 3 -->
           <fieldset data-step="3" hidden data-name-el="Πληρωμή" data-name-en="Payment">
             <legend class="gold"><span class="el">Τελευταίο βήμα</span><span class="en">Last step</span></legend>
-            <label for="email">Email</label>
-            <input type="email" id="email" autocomplete="email" required>
             <button type="button" class="more" id="moreBtn"><span class="el">+ Τηλέφωνο ή κάποια σημείωση</span><span class="en">+ Phone or a note</span></button>
             <div id="more" hidden>
             <label for="phone"><span class="el">Κινητό / Viber</span><span class="en">Phone / WhatsApp</span> <small><span class="el">(προαιρετικό)</span><span class="en">(optional)</span></small></label>
@@ -248,6 +251,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <div class="sum" id="sum"></div>
             <div class="price"><b id="price"></b><s id="was"></s><small style="color:var(--soft)"><span class="el">+ ΦΠΑ</span><span class="en">+ VAT</span></small><span class="badge" id="offer"><span class="el">τιμή εκκίνησης</span><span class="en">launch price</span></span><span class="cdl" id="cdl"><span class="el">λήγει σε</span><span class="en">ends in</span> <b data-cd></b></span></div>
             <ul class="trust">
+              <li><span class="el">Δεν σας αρέσει κάτι; Το διορθώνουμε δωρεάν, με ένα μήνυμα στο <a href="https://instagram.com/skoutstudio" target="_blank" rel="noopener">Instagram</a> ή στο <a href="mailto:info@skoutstudio.gr">info@skoutstudio.gr</a></span><span class="en">Something you do not like? We fix it for free, just message us on <a href="https://instagram.com/skoutstudio" target="_blank" rel="noopener">Instagram</a> or at <a href="mailto:info@skoutstudio.gr">info@skoutstudio.gr</a></span></li>
               <li><span class="el">Η σελίδα σας έτοιμη μέσα σε 24 ώρες</span><span class="en">Your page ready within 24 hours</span></li>
               <li><span class="el">Τη βλέπετε πριν τη στείλετε σε κανέναν</span><span class="en">You see it before you send it to anyone</span></li>
               <li><span class="el">Μία τιμή, για όσους καλεσμένους κι αν έχετε</span><span class="en">One price, however many guests you have</span></li>
@@ -261,6 +265,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
             <button type="button" class="btn" id="back" hidden>←</button>
             <button type="submit" class="btn pri" id="next"><span id="nextTxt"></span></button>
           </div>
+          <button type="button" class="more partner" id="partner" hidden>💬 <span class="el">Στείλτε το στον/στη σύντροφό σας να το δει</span><span class="en">Send it to your partner to see</span></button>
         </form>
       </div>
 
@@ -285,6 +290,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   </div>
 </div>
 
+<script src="../track.js"></script>
 <script>
 {
   // ── Settings ──
@@ -406,6 +412,27 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 
   // ── photo ──
   let photoData = null, photoURL = null;
+  // the photo (and its crop) is kept on this phone in IndexedDB, so coming back later does not mean uploading again
+  const pdb = () => new Promise((res, rej) => { const r = indexedDB.open('sts', 1); r.onupgradeneeded = () => r.result.createObjectStore('photo'); r.onsuccess = () => res(r.result); r.onerror = rej; });
+  const pput = v => pdb().then(db => new Promise(r => { const x = db.transaction('photo', 'readwrite'); x.objectStore('photo').put(v, 'p'); x.oncomplete = r; x.onerror = r; })).catch(() => {});
+  const pget = () => pdb().then(db => new Promise(r => { const g = db.transaction('photo').objectStore('photo').get('p'); g.onsuccess = () => r(g.result); g.onerror = () => r(null); })).catch(() => null);
+  const pdel = () => pdb().then(db => db.transaction('photo', 'readwrite').objectStore('photo').delete('p')).catch(() => {});
+  let srcBlob = null, cropT = 0;
+  const keepCrop = () => { clearTimeout(cropT); cropT = setTimeout(() => { if (srcBlob) pput({ blob: srcBlob, crop: { ...crop }, at: Date.now() }); }, 400); };
+  const shrink = img => new Promise(r => {   // at most 2200px on the long side, enough for the 1600px cover after zoom
+    const k = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(r, 'image/jpeg', .9);
+  });
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  async function usePhoto(blob, c) {
+    srcBlob = blob; srcImg = await loadImg(URL.createObjectURL(blob));
+    $('cimg').src = srcImg.src; if (c) crop = c; else cropReset();
+    $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
+    $('cropOpen').hidden = false; $('crop').hidden = true;
+    await renderPhoto();
+  }
+
   // the couple can move/zoom their photo inside the square cover; crop = centre (cx,cy in image px) + zoom
   let srcImg = null, crop = null;
   const cropReset = () => { crop = { cx: srcImg.naturalWidth / 2, cy: srcImg.naturalHeight / 2, z: 1 }; };
@@ -421,6 +448,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     $('czoom').value = crop.z;
   };
   async function renderPhoto() {
+    keepCrop();
     const { sx, sy, s } = cropBox(), out = Math.round(Math.min(s, 1600));
     const c = document.createElement('canvas'); c.width = c.height = out;
     c.getContext('2d').drawImage(srcImg, sx, sy, s, s, 0, 0, out, out);
@@ -439,11 +467,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   $('photo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
-      srcImg = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
-      $('cimg').src = srcImg.src; cropReset();
-      $('dropTxt').innerHTML = `<span class="el">Αλλαγή φωτογραφίας</span><span class="en">Change photo</span>`;
-      $('cropOpen').hidden = false; $('crop').hidden = true;
-      await renderPhoto();
+      const raw = await loadImg(URL.createObjectURL(f));
+      await usePhoto(await shrink(raw) || f, null); keepCrop(); track('PhotoAdded');
     } catch (err) { $('e1').textContent = t('Δεν μπορέσαμε να ανοίξουμε αυτή τη φωτογραφία. Δοκιμάστε μια άλλη (JPG ή PNG).', 'We could not open this photo. Please try another one (JPG or PNG).'); }
   });
   $('cropOpen').addEventListener('click', () => { $('crop').hidden = false; $('cropOpen').hidden = true; drawCropper(); });
@@ -589,6 +614,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!$('date').value) return err(1, t('Διαλέξτε την ημερομηνία του γάμου.', 'Please choose your wedding date.'), $('date'));
       if ($('date').value < minDate) return err(1, t('Η ημερομηνία πρέπει να είναι τουλάχιστον 2 εβδομάδες από σήμερα.', 'The date must be at least 2 weeks from today.'), $('date'));
       if (!$('place').value.trim()) return err(1, t('Γράψτε πού γίνεται ο γάμος.', 'Please tell us where the wedding is.'), $('place'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) return err(1, t('Γράψτε ένα σωστό email: εκεί θα σας στείλουμε το λινκ.', 'Please enter a valid email: that is where we send your link.'), $('email'));
       if (!photoData) return err(1, t('Διαλέξτε μια φωτογραφία σας.', 'Please choose a photo of you two.'));
       if (!$('rights').checked) return err(1, t('Τσεκάρετε ότι η φωτογραφία είναι δική σας.', 'Please confirm the photo is yours.'), $('rights'));
     }
@@ -596,16 +622,13 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
       if (!/(youtube\.com|youtu\.be)\/\S+/i.test($('ytUrl').value)) return err(2, t('Επικολλήστε το λινκ του τραγουδιού από το YouTube (Κοινοποίηση → Αντιγραφή συνδέσμου).', 'Paste the song’s YouTube link (Share → Copy link).'), $('ytUrl'));
       if (+$('ytSec').value > 59) return err(2, t('Τα δευτερόλεπτα πάνε μέχρι 59.', 'Seconds go up to 59.'), $('ytSec'));
     }
-    if (n === 3) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) return err(3, t('Γράψτε ένα σωστό email: εκεί θα σας στείλουμε το λινκ.', 'Please enter a valid email: that is where we send your link.'), $('email'));
-    }
     return true;
   }
   function show(n) {
     step = n;
     steps.forEach(s => s.hidden = Number(s.dataset.step) !== n);
     $('sn').textContent = n; $('bar').style.width = (n / 3 * 100) + '%';
-    $('back').hidden = n === 1;
+    $('back').hidden = n === 1; $('partner').hidden = n === 1 || PAID;
     refresh();
     if (n === 3) summary();
     if (n === 2 && mobile() && !PAID && !shown.pick) { shown.pick = true; setTimeout(openPick, 350); }
@@ -633,7 +656,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   }
   $('back').addEventListener('click', () => show(step - 1));
 
-  // ── keep progress if they leave and come back (no photo) ──
+  // ── keep progress if they leave and come back (the photo is in IndexedDB, see above) ──
   const FIELDS = ['n1', 'n2', 'date', 'place', 'phrase', 'email', 'phone', 'notes', 'ytUrl', 'ytStart'];
   function save() {
     try { localStorage.setItem('sts-order', JSON.stringify({ ...Object.fromEntries(FIELDS.map(k => [k, $(k).value])), palette, phraseEdited, plang: pLang(),
@@ -643,10 +666,21 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
     const s = JSON.parse(localStorage.getItem('sts-order') || 'null');
     if (s) { FIELDS.forEach(k => { if (s[k]) $(k).value = s[k]; }); phraseEdited = !!s.phraseEdited; if (s.palette && PALS[s.palette]) palette = s.palette;
       const r = q => document.querySelector(q); if (s.plang && r(`[name=plang][value=${s.plang}]`)) r(`[name=plang][value=${s.plang}]`).checked = true;
-      if (palette === 'photo') palette = 'navy';   // the photo is not kept between visits
+      if (palette === 'photo') { palette = 'navy'; window.__wantPhotoPal = true; }   // back once the kept photo has loaded
       if (s.song === 'later') $('songLater').checked = true;
       if (s.more || s.phone || s.notes) { $('more').hidden = false; $('moreBtn').hidden = true; }
       document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette))); }
+  } catch (e) {}
+  try {   // a link from the partner (see shareLink): fill the form with it
+    const q = new URLSearchParams(location.search);
+    if (q.get('n1')) {
+      ['n1', 'n2', 'date', 'place'].forEach(k => { if (q.get(k)) $(k).value = q.get(k).slice(0, 80); });
+      const pl = q.get('pl'); if (pl === 'el' || pl === 'en') document.querySelector(`[name=plang][value=${pl}]`).checked = true;
+      if (q.get('pal') && PALS[q.get('pal')]) palette = q.get('pal');
+      if (/^[\w-]{11}$/.test(q.get('yt') || '')) { $('ytUrl').value = 'https://youtu.be/' + q.get('yt'); $('songLater').checked = false;
+        const st = +q.get('s') || 0; $('ytStart').value = st ? `${Math.floor(st / 60)}:${String(st % 60).padStart(2, '0')}` : ''; }
+      document.querySelectorAll('.pal').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === palette)));
+    }
   } catch (e) {}
   syncSong(); fromMS(); ytPreview();
 
@@ -658,11 +692,55 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   });
   $('f').addEventListener('change', e => { if (e.target.name === 'plang' || e.target.name === 'cover') { syncPhrase(); loadPreview(); applyPreview(); refresh(); save(); } });
 
+  // ── couples who stop half way: their email goes to the backend once, for one reminder after 24 hours ──
+  function sendLead() {
+    const email = $('email').value.trim().toLowerCase();
+    if (!CONFIG.endpoint || PAID) return;
+    try { if (localStorage.getItem('sts-lead') === email) return; localStorage.setItem('sts-lead', email); } catch (e) {}
+    fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ lead: { email, names: [$('n1').value.trim(), $('n2').value.trim()], date: $('date').value, place: $('place').value.trim(), ui: L(), lang: pLang() } }) }).catch(() => {});
+  }
+
+  // ── send to the partner: an image of their cover + a link that opens this form already filled in (without the photo) ──
+  function shareLink() {
+    const u = new URL(location.origin + location.pathname), q = u.searchParams;
+    [['n1', 'n1'], ['n2', 'n2'], ['date', 'date'], ['place', 'place']].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) q.set(k, v); });
+    q.set('pl', pLang()); if (palette !== 'photo') q.set('pal', palette);
+    if (ytId()) { q.set('yt', ytId()); q.set('s', secs($('ytStart').value) || 0); }
+    q.set('utm_source', 'partner');
+    return u.toString();
+  }
+  async function coverCard() {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const [a, b] = PALS[palette] || PALS.navy;
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, b); g.addColorStop(1, a); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    if (photoURL) { const im = await loadImg(photoURL); const r = 40, X = 110, Y = 110, S = 860;
+      x.save(); x.beginPath(); x.roundRect ? x.roundRect(X, Y, S, S, r) : x.rect(X, Y, S, S); x.clip(); x.drawImage(im, X, Y, S, S); x.restore(); }
+    x.fillStyle = '#f2f0ea'; x.textAlign = 'center';
+    x.font = 'italic 500 76px "EB Garamond", Georgia, serif'; x.fillText(`${$('n1').value.trim()} & ${$('n2').value.trim()}`, W / 2, 1100);
+    x.fillStyle = '#e6cf9f'; x.font = '500 40px Commissioner, system-ui, sans-serif';
+    x.fillText([$('date').value ? shortDate($('date').value) : '', $('place').value.trim()].filter(Boolean).join('  ·  '), W / 2, 1170);
+    x.fillStyle = 'rgba(242,240,234,.6)'; x.font = '500 30px Commissioner, system-ui, sans-serif'; x.fillText('Save the Song', W / 2, 1270);
+    return new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+  }
+  $('partner').addEventListener('click', async () => {
+    const url = shareLink(), text = t('Δες πώς θα είναι το save the date μας 💛', 'Look at our save the date 💛');
+    track('SharePartner');
+    try {
+      const blob = await coverCard(), file = blob && new File([blob], 'save-the-date.jpg', { type: 'image/jpeg' });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${text}\n${url}` }); return; }
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    open('https://wa.me/?text=' + encodeURIComponent(`${text}\n${url}`), '_blank', 'noopener');
+  });
+
   // ── submit ──
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid(step)) return;
     if (step < 3) {
+      if (step === 1) sendLead();
+      track(step === 1 ? 'Step2' : 'Step3');
       return show(step + 1);
     }
     if (mobile() && !shown.final && !PAID) {
@@ -689,6 +767,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
         photo: photoData.split(',')[1] };
       await fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       try { localStorage.removeItem('sts-order'); localStorage.setItem('sts-sent', '1'); } catch (e) {}
+      pdel(); track('InitiateCheckout', { value: NOWP(), currency: 'EUR' });
       $('builder').hidden = true; $('done').hidden = false;
       if (PAID) {
         $('done').querySelector('h2').innerHTML = '<span class="el">Τέλεια, τα έχουμε όλα!</span><span class="en">Perfect, we have everything!</span>';
@@ -736,6 +815,9 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
   root.dataset.l = saved || (/^el\b/i.test(navigator.language || '') ? 'el' : 'en'); root.lang = root.dataset.l;
   if (!document.querySelector('[name=plang]:checked')) document.querySelector(`[name=plang][value=${root.dataset.l}]`).checked = true;
   syncPhrase(); show(1); syncLive(); syncChips(); loadPreview();
+  track('ViewContent');
+  pget().then(v => { if (!v || !v.blob || photoData || Date.now() - (v.at || 0) > 60 * 864e5) return;
+    usePhoto(v.blob, v.crop).then(() => { if (window.__wantPhotoPal && photoTone) { palette = 'photo'; syncPals(); pvKey = ''; loadPreview(); } }).catch(() => {}); });
 }
 </script>
 </body>
